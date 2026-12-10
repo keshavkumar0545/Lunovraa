@@ -13,12 +13,15 @@ import { notFound, errorHandler } from "./middleware/error.js";
 
 const app = express();
 
-app.use(
-  cors({
-    origin: [process.env.CLIENT_URL, "http://localhost:3000", "http://localhost:3001"].filter(Boolean),
-    credentials: true,
-  })
-);
+// Websites allowed to call this API: the shop, the admin panel, and local development
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  process.env.ADMIN_URL,
+  "http://localhost:3000",
+  "http://localhost:3001",
+].filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false })); // PayU sends form data
 
