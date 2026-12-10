@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { getCategories, createCategory, deleteCategory } from "../controllers/categoryController.js";
+import { protect, adminOnly } from "../middleware/auth.js";
+import upload from "../middleware/upload.js";
+
+const router = Router();
+router.get("/", getCategories);
+router.post("/", protect, adminOnly, upload.single("image"), createCategory);
+router.delete("/:id", protect, adminOnly, deleteCategory);
+export default router;
