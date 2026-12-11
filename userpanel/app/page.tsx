@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import Collections from "@/components/Collections";
-import Hero from "@/components/Hero";
+import Hero, { HeroSkeleton } from "@/components/Hero";
 import HomeShop, { HomeShopSkeleton } from "@/components/HomeShop";
 import Icon from "@/components/Icons";
 import ProductSection, { ProductsSkeleton } from "@/components/ProductSection";
+import { getData, ProductList } from "@/lib/api";
 import { SITE } from "@/lib/site";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -12,9 +13,13 @@ type Search = Record<string, string | string[] | undefined>;
 export default function HomePage({ searchParams }: { searchParams: Promise<Search> }) {
   return (
     <>
-      <Hero />
+      <Suspense fallback={<HeroSkeleton />}>
+        <Hero />
+      </Suspense>
 
-      <Collections />
+      <Suspense fallback={null}>
+        <Collections />
+      </Suspense>
 
       {/* All products + category filter */}
       <Suspense fallback={<HomeShopSkeleton />}>
@@ -25,38 +30,10 @@ export default function HomePage({ searchParams }: { searchParams: Promise<Searc
         <ProductSection eyebrow="Loved by our customers" title="Bestsellers" query="featured=true&limit=8" hideIfEmpty />
       </Suspense>
 
-      {/* Why LUNOVRA (from the catalog) */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 overflow-hidden rounded-[2rem] bg-ink text-ivory">
-          <img src="/catalog/story.jpg" alt="LUNOVRA table styling" className="w-full h-72 md:h-full object-cover" />
-          <div className="p-10 md:p-14 flex flex-col justify-center">
-            <p className="eyebrow !text-brass-300 mb-4">Minimal form. Reliable support.</p>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
-              A refined, <span className="italic text-brass-300">gallery-inspired</span> presence.
-            </h2>
-            <p className="text-ivory/70 mt-5 leading-relaxed font-light">
-              LUNOVRA pieces bring a clean, modern look to plates, frames, books, candles and everyday kitchen essentials —
-              for homes, studios, retail displays and gifting.
-            </p>
-            <div className="grid grid-cols-2 gap-5 mt-8 text-sm">
-              {[
-                ["Premium metal", "Strong construction for confident display"],
-                ["Versatile use", "Plates, frames, books, art & décor"],
-                ["Modern finish", "Minimal silhouettes in timeless black & gold"],
-                ["Dealer ready", "For home, retail & export presentation"],
-              ].map(([title, text]) => (
-                <div key={title}>
-                  <p className="text-brass-300 uppercase tracking-[0.15em] text-xs font-medium">{title}</p>
-                  <p className="text-ivory/65 mt-1">{text}</p>
-                </div>
-              ))}
-            </div>
-            <Link href="/about" className="mt-9 inline-flex items-center gap-2 text-brass-300 hover:text-ivory w-fit">
-              Our story <Icon name="arrow" className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Why LUNOVRA */}
+      <Suspense fallback={null}>
+        <Story />
+      </Suspense>
 
       {/* How it works */}
       <section className="max-w-7xl mx-auto px-6 pb-6">
@@ -98,5 +75,52 @@ export default function HomePage({ searchParams }: { searchParams: Promise<Searc
         </div>
       </section>
     </>
+  );
+}
+
+// Brand story. The photo is one of your products (a bestseller if you marked any).
+async function Story() {
+  const empty = { products: [], page: 1, pages: 0, total: 0 };
+  const featured = await getData<ProductList>("/api/products?featured=true&limit=1", empty);
+  const latest = featured.products.length ? featured : await getData<ProductList>("/api/products?limit=1&sort=newest", empty);
+  const product = latest.products[0];
+  const image = product?.images?.[0]?.url;
+
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-16">
+      <div className={`grid overflow-hidden rounded-[2rem] bg-ink text-ivory ${image ? "md:grid-cols-2" : ""}`}>
+        {image && (
+          <Link href={`/product/${product.slug || product._id}`} className="block">
+            <img src={image} alt={product.name} className="w-full h-72 md:h-full object-cover" />
+          </Link>
+        )}
+        <div className="p-10 md:p-14 flex flex-col justify-center">
+          <p className="eyebrow !text-brass-300 mb-4">Minimal form. Reliable support.</p>
+          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
+            A refined, <span className="italic text-brass-300">gallery-inspired</span> presence.
+          </h2>
+          <p className="text-ivory/70 mt-5 leading-relaxed font-light">
+            LUNOVRA pieces bring a clean, modern look to plates, frames, books, candles and everyday kitchen essentials —
+            for homes, studios, retail displays and gifting.
+          </p>
+          <div className="grid grid-cols-2 gap-5 mt-8 text-sm">
+            {[
+              ["Premium metal", "Strong construction for confident display"],
+              ["Versatile use", "Plates, frames, books, art & décor"],
+              ["Modern finish", "Minimal silhouettes in timeless black & gold"],
+              ["Dealer ready", "For home, retail & export presentation"],
+            ].map(([title, text]) => (
+              <div key={title}>
+                <p className="text-brass-300 uppercase tracking-[0.15em] text-xs font-medium">{title}</p>
+                <p className="text-ivory/65 mt-1">{text}</p>
+              </div>
+            ))}
+          </div>
+          <Link href="/about" className="mt-9 inline-flex items-center gap-2 text-brass-300 hover:text-ivory w-fit">
+            Our story <Icon name="arrow" className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
