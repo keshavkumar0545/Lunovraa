@@ -42,7 +42,7 @@ export default function Footer() {
       <div className="border-t border-stone-800">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm">
           <p>© 2026 DecorNest. All rights reserved.</p>
-          <p>💵 Cash on Delivery · 📱 UPI via PayU</p>
+          <p>🚚 Free delivery · 📱 Secure UPI payments via Razorpay</p>
         </div>
       </div>
     </footer>

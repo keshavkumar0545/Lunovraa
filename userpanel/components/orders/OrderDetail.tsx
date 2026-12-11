@@ -7,7 +7,6 @@ import OrderTracker from "./OrderTracker";
 import { OrderStatusBadge, PaymentStatusBadge } from "./StatusBadge";
 import { useAuth } from "@/context/AuthContext";
 import { api, formatDate, formatPrice, Order, PLACEHOLDER_IMG, shortId } from "@/lib/api";
-import { startPayuPayment } from "@/lib/payu";
 
 export default function OrderDetail({ id }: { id: string }) {
   const params = useSearchParams();
@@ -16,7 +15,6 @@ export default function OrderDetail({ id }: { id: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const placed = params.get("placed");
   const payment = params.get("payment");
 
   const load = useCallback(() => {
@@ -34,21 +32,15 @@ export default function OrderDetail({ id }: { id: string }) {
   if (error) return <p className="max-w-3xl mx-auto my-16 bg-rose-50 text-rose-700 rounded-lg px-4 py-3">{error}</p>;
   if (!order) return <p className="text-center py-24 text-stone-500">Loading order...</p>;
 
-  const canPay = order.paymentMethod === "UPI" && order.paymentStatus !== "Paid" && order.status !== "Cancelled";
-  const canCancel = ["Pending", "Confirmed"].includes(order.status) && order.paymentStatus !== "Paid";
-
-  const payNow = async () => {
-    setBusy(true);
-    try {
-      await startPayuPayment(order._id);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : "Could not start payment");
-      setBusy(false);
-    }
-  };
+  // Orders can be cancelled until they are shipped. Paid orders are refunded automatically.
+  const canCancel = ["Pending", "Confirmed"].includes(order.status);
+  const isPaid = order.paymentStatus === "Paid";
 
   const cancel = async () => {
-    if (!confirm("Are you sure you want to cancel this order?")) return;
+    const msg = isPaid
+      ? `Cancel this order?\n\nYour payment of ${formatPrice(order.totalPrice)} will be refunded to your UPI account in 5–7 working days.`
+      : "Are you sure you want to cancel this order?";
+    if (!confirm(msg)) return;
     setBusy(true);
     try {
       setOrder(await api<Order>(`/api/orders/${order._id}/cancel`, { method: "PUT" }));
@@ -64,19 +56,11 @@ export default function OrderDetail({ id }: { id: string }) {
       <Link href="/orders" className="text-sm text-amber-700 hover:underline">← All orders</Link>
 
       {/* Messages after placing / paying */}
-      {placed && order.paymentMethod === "COD" && (
-        <Banner tone="success" icon="🎉" title="Order placed successfully!" text="You will pay in cash when the order is delivered." />
-      )}
       {payment === "success" && order.paymentStatus === "Paid" && (
-        <Banner tone="success" icon="✅" title="Payment successful!" text={`We received ${formatPrice(order.totalPrice)}. Your order is confirmed.`} />
+        <Banner tone="success" icon="🎉" title="Order placed successfully!" text={`We received your payment of ${formatPrice(order.totalPrice)}. Your order is confirmed and we'll email you at every step.`} />
       )}
-      {(payment === "failed" || (canPay && order.paymentStatus === "Failed")) && (
-        <Banner
-          tone="error"
-          icon="⚠️"
-          title="Payment not completed"
-          text={order.payment?.error || "Your UPI payment did not go through. You can try again below."}
-        />
+      {order.paymentStatus === "Refunded" && (
+        <Banner tone="info" icon="💸" title="Refund started" text={`${formatPrice(order.totalPrice)} is being refunded to your UPI account. It usually takes 5–7 working days.`} />
       )}
 
       <div className="bg-white rounded-2xl shadow-sm p-6">
@@ -92,18 +76,12 @@ export default function OrderDetail({ id }: { id: string }) {
         </div>
         <OrderTracker order={order} />
 
-        {(canPay || canCancel) && (
-          <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-stone-100">
-            {canPay && (
-              <button onClick={payNow} disabled={busy} className="bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-amber-800 disabled:opacity-60">
-                📱 Pay {formatPrice(order.totalPrice)} with UPI
-              </button>
-            )}
-            {canCancel && (
-              <button onClick={cancel} disabled={busy} className="border border-rose-300 text-rose-600 px-6 py-2.5 rounded-lg hover:bg-rose-50 disabled:opacity-60">
-                Cancel Order
-              </button>
-            )}
+        {canCancel && (
+          <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-stone-100">
+            <button onClick={cancel} disabled={busy} className="border border-rose-300 text-rose-600 px-6 py-2.5 rounded-lg hover:bg-rose-50 disabled:opacity-60">
+              {busy ? "Cancelling..." : "Cancel Order"}
+            </button>
+            {isPaid && <span className="text-sm text-stone-500">You get a full refund if you cancel before it ships.</span>}
           </div>
         )}
       </div>
@@ -121,10 +99,12 @@ export default function OrderDetail({ id }: { id: string }) {
 
         <div className="bg-white rounded-2xl shadow-sm p-6">
           <h2 className="font-semibold text-stone-900 mb-3">Payment</h2>
-          <p className="text-stone-800">{order.paymentMethod === "COD" ? "💵 Cash on Delivery" : "📱 UPI (PayU)"}</p>
+          <p className="text-stone-800">{order.paymentMethod === "COD" ? "💵 Cash on Delivery" : "📱 UPI (Razorpay)"}</p>
           <p className="text-sm text-stone-600 mt-1">Status: {order.paymentStatus}</p>
-          {order.payment?.payuId && <p className="text-sm text-stone-600">PayU ID: {order.payment.payuId}</p>}
+          {order.payment?.vpa && <p className="text-sm text-stone-600">Paid from: {order.payment.vpa}</p>}
+          {order.payment?.paymentId && <p className="text-sm text-stone-600">Payment ID: {order.payment.paymentId}</p>}
           {order.payment?.paidAt && <p className="text-sm text-stone-600">Paid on: {formatDate(order.payment.paidAt)}</p>}
+          {order.payment?.refundedAt && <p className="text-sm text-stone-600">Refund started: {formatDate(order.payment.refundedAt)}</p>}
         </div>
       </div>
 
@@ -144,7 +124,7 @@ export default function OrderDetail({ id }: { id: string }) {
         </div>
         <div className="border-t border-stone-200 mt-5 pt-4 space-y-1 text-stone-600">
           <div className="flex justify-between"><span>Items</span><span>{formatPrice(order.itemsPrice)}</span></div>
-          <div className="flex justify-between"><span>Delivery Charges</span><span>{formatPrice(order.deliveryCharge)}</span></div>
+          <div className="flex justify-between"><span>Delivery Charges</span><span>{order.deliveryCharge ? formatPrice(order.deliveryCharge) : <span className="text-emerald-700 font-medium">FREE</span>}</span></div>
           <div className="flex justify-between font-bold text-stone-900 text-lg pt-2"><span>Total</span><span>{formatPrice(order.totalPrice)}</span></div>
         </div>
       </div>
@@ -166,8 +146,8 @@ export default function OrderDetail({ id }: { id: string }) {
   );
 }
 
-function Banner({ tone, icon, title, text }: { tone: "success" | "error"; icon: string; title: string; text: string }) {
-  const styles = tone === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-rose-50 border-rose-200 text-rose-800";
+function Banner({ tone, icon, title, text }: { tone: "success" | "info"; icon: string; title: string; text: string }) {
+  const styles = tone === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-sky-50 border-sky-200 text-sky-800";
   return (
     <div className={`border rounded-2xl p-5 flex gap-4 items-start ${styles}`}>
       <span className="text-3xl">{icon}</span>

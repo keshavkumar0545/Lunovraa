@@ -1,5 +1,4 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-export const DELIVERY_CHARGE = 40; // must match backend (orderController.js)
 export const PLACEHOLDER_IMG = "https://placehold.co/600x600?text=DecorNest";
 
 export type Category = { _id: string; name: string; slug: string; icon?: string };
@@ -38,9 +37,9 @@ export type Order = {
   itemsPrice: number;
   deliveryCharge: number;
   totalPrice: number;
-  paymentMethod: "COD" | "UPI";
+  paymentMethod: "COD" | "UPI"; // new orders are always UPI ("COD" only on old orders)
   paymentStatus: PaymentStatus;
-  payment?: { txnid?: string; payuId?: string; mode?: string; error?: string; paidAt?: string };
+  payment?: { gatewayOrderId?: string; paymentId?: string; mode?: string; vpa?: string; error?: string; paidAt?: string; refundId?: string; refundedAt?: string };
   status: OrderStatus;
   statusHistory: { status: string; note?: string; date: string }[];
   createdAt: string;

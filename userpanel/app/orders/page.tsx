@@ -65,7 +65,7 @@ export default function OrdersPage() {
                     {order.items.map((i) => i.name).join(", ")}
                   </p>
                   <p className="text-sm text-stone-500">
-                    {order.paymentMethod === "COD" ? "Cash on Delivery" : "UPI"} · {order.items.reduce((s, i) => s + i.qty, 0)} item(s)
+                    {order.paymentMethod === "COD" ? "Cash on Delivery" : "Paid by UPI"} · {order.items.reduce((s, i) => s + i.qty, 0)} item(s)
                   </p>
                 </div>
                 <div className="text-right">

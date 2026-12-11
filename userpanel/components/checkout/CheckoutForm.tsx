@@ -4,16 +4,16 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import LoginPrompt from "@/components/LoginPrompt";
 import PriceSummary from "./PriceSummary";
-import { api, Address, DELIVERY_CHARGE, formatPrice, Order, PLACEHOLDER_IMG, User } from "@/lib/api";
+import { Address, formatPrice, PLACEHOLDER_IMG, User } from "@/lib/api";
 import { parseJSON } from "@/lib/storage";
-import { startPayuPayment } from "@/lib/payu";
+import { payWithRazorpay } from "@/lib/razorpay";
 
 export type CheckoutLine = { productId: string; name: string; image?: string; price: number; qty: number };
 
 type Props = {
   lines: CheckoutLine[];
   redirectAfterLogin: string; // where to come back after login
-  onOrderPlaced?: (order: Order) => void;
+  onOrderPlaced?: (orderId: string) => void; // called only after the payment is confirmed
 };
 
 const ADDRESS_KEY = "decornest_address";
@@ -38,59 +38,52 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
     phone: user.phone || "",
     ...parseJSON<Partial<Address>>(localStorage.getItem(ADDRESS_KEY), {}),
   }));
-  const [paymentMethod, setPaymentMethod] = useState<"COD" | "UPI">("COD");
   const [error, setError] = useState("");
-  const [placing, setPlacing] = useState(false);
+  const [info, setInfo] = useState("");
+  const [paying, setPaying] = useState(false);
 
   const itemsPrice = lines.reduce((sum, l) => sum + l.price * l.qty, 0);
   const itemCount = lines.reduce((sum, l) => sum + l.qty, 0);
-  const total = itemsPrice + DELIVERY_CHARGE;
+  const total = itemsPrice; // free delivery
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setAddress((a) => ({ ...a, [e.target.name]: e.target.value }));
 
-  const placeOrder = async (e: FormEvent) => {
+  const pay = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+    setInfo("");
     if (!/^[6-9]\d{9}$/.test(address.phone)) return setError("Enter a valid 10-digit mobile number");
     if (!/^\d{6}$/.test(address.pincode)) return setError("Enter a valid 6-digit pincode");
     if (lines.length === 0) return setError("No products to order");
 
-    setPlacing(true);
-    let order: Order;
-    try {
-      order = await api<Order>("/api/orders", {
-        method: "POST",
-        body: JSON.stringify({
-          items: lines.map((l) => ({ productId: l.productId, qty: l.qty })),
-          shippingAddress: address,
-          paymentMethod,
-        }),
-      });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not place order");
-      setPlacing(false);
-      return;
-    }
-
+    setPaying(true);
     localStorage.setItem(ADDRESS_KEY, JSON.stringify(address));
-    onOrderPlaced?.(order);
-
-    if (paymentMethod === "COD") {
-      router.push(`/orders/${order._id}?placed=1`);
-      return;
-    }
-
-    // UPI → go to PayU payment page
     try {
-      await startPayuPayment(order._id);
-    } catch {
-      router.push(`/orders/${order._id}?payment=failed`);
+      const result = await payWithRazorpay(
+        lines.map((l) => ({ productId: l.productId, qty: l.qty })),
+        address
+      );
+      if (result.status === "paid") {
+        onOrderPlaced?.(result.orderId);
+        router.push(`/orders/${result.orderId}?payment=success`);
+        return; // keep the button disabled while the order page opens
+      }
+      if (result.status === "pending") {
+        onOrderPlaced?.("");
+        setInfo(result.message);
+        setTimeout(() => router.push("/orders"), 2500);
+        return;
+      }
+      setError(result.message); // cancelled or failed: nothing was ordered
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start payment");
     }
+    setPaying(false);
   };
 
   return (
-    <form onSubmit={placeOrder} className="grid lg:grid-cols-[1fr_380px] gap-8">
+    <form onSubmit={pay} className="grid lg:grid-cols-[1fr_380px] gap-8">
       <div className="space-y-6">
         {/* Address */}
         <section className="bg-white rounded-2xl shadow-sm p-6">
@@ -105,33 +98,18 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
           </div>
         </section>
 
-        {/* Payment */}
+        {/* Payment (UPI only) */}
         <section className="bg-white rounded-2xl shadow-sm p-6">
-          <h2 className="text-lg font-semibold text-stone-900 mb-4">2. Payment Method</h2>
-          <div className="space-y-3">
-            {[
-              { value: "COD" as const, title: "💵 Cash on Delivery", desc: "Pay in cash when your order arrives" },
-              { value: "UPI" as const, title: "📱 UPI Payment", desc: "Google Pay, PhonePe, Paytm, BHIM — secure payment via PayU" },
-            ].map((opt) => (
-              <label
-                key={opt.value}
-                className={`flex items-start gap-3 rounded-xl p-4 cursor-pointer border-2 transition ${
-                  paymentMethod === opt.value ? "border-amber-700 bg-amber-50" : "border-stone-200 hover:border-stone-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  checked={paymentMethod === opt.value}
-                  onChange={() => setPaymentMethod(opt.value)}
-                  className="accent-amber-700 w-4 h-4 mt-1"
-                />
-                <span>
-                  <span className="block font-medium text-stone-800">{opt.title}</span>
-                  <span className="block text-sm text-stone-500">{opt.desc}</span>
-                </span>
-              </label>
-            ))}
+          <h2 className="text-lg font-semibold text-stone-900 mb-4">2. Payment</h2>
+          <div className="flex items-start gap-4 rounded-xl p-4 border-2 border-amber-700 bg-amber-50">
+            <span className="text-3xl">📱</span>
+            <div>
+              <p className="font-semibold text-stone-800">UPI — Google Pay, PhonePe, Paytm, BHIM &amp; more</p>
+              <p className="text-sm text-stone-600 mt-1">
+                On a computer, scan the QR code with any UPI app. On a phone, tap your UPI app to pay.
+              </p>
+              <p className="text-xs text-stone-500 mt-2">🔒 Payments are processed securely by Razorpay. Your order is placed only after the payment is successful.</p>
+            </div>
           </div>
         </section>
       </div>
@@ -155,18 +133,15 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
         <PriceSummary itemsPrice={itemsPrice} itemCount={itemCount} />
 
         {error && <p className="bg-rose-50 text-rose-700 text-sm rounded-lg px-4 py-3 mt-4">{error}</p>}
+        {info && <p className="bg-emerald-50 text-emerald-800 text-sm rounded-lg px-4 py-3 mt-4">{info}</p>}
 
         <button
-          disabled={placing || lines.length === 0}
+          disabled={paying || lines.length === 0}
           className="w-full bg-amber-700 text-white font-semibold py-3.5 rounded-lg hover:bg-amber-800 mt-6 disabled:opacity-60"
         >
-          {placing
-            ? paymentMethod === "UPI" ? "Opening payment page..." : "Placing order..."
-            : paymentMethod === "UPI" ? `Pay ${formatPrice(total)} with UPI` : `Place Order · ${formatPrice(total)}`}
+          {paying ? "Waiting for payment..." : `Pay ${formatPrice(total)} with UPI`}
         </button>
-        <p className="text-xs text-stone-500 text-center mt-3">
-          {paymentMethod === "UPI" ? "You will be taken to PayU's secure page to pay." : "Pay when your order is delivered."}
-        </p>
+        <p className="text-xs text-stone-500 text-center mt-3">A secure Razorpay window will open. No money is taken if you close it.</p>
       </aside>
     </form>
   );
