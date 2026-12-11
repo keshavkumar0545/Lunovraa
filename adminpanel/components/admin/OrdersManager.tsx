@@ -1,23 +1,36 @@
 "use client";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
+import { btnSecondary, Card } from "./AdminShell";
+import Drawer from "./Drawer";
+import Icon from "./Icon";
 import { adminApi } from "@/lib/adminApi";
-import { formatDate, formatPrice, Order, OrderStatus, PaymentStatus, PLACEHOLDER_IMG, shortId } from "@/lib/api";
+import { customerOf, formatDate, formatPrice, Order, OrderStatus, PLACEHOLDER_IMG, shortId } from "@/lib/api";
 import { OrderStatusBadge, PaymentStatusBadge } from "@/components/orders/StatusBadge";
 
 const STATUSES: OrderStatus[] = ["Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
-const PAYMENT_STATUSES: PaymentStatus[] = ["Pending", "Paid", "Failed", "Refunded"];
+// What the admin can move an order to next
+const NEXT_STEP: Partial<Record<OrderStatus, OrderStatus>> = {
+  Pending: "Confirmed",
+  Confirmed: "Shipped",
+  Shipped: "Out for Delivery",
+  "Out for Delivery": "Delivered",
+};
+
+const shortDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const shortTime = (iso: string) => new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 
 export default function OrdersManager({ onChanged }: { onChanged?: () => void }) {
-  const [filter, setFilter] = useState<OrderStatus | "">("");
   const [orders, setOrders] = useState<Order[] | null>(null);
+  const [filter, setFilter] = useState<OrderStatus | "">("");
+  const [search, setSearch] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [error, setError] = useState("");
-
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    adminApi<Order[]>(`/api/orders${filter ? `?status=${encodeURIComponent(filter)}` : ""}`)
+    adminApi<Order[]>("/api/orders")
       .then((data) => {
         if (cancelled) return;
         setOrders(data);
@@ -27,82 +40,190 @@ export default function OrdersManager({ onChanged }: { onChanged?: () => void })
     return () => {
       cancelled = true;
     };
-  }, [filter, reloadKey]);
+  }, [reloadKey]);
 
-  const changeFilter = (s: OrderStatus | "") => {
-    setFilter(s);
-    setOrders(null);
-  };
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { "": orders?.length || 0 };
+    for (const o of orders || []) c[o.status] = (c[o.status] || 0) + 1;
+    return c;
+  }, [orders]);
+
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (orders || []).filter((o) => {
+      if (filter && o.status !== filter) return false;
+      if (!q) return true;
+      const c = customerOf(o);
+      return [shortId(o._id), o._id, c?.name, c?.email, o.shippingAddress.fullName, o.shippingAddress.phone, o.shippingAddress.city, o.payment?.paymentId]
+        .some((v) => v?.toLowerCase().includes(q));
+    });
+  }, [orders, filter, search]);
+
+  const open = orders?.find((o) => o._id === openId) || null;
 
   const replace = (updated: Order) => {
-    setOrders((list) => list?.map((o) => (o._id === updated._id ? updated : o)) ?? null);
+    setOrders((list) => list?.map((o) => (o._id === updated._id ? { ...updated, user: o.user } : o)) ?? null);
     onChanged?.();
   };
 
+  const exportCsv = () => {
+    const rows = [
+      ["Order", "Date", "Customer", "Email", "Phone", "City", "Items", "Amount", "Payment", "Status", "Razorpay Payment ID"],
+      ...visible.map((o) => [
+        shortId(o._id),
+        formatDate(o.createdAt),
+        customerOf(o)?.name || o.shippingAddress.fullName,
+        customerOf(o)?.email || "",
+        o.shippingAddress.phone,
+        o.shippingAddress.city,
+        o.items.map((i) => `${i.name} x${i.qty}`).join("; "),
+        o.totalPrice,
+        o.paymentStatus,
+        o.status,
+        o.payment?.paymentId || "",
+      ]),
+    ];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = `orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  };
+
   return (
-    <div>
-      <div className="flex flex-wrap gap-2 mb-5">
+    <Card className="overflow-hidden">
+      {/* Status tabs */}
+      <div className="flex gap-1 overflow-x-auto px-4 pt-3 border-b border-stone-200">
         {(["", ...STATUSES] as const).map((s) => (
           <button
             key={s || "all"}
-            onClick={() => changeFilter(s)}
-            className={`text-sm px-3 py-1.5 rounded-full border ${filter === s ? "bg-amber-700 text-white border-amber-700" : "border-stone-300 hover:border-amber-700"}`}
+            onClick={() => setFilter(s)}
+            className={`whitespace-nowrap px-3 py-2.5 text-sm font-medium border-b-2 -mb-px transition ${
+              filter === s ? "border-amber-600 text-amber-700" : "border-transparent text-stone-500 hover:text-stone-800"
+            }`}
           >
-            {s || "All"}
+            {s || "All orders"}
+            <span className={`ml-2 text-xs px-1.5 py-0.5 rounded-full ${filter === s ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-600"}`}>
+              {counts[s] || 0}
+            </span>
           </button>
         ))}
-        <button onClick={() => setReloadKey((k) => k + 1)} className="ml-auto text-sm text-amber-700 hover:underline">↻ Refresh</button>
       </div>
 
-      {error && <p className="bg-rose-50 text-rose-700 rounded-lg px-4 py-3 mb-4">{error}</p>}
+      {/* Search + actions */}
+      <div className="flex flex-wrap items-center gap-3 p-4 border-b border-stone-200">
+        <div className="relative flex-1 min-w-60">
+          <Icon name="search" className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search order no., customer, phone, city or payment ID..."
+            className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+        <button onClick={() => setReloadKey((k) => k + 1)} className={btnSecondary}><Icon name="refresh" className="w-4 h-4" />Refresh</button>
+        <button onClick={exportCsv} disabled={!visible.length} className={btnSecondary}><Icon name="download" className="w-4 h-4" />Export CSV</button>
+      </div>
+
+      {error && <p className="m-4 bg-rose-50 text-rose-700 rounded-lg px-4 py-3 text-sm">{error}</p>}
+
       {orders === null ? (
-        <p className="text-stone-500">Loading orders...</p>
-      ) : orders.length === 0 ? (
-        <p className="text-stone-500 bg-stone-50 rounded-xl p-8 text-center">No orders here.</p>
+        <div className="p-6 space-y-3">
+          {Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-12 bg-stone-100 rounded animate-pulse" />)}
+        </div>
+      ) : visible.length === 0 ? (
+        <p className="p-12 text-center text-stone-500">No orders found.</p>
       ) : (
-        <div className="space-y-3">
-          {orders.map((order) => (
-            <OrderRow
-              key={order._id}
-              order={order}
-              open={openId === order._id}
-              onToggle={() => setOpenId(openId === order._id ? null : order._id)}
-              onUpdated={replace}
-            />
-          ))}
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-stone-50 text-stone-500 text-xs uppercase tracking-wide">
+              <tr>
+                <th className="text-left font-medium px-4 py-3">Order</th>
+                <th className="text-left font-medium px-4 py-3">Date</th>
+                <th className="text-left font-medium px-4 py-3">Customer</th>
+                <th className="text-left font-medium px-4 py-3">Items</th>
+                <th className="text-right font-medium px-4 py-3">Amount</th>
+                <th className="text-left font-medium px-4 py-3">Payment</th>
+                <th className="text-left font-medium px-4 py-3">Status</th>
+                <th className="px-4 py-3" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100">
+              {visible.map((o) => {
+                const c = customerOf(o);
+                const qty = o.items.reduce((s, i) => s + i.qty, 0);
+                return (
+                  <tr key={o._id} onClick={() => setOpenId(o._id)} className="hover:bg-amber-50/40 cursor-pointer">
+                    <td className="px-4 py-3 font-semibold text-stone-900">{shortId(o._id)}</td>
+                    <td className="px-4 py-3 text-stone-600 whitespace-nowrap">
+                      {shortDate(o.createdAt)}
+                      <span className="block text-xs text-stone-400">{shortTime(o.createdAt)}</span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-stone-800">{c?.name || o.shippingAddress.fullName}</p>
+                      <p className="text-xs text-stone-500">{o.shippingAddress.city} · {o.shippingAddress.phone}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2">
+                        <div className="flex -space-x-2">
+                          {o.items.slice(0, 3).map((i, n) => (
+                            <img key={n} src={i.image || PLACEHOLDER_IMG} alt="" className="w-8 h-8 rounded-md object-cover ring-2 ring-white" />
+                          ))}
+                        </div>
+                        <span className="text-stone-500 text-xs">{qty} item{qty > 1 ? "s" : ""}</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-right font-semibold text-stone-900">{formatPrice(o.totalPrice)}</td>
+                    <td className="px-4 py-3"><PaymentStatusBadge status={o.paymentStatus} /></td>
+                    <td className="px-4 py-3"><OrderStatusBadge status={o.status} /></td>
+                    <td className="px-4 py-3 text-stone-400"><Icon name="arrow" className="w-4 h-4" /></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
-    </div>
+
+      {orders && (
+        <p className="px-4 py-3 text-xs text-stone-500 border-t border-stone-200 bg-stone-50">
+          Showing {visible.length} of {orders.length} orders · {formatPrice(visible.filter((o) => o.paymentStatus === "Paid").reduce((s, o) => s + o.totalPrice, 0))} paid
+        </p>
+      )}
+
+      {open && <OrderDrawer key={open._id} order={open} onClose={() => setOpenId(null)} onUpdated={replace} />}
+    </Card>
   );
 }
 
-function OrderRow({ order, open, onToggle, onUpdated }: { order: Order; open: boolean; onToggle: () => void; onUpdated: (o: Order) => void }) {
-  const [status, setStatus] = useState<OrderStatus>(order.status);
-  const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(order.paymentStatus);
+function OrderDrawer({ order, onClose, onUpdated }: { order: Order; onClose: () => void; onUpdated: (o: Order) => void }) {
+  const customer = customerOf(order);
+  const a = order.shippingAddress;
+  const [status, setStatus] = useState<OrderStatus>(NEXT_STEP[order.status] || order.status);
   const [note, setNote] = useState("");
-  const [notify, setNotify] = useState(true); // email the customer about this update
+  const [notify, setNotify] = useState(true);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
 
-  const customer = typeof order.user === "object" ? order.user : null;
-  const changed = status !== order.status || paymentStatus !== order.paymentStatus;
+  const willRefund = status === "Cancelled" && order.paymentStatus === "Paid" && !!order.payment?.paymentId;
 
-  const save = async () => {
-    if (status === "Cancelled" && !confirm("Cancel this order? Stock will be added back.")) return;
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (status === order.status) return;
+    if (status === "Cancelled" && !confirm(willRefund ? `Cancel this order and refund ${formatPrice(order.totalPrice)} to the customer?` : "Cancel this order?")) return;
     setSaving(true);
     setMsg("");
     try {
-      const updated = await adminApi<Order>(`/api/orders/${order._id}/status`, {
+      const updated = await adminApi<Order & { emailSent?: boolean }>(`/api/orders/${order._id}/status`, {
         method: "PUT",
-        body: JSON.stringify({ status, paymentStatus, note, notify }),
+        body: JSON.stringify({ status, note, notify }),
       });
       onUpdated(updated);
-      setStatus(updated.status);
-      setPaymentStatus(updated.paymentStatus);
       setNote("");
+      setStatus(NEXT_STEP[updated.status] || updated.status);
       if (!notify) setMsg("✓ Saved (no email sent)");
       else if (updated.emailSent) setMsg(`✓ Saved · email sent to ${customer?.email}`);
-      else setMsg("✓ Saved · ⚠️ email could not be sent (check SMTP settings in backend .env)");
+      else setMsg("✓ Saved · ⚠️ email could not be sent (check SMTP settings)");
     } catch (err) {
       setMsg(err instanceof Error ? err.message : "Could not save");
     } finally {
@@ -111,88 +232,136 @@ function OrderRow({ order, open, onToggle, onUpdated }: { order: Order; open: bo
   };
 
   return (
-    <div className="border border-stone-200 rounded-xl overflow-hidden">
-      <button onClick={onToggle} className="w-full text-left px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 hover:bg-stone-50">
-        <span className="font-semibold text-stone-800 w-28">{shortId(order._id)}</span>
-        <span className="text-sm text-stone-500 w-44">{formatDate(order.createdAt)}</span>
-        <span className="text-sm text-stone-700 flex-1 min-w-32">{customer?.name || order.shippingAddress.fullName}</span>
-        <span className="text-sm text-stone-600 w-16">{order.paymentMethod}</span>
-        <span className="font-semibold w-20">{formatPrice(order.totalPrice)}</span>
-        <span className="flex gap-2">
-          <OrderStatusBadge status={order.status} />
-          <PaymentStatusBadge status={order.paymentStatus} />
-        </span>
-        <span className="text-stone-400">{open ? "▲" : "▼"}</span>
-      </button>
-
-      {open && (
-        <div className="border-t border-stone-200 p-4 grid md:grid-cols-3 gap-6 bg-stone-50/50">
-          <div>
-            <h4 className="font-semibold text-sm text-stone-900 mb-2">Items</h4>
-            <div className="space-y-2">
-              {order.items.map((item, i) => (
-                <div key={i} className="flex gap-2 items-center text-sm">
-                  <img src={item.image || PLACEHOLDER_IMG} alt="" className="w-10 h-10 rounded object-cover" />
-                  <span className="flex-1">{item.name} × {item.qty}</span>
-                  <span>{formatPrice(item.price * item.qty)}</span>
-                </div>
+    <Drawer
+      onClose={onClose}
+      title={<span className="flex flex-wrap items-center gap-2">Order {shortId(order._id)} <OrderStatusBadge status={order.status} /> <PaymentStatusBadge status={order.paymentStatus} /></span>}
+      subtitle={`Placed on ${formatDate(order.createdAt)}`}
+    >
+      {/* Update status */}
+      <Section title="Update order">
+        {order.status === "Cancelled" ? (
+          <p className="text-sm text-stone-500">This order is cancelled and can&apos;t be changed.</p>
+        ) : (
+          <form onSubmit={save} className="space-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {STATUSES.filter((s) => s !== "Pending").map((s) => (
+                <button
+                  type="button"
+                  key={s}
+                  onClick={() => setStatus(s)}
+                  className={`text-sm px-3 py-2 rounded-lg border transition ${
+                    status === s
+                      ? s === "Cancelled" ? "border-rose-500 bg-rose-50 text-rose-700 font-semibold" : "border-amber-500 bg-amber-50 text-amber-800 font-semibold"
+                      : "border-stone-200 bg-white text-stone-600 hover:border-stone-300"
+                  } ${order.status === s ? "ring-2 ring-offset-1 ring-stone-300" : ""}`}
+                >
+                  {s}
+                  {order.status === s && <span className="block text-[10px] font-normal text-stone-400">current</span>}
+                </button>
               ))}
             </div>
-            <p className="text-sm text-stone-600 mt-3">
-              Items {formatPrice(order.itemsPrice)} + Delivery {formatPrice(order.deliveryCharge)} = <b>{formatPrice(order.totalPrice)}</b>
-            </p>
-          </div>
-
-          <div className="text-sm">
-            <h4 className="font-semibold text-stone-900 mb-2">Customer &amp; Address</h4>
-            {customer && <p className="text-stone-600">{customer.email}</p>}
-            <p className="text-stone-800 mt-1">{order.shippingAddress.fullName} · {order.shippingAddress.phone}</p>
-            <p className="text-stone-600">{order.shippingAddress.street}</p>
-            <p className="text-stone-600">{order.shippingAddress.city}, {order.shippingAddress.state} - {order.shippingAddress.pincode}</p>
-            {order.payment?.payuId && <p className="text-stone-600 mt-2">PayU ID: {order.payment.payuId}</p>}
-            {order.payment?.txnid && <p className="text-stone-600">Txn: {order.payment.txnid}</p>}
-          </div>
-
-          <div className="text-sm space-y-3">
-            <h4 className="font-semibold text-stone-900">Update Order</h4>
-            {order.status === "Cancelled" ? (
-              <p className="text-stone-500">This order is cancelled and can&apos;t be changed.</p>
-            ) : (
-              <>
-                <label className="block">
-                  <span className="text-stone-600">Order status</span>
-                  <select value={status} onChange={(e) => setStatus(e.target.value as OrderStatus)} className="w-full border border-stone-300 rounded-lg px-3 py-2 mt-1 bg-white">
-                    {STATUSES.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                </label>
-                <label className="block">
-                  <span className="text-stone-600">Payment status</span>
-                  <select value={paymentStatus} onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)} className="w-full border border-stone-300 rounded-lg px-3 py-2 mt-1 bg-white">
-                    {PAYMENT_STATUSES.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                </label>
-                <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="Note for customer (optional), e.g. courier & tracking no." className="w-full border border-stone-300 rounded-lg px-3 py-2" />
-                <label className="flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="w-4 h-4 accent-amber-700" />
-                  <span className="text-stone-700">📧 Email the customer about this update</span>
-                </label>
-                <button onClick={save} disabled={!changed || saving} className="w-full bg-amber-700 text-white font-semibold py-2 rounded-lg hover:bg-amber-800 disabled:opacity-50">
-                  {saving ? "Saving..." : "Save Changes"}
-                </button>
-              </>
+            {willRefund && (
+              <p className="flex gap-2 text-sm bg-rose-50 text-rose-700 rounded-lg px-3 py-2">
+                <Icon name="alert" className="w-4 h-4 mt-0.5 shrink-0" />
+                Cancelling refunds {formatPrice(order.totalPrice)} to the customer&apos;s UPI account automatically.
+              </p>
             )}
-            {msg && <p className={msg.includes("⚠️") || !msg.startsWith("✓") ? "text-rose-600" : "text-emerald-700"}>{msg}</p>}
-            {customer?.email && <SendEmail orderId={order._id} email={customer.email} />}
-          </div>
-        </div>
-      )}
-    </div>
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              rows={2}
+              placeholder="Note for the customer (optional) — e.g. courier name & tracking number"
+              className="w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-center gap-2 text-sm text-stone-700 cursor-pointer select-none">
+                <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="w-4 h-4 accent-amber-600" />
+                Email the customer about this update
+              </label>
+              <button disabled={saving || status === order.status} className="bg-amber-600 text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-amber-700 disabled:opacity-50">
+                {saving ? "Saving..." : status === order.status ? "No change" : `Mark as ${status}`}
+              </button>
+            </div>
+          </form>
+        )}
+        {msg && <p className={`text-sm mt-3 ${msg.startsWith("✓") && !msg.includes("⚠️") ? "text-emerald-700" : "text-rose-600"}`}>{msg}</p>}
+      </Section>
+
+      <div className="grid sm:grid-cols-2 gap-5">
+        <Section title="Customer">
+          <p className="font-medium text-stone-900">{customer?.name || a.fullName}</p>
+          {customer?.email && <p className="text-sm text-stone-600 break-all">{customer.email}</p>}
+          <p className="text-sm text-stone-600">{customer?.phone || a.phone}</p>
+        </Section>
+        <Section title="Delivery address">
+          <p className="font-medium text-stone-900">{a.fullName} · {a.phone}</p>
+          <p className="text-sm text-stone-600">{a.street}</p>
+          <p className="text-sm text-stone-600">{a.city}, {a.state} - {a.pincode}</p>
+        </Section>
+      </div>
+
+      <Section title={`Items (${order.items.reduce((s, i) => s + i.qty, 0)})`}>
+        <ul className="divide-y divide-stone-100">
+          {order.items.map((item, i) => (
+            <li key={i} className="flex items-center gap-3 py-2.5">
+              <img src={item.image || PLACEHOLDER_IMG} alt="" className="w-12 h-12 rounded-lg object-cover" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-stone-800 truncate">{item.name}</p>
+                <p className="text-xs text-stone-500">{item.qty} × {formatPrice(item.price)}</p>
+              </div>
+              <p className="text-sm font-semibold">{formatPrice(item.price * item.qty)}</p>
+            </li>
+          ))}
+        </ul>
+        <dl className="text-sm border-t border-stone-200 mt-2 pt-3 space-y-1">
+          <div className="flex justify-between text-stone-600"><dt>Subtotal</dt><dd>{formatPrice(order.itemsPrice)}</dd></div>
+          <div className="flex justify-between text-stone-600"><dt>Delivery</dt><dd>{order.deliveryCharge ? formatPrice(order.deliveryCharge) : "Free"}</dd></div>
+          <div className="flex justify-between font-semibold text-stone-900 text-base pt-1"><dt>Total</dt><dd>{formatPrice(order.totalPrice)}</dd></div>
+        </dl>
+      </Section>
+
+      <Section title="Payment">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+          <dt className="text-stone-500">Method</dt><dd className="text-stone-800">{order.paymentMethod === "COD" ? "Cash on Delivery (old order)" : `UPI via Razorpay${order.payment?.mode ? ` (${order.payment.mode})` : ""}`}</dd>
+          <dt className="text-stone-500">Status</dt><dd><PaymentStatusBadge status={order.paymentStatus} /></dd>
+          {order.payment?.vpa && <><dt className="text-stone-500">Paid from</dt><dd className="text-stone-800">{order.payment.vpa}</dd></>}
+          {order.payment?.paidAt && <><dt className="text-stone-500">Paid on</dt><dd className="text-stone-800">{formatDate(order.payment.paidAt)}</dd></>}
+          {order.payment?.paymentId && <><dt className="text-stone-500">Payment ID</dt><dd className="font-mono text-xs text-stone-800 break-all">{order.payment.paymentId}</dd></>}
+          {order.payment?.gatewayOrderId && <><dt className="text-stone-500">Razorpay order</dt><dd className="font-mono text-xs text-stone-800 break-all">{order.payment.gatewayOrderId}</dd></>}
+          {order.payment?.refundId && <><dt className="text-stone-500">Refund ID</dt><dd className="font-mono text-xs text-stone-800 break-all">{order.payment.refundId}</dd></>}
+          {order.payment?.refundedAt && <><dt className="text-stone-500">Refunded on</dt><dd className="text-stone-800">{formatDate(order.payment.refundedAt)}</dd></>}
+        </dl>
+      </Section>
+
+      <Section title="Timeline">
+        <ol className="relative border-l-2 border-stone-200 ml-1.5 space-y-4">
+          {[...order.statusHistory].reverse().map((h, i) => (
+            <li key={i} className="pl-5 relative">
+              <span className={`absolute -left-[7px] top-1 w-3 h-3 rounded-full ring-4 ring-white ${i === 0 ? "bg-amber-500" : "bg-stone-300"}`} />
+              <p className="text-sm font-medium text-stone-800">{h.status}</p>
+              {h.note && <p className="text-sm text-stone-600">{h.note}</p>}
+              <p className="text-xs text-stone-400">{formatDate(h.date)}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {customer?.email && <SendEmail orderId={order._id} email={customer.email} />}
+    </Drawer>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="bg-white rounded-xl border border-stone-200 p-5">
+      <h4 className="text-xs font-semibold uppercase tracking-wide text-stone-500 mb-3">{title}</h4>
+      {children}
+    </section>
   );
 }
 
 // Write any message to the customer (e.g. delay, courier details)
 function SendEmail({ orderId, email }: { orderId: string; email: string }) {
-  const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
@@ -217,24 +386,21 @@ function SendEmail({ orderId, email }: { orderId: string; email: string }) {
     }
   };
 
-  if (!open) {
-    return (
-      <button onClick={() => setOpen(true)} className="w-full border border-amber-300 text-amber-800 py-2 rounded-lg hover:bg-amber-50">
-        ✉️ Write an email to customer
-      </button>
-    );
-  }
+  const input = "w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500";
 
   return (
-    <form onSubmit={send} className="border border-amber-200 bg-white rounded-lg p-3 space-y-2">
-      <p className="text-stone-500">To: {email}</p>
-      <input required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" className="w-full border border-stone-300 rounded-lg px-3 py-2" />
-      <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={3} placeholder="Message" className="w-full border border-stone-300 rounded-lg px-3 py-2" />
-      <div className="flex gap-2">
-        <button disabled={sending} className="flex-1 bg-amber-700 text-white py-2 rounded-lg disabled:opacity-60">{sending ? "Sending..." : "Send Email"}</button>
-        <button type="button" onClick={() => setOpen(false)} className="border border-stone-300 px-3 rounded-lg">Close</button>
-      </div>
-      {result && <p className={result.startsWith("✓") ? "text-emerald-700" : "text-rose-600"}>{result}</p>}
-    </form>
+    <Section title="Email the customer">
+      <form onSubmit={send} className="space-y-2">
+        <p className="text-sm text-stone-500 flex items-center gap-2"><Icon name="mail" className="w-4 h-4" /> To: {email}</p>
+        <input required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" className={input} />
+        <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={3} placeholder="Message" className={input} />
+        <div className="flex items-center justify-between gap-3">
+          {result ? <p className={`text-sm ${result.startsWith("✓") ? "text-emerald-700" : "text-rose-600"}`}>{result}</p> : <span />}
+          <button disabled={sending} className="bg-stone-900 text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-stone-800 disabled:opacity-60">
+            {sending ? "Sending..." : "Send email"}
+          </button>
+        </div>
+      </form>
+    </Section>
   );
 }

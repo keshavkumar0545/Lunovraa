@@ -1,7 +1,7 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 export const PLACEHOLDER_IMG = "https://placehold.co/600x600?text=DecorNest";
 
-export type Category = { _id: string; name: string; slug: string; icon?: string };
+export type Category = { _id: string; name: string; slug: string; icon?: string; image?: { url: string }; productCount?: number };
 
 export type Product = {
   _id: string;
@@ -39,7 +39,7 @@ export type Order = {
   totalPrice: number;
   paymentMethod: "COD" | "UPI";
   paymentStatus: PaymentStatus;
-  payment?: { txnid?: string; payuId?: string; mode?: string; error?: string; paidAt?: string };
+  payment?: { gatewayOrderId?: string; paymentId?: string; mode?: string; vpa?: string; error?: string; paidAt?: string; refundId?: string; refundedAt?: string };
   status: OrderStatus;
   statusHistory: { status: string; note?: string; date: string }[];
   createdAt: string;
@@ -60,6 +60,19 @@ export type Customer = {
   totalSpent: number;
   lastOrderAt: string | null;
 };
+
+// Numbers for the dashboard (GET /api/orders/stats)
+export type DashboardStats = {
+  revenue: { total: number; today: number; last30Days: number };
+  orders: { total: number; today: number; paid: number; byStatus: Record<OrderStatus, number> };
+  customers: { total: number; last30Days: number };
+  products: { total: number; lowStock: number; outOfStock: number };
+  last7Days: { date: string; revenue: number; orders: number }[];
+  lowStockProducts: { _id: string; name: string; stock: number; price: number; image?: string }[];
+  recentOrders: Order[];
+};
+
+export const customerOf = (o: Order) => (o.user && typeof o.user === "object" ? o.user : null);
 
 export const formatPrice = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
