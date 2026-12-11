@@ -16,11 +16,18 @@ const STATUS_TEXT = {
         ? "Your order is placed. Please complete the UPI payment so we can confirm it."
         : "Your order is placed. You will pay in cash when it is delivered. We will confirm it soon.",
   },
-  Confirmed: { subject: "Your order is confirmed", heading: "Order confirmed ✅", message: () => "Good news! Your order is confirmed and we are packing your items." },
+  Confirmed: {
+    subject: "Order confirmed – payment received",
+    heading: "Thank you for your order! 🎉",
+    message: (o) =>
+      o.paymentStatus === "Paid"
+        ? `We received your UPI payment of ${rupee(o.totalPrice)}. Your order is confirmed and we are packing your items.`
+        : "Good news! Your order is confirmed and we are packing your items.",
+  },
   Shipped: { subject: "Your order has been shipped", heading: "Your order is on the way 🚚", message: () => "Your order has left our warehouse and is on its way to you." },
   "Out for Delivery": { subject: "Your order is out for delivery", heading: "Arriving today 📦", message: (o) => `Our delivery partner will reach you today. Please keep your phone (${o.shippingAddress.phone}) reachable.${o.paymentMethod === "COD" && o.paymentStatus !== "Paid" ? ` Please keep ${rupee(o.totalPrice)} ready for Cash on Delivery.` : ""}` },
   Delivered: { subject: "Your order has been delivered", heading: "Delivered 🏠", message: () => "Your order has been delivered. We hope you love your new decor! Thank you for shopping with DecorNest." },
-  Cancelled: { subject: "Your order has been cancelled", heading: "Order cancelled", message: (o) => (o.paymentStatus === "Paid" || o.paymentStatus === "Refunded" ? "Your order has been cancelled. Any amount you paid will be refunded to your original payment method." : "Your order has been cancelled. You have not been charged.") },
+  Cancelled: { subject: "Your order has been cancelled", heading: "Order cancelled", message: (o) => (o.paymentStatus === "Paid" || o.paymentStatus === "Refunded" ? `Your order has been cancelled. Your full payment of ${rupee(o.totalPrice)} is being refunded to the UPI account you paid from. It usually reaches you in 5–7 working days.` : "Your order has been cancelled. You have not been charged.") },
 };
 
 const PAYMENT_TEXT = {
@@ -69,11 +76,11 @@ function layout({ order, user, heading, message, note }) {
       <p style="margin:16px 0 8px;font-weight:bold">Order ${orderNo(order)}</p>
       <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
         ${items}
-        <tr><td style="padding:6px 0;color:#57534e">Delivery charges</td><td style="text-align:right;color:#57534e">${rupee(order.deliveryCharge)}</td></tr>
+        <tr><td style="padding:6px 0;color:#57534e">Delivery</td><td style="text-align:right;color:#047857">${order.deliveryCharge ? rupee(order.deliveryCharge) : "FREE"}</td></tr>
         <tr><td style="padding:6px 0;font-weight:bold">Total</td><td style="text-align:right;font-weight:bold">${rupee(order.totalPrice)}</td></tr>
       </table>
       <p style="font-size:14px;color:#57534e;margin:16px 0">
-        <b>Payment:</b> ${order.paymentMethod === "COD" ? "Cash on Delivery" : "UPI"} (${esc(order.paymentStatus)})<br/>
+        <b>Payment:</b> ${order.paymentMethod === "COD" ? "Cash on Delivery" : "UPI via Razorpay"} (${esc(order.paymentStatus)})<br/>
         <b>Deliver to:</b> ${esc(a.fullName)}, ${esc(a.street)}, ${esc(a.city)}, ${esc(a.state)} - ${esc(a.pincode)}
       </p>
       <a href="${clientUrl()}/orders/${order._id}" style="display:inline-block;background:#b45309;color:#fff;text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:bold">Track your order</a>

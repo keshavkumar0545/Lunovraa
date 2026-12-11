@@ -24,20 +24,23 @@ const orderSchema = new mongoose.Schema(
       pincode: { type: String, required: true },
     },
 
-    // Prices (always calculated on the server)
+    // Prices (always calculated on the server). Delivery is free.
     itemsPrice: { type: Number, required: true },
-    deliveryCharge: { type: Number, required: true },
+    deliveryCharge: { type: Number, default: 0 },
     totalPrice: { type: Number, required: true },
 
-    // Payment
-    paymentMethod: { type: String, enum: ["COD", "UPI"], required: true },
+    // Payment (new orders are always UPI via Razorpay and already paid; "COD" is kept only for old orders)
+    paymentMethod: { type: String, enum: ["COD", "UPI"], default: "UPI" },
     paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: "Pending" },
     payment: {
-      txnid: String,     // our transaction id sent to PayU
-      payuId: String,    // PayU's id (mihpayid)
-      mode: String,      // UPI, CC, NB ...
+      gatewayOrderId: String, // Razorpay order id (order_...)
+      paymentId: String,      // Razorpay payment id (pay_...)
+      mode: String,           // upi
+      vpa: String,            // customer's UPI ID, if Razorpay shares it
       error: String,
       paidAt: Date,
+      refundId: String,       // Razorpay refund id (rfnd_...)
+      refundedAt: Date,
     },
 
     // Order tracking
@@ -53,6 +56,7 @@ const orderSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-orderSchema.index({ "payment.txnid": 1 });
+orderSchema.index({ "payment.gatewayOrderId": 1 });
+orderSchema.index({ createdAt: -1 });
 
 export default mongoose.model("Order", orderSchema);

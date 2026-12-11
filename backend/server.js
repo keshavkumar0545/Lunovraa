@@ -22,8 +22,9 @@ const allowedOrigins = [
 ].filter(Boolean);
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
+// Razorpay webhook needs the raw body to check its signature, so it must come before express.json()
+app.use("/api/payments/razorpay/webhook", express.raw({ type: "application/json" }));
 app.use(express.json());
-app.use(express.urlencoded({ extended: false })); // PayU sends form data
 
 app.get("/", (req, res) => res.json({ message: "DecorNest API is running 🚀" }));
 

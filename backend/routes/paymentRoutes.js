@@ -1,8 +1,10 @@
 import { Router } from "express";
-import { initiatePayu, payuCallback } from "../controllers/paymentController.js";
+import { createCheckout, verifyPayment, markPaymentFailed, razorpayWebhook } from "../controllers/paymentController.js";
 import { protect } from "../middleware/auth.js";
 
 const router = Router();
-router.post("/payu/initiate", protect, initiatePayu);
-router.post("/payu/callback", payuCallback); // PayU posts here (no login token)
+router.post("/razorpay/checkout", protect, createCheckout);
+router.post("/razorpay/verify", protect, verifyPayment);
+router.post("/razorpay/failed", protect, markPaymentFailed);
+router.post("/razorpay/webhook", razorpayWebhook); // Razorpay's server calls this (no login token)
 export default router;
