@@ -3,19 +3,20 @@ import { formatPrice } from "@/lib/api";
 // Delivery is free, so the total is the price of the items
 export default function PriceSummary({ itemsPrice, itemCount }: { itemsPrice: number; itemCount: number }) {
   return (
-    <div className="space-y-2 text-stone-600">
-      <div className="flex justify-between">
-        <span>Price ({itemCount} {itemCount === 1 ? "item" : "items"})</span>
-        <span>{formatPrice(itemsPrice)}</span>
+    <dl className="space-y-3 text-[15px]">
+      <div className="flex justify-between text-stone-600">
+        <dt>Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})</dt>
+        <dd>{formatPrice(itemsPrice)}</dd>
       </div>
-      <div className="flex justify-between">
-        <span>Delivery Charges</span>
-        <span className="text-emerald-700 font-medium">FREE</span>
+      <div className="flex justify-between text-stone-600">
+        <dt>Delivery</dt>
+        <dd className="text-emerald-700 font-medium">FREE</dd>
       </div>
-      <div className="flex justify-between font-bold text-stone-900 text-lg border-t border-dashed border-stone-300 pt-3 mt-3">
-        <span>Total Amount</span>
-        <span>{formatPrice(itemsPrice)}</span>
+      <div className="flex justify-between items-baseline border-t border-linen pt-4 mt-4">
+        <dt className="font-medium">Total</dt>
+        <dd className="font-display text-3xl font-semibold">{formatPrice(itemsPrice)}</dd>
       </div>
-    </div>
+      <p className="text-xs text-stone-500 text-right">Inclusive of all taxes</p>
+    </dl>
   );
 }

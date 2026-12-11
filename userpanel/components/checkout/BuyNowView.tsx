@@ -40,63 +40,52 @@ export default function BuyNowView({ product }: { product: Product }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <nav className="text-sm text-stone-500 mb-6">
-        <Link href="/" className="hover:text-amber-700">Home</Link> /{" "}
-        <Link href={`/product/${id}`} className="hover:text-amber-700">{product.name}</Link> /{" "}
-        <span className="text-stone-700">Buy Now</span>
+    <div className="max-w-7xl mx-auto px-6 py-8">
+      <nav className="text-xs text-stone-500 mb-6 tracking-wide">
+        <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-1.5">/</span>
+        <Link href={`/product/${id}`} className="hover:text-ink">{product.name}</Link> <span className="mx-1.5">/</span>
+        <span className="text-ink">Buy Now</span>
       </nav>
 
       {/* Steps */}
-      <div className="flex items-center gap-3 text-sm mb-8">
-        <span className="flex items-center gap-2 font-medium text-amber-800">
-          <span className="w-7 h-7 rounded-full bg-amber-700 text-white flex items-center justify-center">1</span>
-          Review Product
-        </span>
-        <span className="flex-1 max-w-24 h-0.5 bg-stone-300" />
-        <span className={`flex items-center gap-2 font-medium ${step === "checkout" ? "text-amber-800" : "text-stone-400"}`}>
-          <span className={`w-7 h-7 rounded-full flex items-center justify-center ${step === "checkout" ? "bg-amber-700 text-white" : "bg-stone-200"}`}>2</span>
-          Address &amp; Payment
-        </span>
+      <div className="flex items-center gap-3 text-sm mb-10">
+        <StepDot n={1} label="Review" active />
+        <span className={`flex-1 max-w-24 h-px ${step === "checkout" ? "bg-ink" : "bg-linen"}`} />
+        <StepDot n={2} label="Address & Payment" active={step === "checkout"} />
       </div>
 
       {/* Step 1: full product details + total + Buy button */}
-      <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10">
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
         <ImageGallery images={product.images} name={product.name} />
 
         <div className="space-y-8">
           <ProductInfo product={product} />
 
-          <div className="bg-white rounded-2xl shadow-sm p-6 border border-amber-100">
-            <h2 className="text-lg font-semibold text-stone-900 mb-4">Price Details</h2>
+          <div className="card p-7">
+            <h2 className="font-display text-2xl font-semibold mb-5">Price details</h2>
             {outOfStock ? (
-              <p className="bg-stone-100 text-stone-600 rounded-lg px-4 py-3 font-medium">This product is out of stock</p>
+              <p className="bg-sand text-stone-600 rounded-xl px-5 py-4 text-center">This piece is currently sold out</p>
             ) : (
               <>
-                <div className="flex items-center gap-4 mb-5">
-                  <span className="text-stone-700 font-medium">Quantity</span>
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="text-sm text-stone-600">Quantity</span>
                   <QtySelector qty={qty} max={maxQty} onChange={setQty} />
                 </div>
                 <PriceSummary itemsPrice={product.price * qty} itemCount={qty} />
-                <button
-                  onClick={handleBuy}
-                  className="w-full bg-amber-700 text-white font-semibold py-3.5 rounded-lg hover:bg-amber-800 mt-6 text-lg"
-                >
+                <button onClick={handleBuy} className="btn-primary w-full mt-7 !py-4 text-[15px]">
                   {step === "checkout" ? "Continue to Address & Payment ↓" : "Buy Now"}
                 </button>
-                {ready && !user && (
-                  <p className="text-xs text-stone-500 text-center mt-3">You will be asked to login or register first.</p>
-                )}
+                {ready && !user && <p className="text-xs text-stone-500 text-center mt-3">You will be asked to login or register first.</p>}
               </>
             )}
           </div>
         </div>
       </div>
 
-      {/* Step 2: address + payment (COD / UPI) */}
+      {/* Step 2: address + UPI payment */}
       {step === "checkout" && !outOfStock && (
-        <div ref={checkoutRef} className="mt-14 scroll-mt-28">
-          <h2 className="text-2xl font-serif font-bold text-stone-900 mb-6">Complete Your Order</h2>
+        <div ref={checkoutRef} className="mt-16 pt-10 border-t border-linen scroll-mt-32">
+          <h2 className="font-display text-4xl font-semibold mb-8">Complete your order</h2>
           <CheckoutForm
             lines={[{ productId: product._id, name: product.name, image: product.images?.[0]?.url, price: product.price, qty }]}
             redirectAfterLogin={returnUrl}
@@ -104,5 +93,14 @@ export default function BuyNowView({ product }: { product: Product }) {
         </div>
       )}
     </div>
+  );
+}
+
+function StepDot({ n, label, active }: { n: number; label: string; active?: boolean }) {
+  return (
+    <span className={`flex items-center gap-2 ${active ? "text-ink" : "text-stone-400"}`}>
+      <span className={`w-7 h-7 rounded-full text-xs flex items-center justify-center ${active ? "bg-ink text-ivory" : "bg-sand"}`}>{n}</span>
+      {label}
+    </span>
   );
 }

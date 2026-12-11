@@ -1,8 +1,62 @@
 @import "tailwindcss";
 
+/* LUNOVRA theme colours and fonts */
+@theme {
+  --color-ivory: #f7f3ec;
+  --color-sand: #efe8dc;
+  --color-linen: #e3d9c8;
+  --color-ink: #17131a;
+  --color-brass-50: #fbf6ea;
+  --color-brass-100: #f4e8cc;
+  --color-brass-200: #e8d29f;
+  --color-brass-300: #dbb871;
+  --color-brass-400: #cda552;
+  --color-brass-500: #b88f3e;
+  --color-brass-600: #9a7533;
+  --color-brass-700: #7a5c2b;
+  --color-brass-800: #5d4624;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
 @layer base {
-  body {
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #1c1917;
+  html {
+    scroll-behavior: smooth;
   }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brass-200);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-ivory font-medium tracking-wide px-6 py-3 rounded-full transition hover:bg-brass-700 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ink/80 text-ink font-medium tracking-wide px-6 py-3 rounded-full transition hover:bg-ink hover:text-ivory disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .input {
+    @apply w-full bg-white border border-linen rounded-xl px-4 py-3 text-[15px] placeholder:text-stone-400 transition focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-100;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-linen/70 shadow-[0_1px_2px_rgba(31,27,22,0.04)];
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.25em] text-brass-600 font-medium;
+  }
+}
+
+/* Hide scrollbar on horizontal chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }

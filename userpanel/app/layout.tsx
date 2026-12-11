@@ -1,22 +1,27 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE } from "@/lib/site";
+
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-cormorant" });
+const sans = Jost({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
-  title: "DecorNest - Home Decor Online",
-  description: "Shop lamps, vases, wall art, rugs and more home decor products",
+  title: { default: `${SITE.name} — Home Décor Online`, template: `%s | ${SITE.name}` },
+  description: SITE.description,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-stone-50">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body>
         <AuthProvider>
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-[70vh]">{children}</main>
           <Footer />
         </AuthProvider>
       </body>

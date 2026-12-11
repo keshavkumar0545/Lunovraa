@@ -1,5 +1,5 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-export const PLACEHOLDER_IMG = "https://placehold.co/600x600?text=DecorNest";
+export const PLACEHOLDER_IMG = "https://placehold.co/600x600?text=LUNOVRA";
 
 export type Category = { _id: string; name: string; slug: string; icon?: string };
 

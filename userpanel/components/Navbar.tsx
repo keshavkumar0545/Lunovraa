@@ -2,13 +2,22 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import Icon, { Logo } from "./Icons";
 import { useAuth } from "@/context/AuthContext";
 import { useCartItems } from "@/lib/cart";
+
+const LINKS = [
+  { href: "/products", label: "Shop All" },
+  { href: "/products?sort=newest", label: "New Arrivals" },
+  { href: "/about", label: "Our Story" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Navbar() {
   const router = useRouter();
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
   const cartCount = (useCartItems() || []).reduce((sum, i) => sum + i.qty, 0);
 
@@ -17,6 +26,7 @@ export default function Navbar() {
     const q = search.trim();
     router.push(q ? `/products?search=${encodeURIComponent(q)}` : "/products");
     setOpen(false);
+    setSearchOpen(false);
   };
 
   const handleLogout = () => {
@@ -26,80 +36,118 @@ export default function Navbar() {
   };
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="bg-amber-800 text-amber-50 text-center text-sm py-1.5">
-        FREE delivery on every order · Pay securely with UPI ✨
+    <header className="sticky top-0 z-50">
+      <div className="bg-ink text-ivory/90 text-[12px] tracking-[0.15em] uppercase text-center py-2 px-4">
+        Free delivery across India<span className="hidden sm:inline"> · Secure UPI payments</span>
       </div>
-      <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="text-2xl font-serif font-bold text-amber-800">
-          DecorNest
-        </Link>
 
-        <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-lg">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search lamps, vases, wall art..."
-            className="w-full border border-stone-300 rounded-l-lg px-4 py-2 focus:outline-none focus:border-amber-700"
-          />
-          <button className="bg-amber-700 text-white px-4 rounded-r-lg hover:bg-amber-800" aria-label="Search">🔍</button>
-        </form>
+      <div className="bg-ivory/95 backdrop-blur border-b border-linen">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center gap-6">
+          <button className="lg:hidden -ml-1 p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+            <Icon name={open ? "close" : "menu"} className="w-6 h-6" />
+          </button>
 
-        <div className="hidden md:flex items-center gap-5 text-stone-700">
-          <Link href="/products" className="hover:text-amber-700">Shop</Link>
-          <Link href="/cart" className="relative hover:text-amber-700">
-            🛒 Cart
-            {cartCount > 0 && (
-              <span className="absolute -top-2 -right-4 bg-rose-600 text-white text-xs rounded-full px-1.5">{cartCount}</span>
-            )}
+          <Link href="/" aria-label="LUNOVRA home" className="shrink-0">
+            <Logo />
           </Link>
-          {user ? (
-            <>
-              <Link href="/orders" className="hover:text-amber-700">📦 My Orders</Link>
-              <span className="text-sm text-stone-500">Hi, {user.name.split(" ")[0]}</span>
-              <button onClick={handleLogout} className="border border-stone-300 px-3 py-1.5 rounded-lg hover:bg-stone-100 text-sm">
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="hover:text-amber-700">Login</Link>
-              <Link href="/register" className="bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-800">
-                Register
+
+          <div className="hidden lg:flex items-center gap-8 ml-6 text-[14px] tracking-wide">
+            {LINKS.map((l) => (
+              <Link
+                key={l.label}
+                href={l.href}
+                className="relative py-1 transition hover:text-brass-600 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-brass-500 after:transition-all hover:after:w-full"
+              >
+                {l.label}
               </Link>
-            </>
-          )}
-        </div>
+            ))}
+          </div>
 
-        <button className="md:hidden text-2xl" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? "✕" : "☰"}
-        </button>
-      </nav>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            {/* Search */}
+            <form onSubmit={handleSearch} className="hidden md:flex items-center relative">
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search décor..."
+                className="w-44 xl:w-60 bg-white border border-linen rounded-full pl-4 pr-10 py-2 text-sm focus:outline-none focus:border-brass-400 focus:w-64 xl:focus:w-72 transition-all"
+              />
+              <button className="absolute right-3 text-stone-500 hover:text-ink" aria-label="Search">
+                <Icon name="search" className="w-4 h-4" />
+              </button>
+            </form>
+            <button className="md:hidden p-2" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search">
+              <Icon name="search" />
+            </button>
 
-      {open && (
-        <div className="md:hidden px-4 pb-4 flex flex-col gap-3 text-stone-700">
-          <form onSubmit={handleSearch} className="flex">
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search..."
-              className="flex-1 border border-stone-300 rounded-l-lg px-4 py-2"
-            />
-            <button className="bg-amber-700 text-white px-4 rounded-r-lg">🔍</button>
+            {user ? (
+              <div className="hidden lg:flex items-center">
+                <Link href="/orders" className="flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600" title="My Orders">
+                  <Icon name="box" />
+                  <span>Orders</span>
+                </Link>
+                <div className="relative group">
+                  <button className="flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600">
+                    <span className="w-7 h-7 rounded-full bg-brass-100 text-brass-800 text-xs font-semibold flex items-center justify-center">
+                      {user.name.charAt(0).toUpperCase()}
+                    </span>
+                    <span>{user.name.split(" ")[0]}</span>
+                  </button>
+                  <div className="absolute right-0 top-full pt-2 hidden group-hover:block group-focus-within:block">
+                    <div className="card w-48 py-2 shadow-lg text-sm">
+                      <p className="px-4 py-2 text-xs text-stone-500 truncate">{user.email}</p>
+                      <Link href="/orders" className="block px-4 py-2 hover:bg-sand">My Orders</Link>
+                      <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-sand text-rose-700">Logout</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link href="/login" className="hidden lg:flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600">
+                <Icon name="user" />
+                <span>Login</span>
+              </Link>
+            )}
+
+            <Link href="/cart" className="relative p-2 hover:text-brass-600" aria-label="Cart">
+              <Icon name="bag" className="w-6 h-6" />
+              {cartCount > 0 && (
+                <span className="absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 bg-brass-500 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </nav>
+
+        {/* Mobile search */}
+        {searchOpen && (
+          <form onSubmit={handleSearch} className="md:hidden px-4 pb-3">
+            <input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lamps, vases, wall art..." className="input !rounded-full !py-2.5" />
           </form>
-          <Link href="/products" onClick={() => setOpen(false)}>Shop</Link>
-          <Link href="/cart" onClick={() => setOpen(false)}>Cart ({cartCount})</Link>
-          {user ? (
-            <>
-              <Link href="/orders" onClick={() => setOpen(false)}>My Orders</Link>
-              <button onClick={handleLogout} className="text-left">Logout ({user.name.split(" ")[0]})</button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-              <Link href="/register" onClick={() => setOpen(false)}>Register</Link>
-            </>
-          )}
+        )}
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="lg:hidden bg-ivory border-b border-linen shadow-lg">
+          <div className="px-6 py-4 flex flex-col text-[15px]">
+            {LINKS.map((l) => (
+              <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">{l.label}</Link>
+            ))}
+            <Link href="/cart" onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">Cart ({cartCount})</Link>
+            {user ? (
+              <>
+                <Link href="/orders" onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">My Orders</Link>
+                <button onClick={handleLogout} className="py-3 text-left text-rose-700">Logout ({user.name.split(" ")[0]})</button>
+              </>
+            ) : (
+              <div className="flex gap-3 pt-4">
+                <Link href="/login" onClick={() => setOpen(false)} className="btn-outline flex-1 !py-2.5">Login</Link>
+                <Link href="/register" onClick={() => setOpen(false)} className="btn-primary flex-1 !py-2.5">Register</Link>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </header>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import AuthShell from "./AuthShell";
 import { safeRedirect } from "./safeRedirect";
 
 export default function LoginForm() {
@@ -28,46 +29,44 @@ export default function LoginForm() {
     }
   };
 
-  const inputClass =
-    "w-full border border-stone-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600";
-
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-      <form onSubmit={handleSubmit} className="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
-        <h1 className="text-3xl font-serif font-bold text-stone-900 text-center">Welcome Back</h1>
-        <p className="text-stone-500 text-center mt-1 mb-6">Login to continue shopping</p>
+    <AuthShell title="Welcome back" subtitle="Login to continue shopping with LUNOVRA.">
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {error && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl px-4 py-3">{error}</p>}
 
-        {error && <p className="bg-rose-50 text-rose-700 text-sm rounded-lg px-4 py-3 mb-4">{error}</p>}
+        <label className="block">
+          <span className="block text-xs font-medium text-stone-600 mb-1.5 tracking-wide">Email</span>
+          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input" />
+        </label>
 
-        <label className="block text-sm font-medium text-stone-700 mb-1">Email</label>
-        <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClass} mb-4`} />
+        <label className="block">
+          <span className="block text-xs font-medium text-stone-600 mb-1.5 tracking-wide">Password</span>
+          <span className="relative block">
+            <input
+              type={showPassword ? "text" : "password"}
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="input pr-16"
+            />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-brass-700">
+              {showPassword ? "HIDE" : "SHOW"}
+            </button>
+          </span>
+        </label>
 
-        <label className="block text-sm font-medium text-stone-700 mb-1">Password</label>
-        <div className="relative mb-6">
-          <input
-            type={showPassword ? "text" : "password"}
-            required
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={`${inputClass} pr-16`}
-          />
-          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-amber-700">
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        </div>
-
-        <button disabled={loading} className="w-full bg-amber-700 text-white font-semibold py-3 rounded-lg hover:bg-amber-800 disabled:opacity-60">
+        <button disabled={loading} className="btn-primary w-full !py-3.5">
           {loading ? "Logging in..." : "Login"}
         </button>
 
-        <p className="text-center text-sm text-stone-600 mt-6">
-          New to DecorNest?{" "}
-          <Link href={`/register?redirect=${encodeURIComponent(redirect)}`} className="text-amber-700 font-medium hover:underline">
+        <p className="text-center text-sm text-stone-600 pt-2">
+          New to LUNOVRA?{" "}
+          <Link href={`/register?redirect=${encodeURIComponent(redirect)}`} className="text-brass-700 font-medium hover:underline">
             Create an account
           </Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   );
 }

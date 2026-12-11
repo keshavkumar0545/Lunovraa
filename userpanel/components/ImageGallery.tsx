@@ -7,23 +7,23 @@ export default function ImageGallery({ images, name }: { images: { url: string }
   const [active, setActive] = useState(0);
 
   return (
-    <div>
-      <div className="bg-white rounded-2xl overflow-hidden shadow-sm">
-        <img src={list[active].url} alt={name} className="w-full aspect-square object-cover" />
-      </div>
+    <div className="flex flex-col-reverse sm:flex-row sm:items-start gap-4">
       {list.length > 1 && (
-        <div className="grid grid-cols-5 gap-3 mt-4">
+        <div className="no-scrollbar flex sm:flex-col gap-3 overflow-auto sm:w-20 shrink-0">
           {list.map((img, i) => (
             <button
               key={img.url + i}
               onClick={() => setActive(i)}
-              className={`rounded-lg overflow-hidden border-2 ${i === active ? "border-amber-700" : "border-transparent"}`}
+              className={`shrink-0 w-16 sm:w-20 rounded-xl overflow-hidden border-2 transition ${i === active ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`}
             >
               <img src={img.url} alt="" className="w-full aspect-square object-cover" />
             </button>
           ))}
         </div>
       )}
+      <div className="flex-1 bg-sand rounded-3xl overflow-hidden">
+        <img src={list[active].url} alt={name} className="w-full aspect-square object-cover" />
+      </div>
     </div>
   );
 }

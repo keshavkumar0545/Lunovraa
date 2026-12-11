@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import Icon from "@/components/Icons";
 import ProductCard from "@/components/ProductCard";
-import { ProductsSkeleton } from "@/components/ProductSection";
+import { ProductGrid, ProductsSkeleton } from "@/components/ProductSection";
 import { Category, getData, ProductList } from "@/lib/api";
 
 type Search = Record<string, string | string[] | undefined>;
@@ -45,82 +46,100 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<Search>
   };
 
   const activeCategory = categories.find((c) => c.slug === current.category);
-  const title = current.search ? `Results for “${current.search}”` : activeCategory?.name || "All Products";
+  const title = current.search ? `“${current.search}”` : activeCategory?.name || "All Products";
   const page = data.page || 1;
   const activeSort = current.sort || "newest";
+  const hasFilters = !!(current.search || current.category || current.minPrice || current.maxPrice);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10 grid lg:grid-cols-[240px_1fr] gap-8">
-      <aside className="space-y-8">
-        <div>
-          <h3 className="font-semibold text-stone-900 mb-3">Categories</h3>
-          <ul className="space-y-1">
-            <li>
-              <Link href={href({ category: undefined })}
-                className={`block px-3 py-2 rounded-lg ${!current.category ? "bg-amber-100 text-amber-800 font-medium" : "hover:bg-stone-100"}`}>
-                All
-              </Link>
-            </li>
-            {categories.map((c) => (
-              <li key={c._id}>
-                <Link href={href({ category: c.slug })}
-                  className={`block px-3 py-2 rounded-lg ${current.category === c.slug ? "bg-amber-100 text-amber-800 font-medium" : "hover:bg-stone-100"}`}>
-                  {c.icon} {c.name}
+    <>
+      {/* Page header */}
+      <div className="bg-sand border-b border-linen">
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <nav className="text-xs text-stone-500 mb-4 tracking-wide">
+            <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-1.5">/</span> <span className="text-ink">Shop</span>
+          </nav>
+          <p className="eyebrow mb-2">{current.search ? "Search results for" : "The Collection"}</p>
+          <h1 className="font-display text-5xl font-semibold">{title}</h1>
+          <p className="text-stone-500 mt-2">{data.total} {data.total === 1 ? "piece" : "pieces"}</p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-10 grid lg:grid-cols-[230px_1fr] gap-10">
+        <aside className="space-y-8 lg:sticky lg:top-32 h-fit">
+          <div>
+            <h3 className="eyebrow !text-ink mb-3">Category</h3>
+            <ul className="no-scrollbar flex lg:flex-col gap-1.5 overflow-x-auto -mx-6 px-6 lg:mx-0 lg:px-0">
+              <li className="shrink-0">
+                <Link href={href({ category: undefined })}
+                  className={`block px-4 py-2 rounded-full lg:rounded-lg text-sm whitespace-nowrap ${!current.category ? "bg-ink text-ivory" : "hover:bg-sand"}`}>
+                  All
                 </Link>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <form action="/products" className="space-y-3">
-          <h3 className="font-semibold text-stone-900">Price (₹)</h3>
-          {current.search && <input type="hidden" name="search" value={current.search} />}
-          {current.category && <input type="hidden" name="category" value={current.category} />}
-          {current.sort && <input type="hidden" name="sort" value={current.sort} />}
-          <div className="flex gap-2">
-            <input name="minPrice" type="number" min="0" placeholder="Min" defaultValue={current.minPrice} className="w-full border border-stone-300 rounded-lg px-3 py-2" />
-            <input name="maxPrice" type="number" min="0" placeholder="Max" defaultValue={current.maxPrice} className="w-full border border-stone-300 rounded-lg px-3 py-2" />
+              {categories.map((c) => (
+                <li key={c._id} className="shrink-0">
+                  <Link href={href({ category: c.slug })}
+                    className={`block px-4 py-2 rounded-full lg:rounded-lg text-sm whitespace-nowrap ${current.category === c.slug ? "bg-ink text-ivory" : "hover:bg-sand"}`}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <button className="w-full bg-amber-700 text-white py-2 rounded-lg hover:bg-amber-800">Apply</button>
-        </form>
-      </aside>
 
-      <section>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-3xl font-serif font-bold text-stone-900">{title}</h1>
-            <p className="text-stone-500 mt-1">{data.total} products</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
+          <form action="/products" className="space-y-3">
+            <h3 className="eyebrow !text-ink">Price (₹)</h3>
+            {current.search && <input type="hidden" name="search" value={current.search} />}
+            {current.category && <input type="hidden" name="category" value={current.category} />}
+            {current.sort && <input type="hidden" name="sort" value={current.sort} />}
+            <div className="flex items-center gap-2">
+              <input name="minPrice" type="number" min="0" placeholder="Min" defaultValue={current.minPrice} className="input !py-2 !px-3" />
+              <span className="text-stone-400">–</span>
+              <input name="maxPrice" type="number" min="0" placeholder="Max" defaultValue={current.maxPrice} className="input !py-2 !px-3" />
+            </div>
+            <button className="btn-primary w-full !py-2.5 text-sm">Apply</button>
+          </form>
+
+          {hasFilters && (
+            <Link href="/products" className="inline-flex items-center gap-1.5 text-sm text-stone-500 hover:text-ink">
+              <Icon name="close" className="w-4 h-4" /> Clear all filters
+            </Link>
+          )}
+        </aside>
+
+        <section>
+          <div className="no-scrollbar flex items-center gap-2 mb-8 overflow-x-auto">
+            <span className="text-sm text-stone-500 mr-1 shrink-0">Sort by</span>
             {sorts.map((s) => (
               <Link key={s.value} href={href({ sort: s.value })}
-                className={`text-sm px-3 py-1.5 rounded-full border ${activeSort === s.value ? "bg-amber-700 text-white border-amber-700" : "border-stone-300 hover:border-amber-700"}`}>
+                className={`shrink-0 text-sm px-4 py-1.5 rounded-full border transition ${activeSort === s.value ? "bg-ink text-ivory border-ink" : "border-linen bg-white hover:border-brass-400"}`}>
                 {s.label}
               </Link>
             ))}
           </div>
-        </div>
 
-        {data.products.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center">
-            <div className="text-5xl mb-3">🔍</div>
-            <p className="text-stone-600 mb-4">No products found.</p>
-            <Link href="/products" className="text-amber-700 font-medium hover:underline">Clear all filters</Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-            {data.products.map((p) => <ProductCard key={p._id} product={p} />)}
-          </div>
-        )}
+          {data.products.length === 0 ? (
+            <div className="card p-14 text-center">
+              <Icon name="search" className="w-10 h-10 mx-auto text-stone-300 mb-4" />
+              <p className="font-display text-2xl mb-2">No products found</p>
+              <p className="text-stone-500 mb-6">Try a different search or remove some filters.</p>
+              <Link href="/products" className="btn-outline !py-2.5">Clear all filters</Link>
+            </div>
+          ) : (
+            <ProductGrid cols={3}>
+              {data.products.map((p) => <ProductCard key={p._id} product={p} />)}
+            </ProductGrid>
+          )}
 
-        {data.pages > 1 && (
-          <div className="flex justify-center items-center gap-4 mt-10">
-            {page > 1 ? <Link href={href({ page: String(page - 1) })} className="px-4 py-2 border border-stone-300 rounded-lg hover:bg-stone-100">← Previous</Link> : <span />}
-            <span className="text-stone-600">Page {page} of {data.pages}</span>
-            {page < data.pages ? <Link href={href({ page: String(page + 1) })} className="px-4 py-2 border border-stone-300 rounded-lg hover:bg-stone-100">Next →</Link> : <span />}
-          </div>
-        )}
-      </section>
-    </div>
+          {data.pages > 1 && (
+            <div className="flex justify-center items-center gap-3 mt-14">
+              {page > 1 ? <Link href={href({ page: String(page - 1) })} className="btn-outline !py-2 !px-5 text-sm">← Previous</Link> : <span />}
+              <span className="text-sm text-stone-600 px-3">Page {page} of {data.pages}</span>
+              {page < data.pages ? <Link href={href({ page: String(page + 1) })} className="btn-outline !py-2 !px-5 text-sm">Next →</Link> : <span />}
+            </div>
+          )}
+        </section>
+      </div>
+    </>
   );
 }

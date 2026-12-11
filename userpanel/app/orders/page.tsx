@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icons";
 import LoginPrompt from "@/components/LoginPrompt";
 import { OrderStatusBadge, PaymentStatusBadge } from "@/components/orders/StatusBadge";
 import { useAuth } from "@/context/AuthContext";
@@ -21,56 +22,56 @@ export default function OrdersPage() {
   if (!ready) return null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-serif font-bold text-stone-900 mb-8">My Orders</h1>
+    <div className="max-w-4xl mx-auto px-6 py-12">
+      <p className="eyebrow mb-2">Your account</p>
+      <h1 className="font-display text-5xl font-semibold mb-10">My Orders</h1>
 
       {!user ? (
         <LoginPrompt message="Please login to see your orders." redirect="/orders" />
       ) : error ? (
-        <p className="bg-rose-50 text-rose-700 rounded-lg px-4 py-3">{error}</p>
+        <p className="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-4 py-3">{error}</p>
       ) : orders === null ? (
-        <p className="text-stone-500">Loading orders...</p>
+        <div className="space-y-4">
+          {Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-36 bg-sand rounded-2xl animate-pulse" />)}
+        </div>
       ) : orders.length === 0 ? (
-        <div className="bg-white rounded-2xl p-12 text-center">
-          <div className="text-5xl mb-3">📦</div>
-          <p className="text-stone-600 mb-4">You haven&apos;t placed any orders yet.</p>
-          <Link href="/products" className="text-amber-700 font-medium hover:underline">Start shopping →</Link>
+        <div className="card p-14 text-center">
+          <span className="w-16 h-16 rounded-full bg-sand text-brass-600 flex items-center justify-center mx-auto mb-5">
+            <Icon name="box" className="w-7 h-7" />
+          </span>
+          <p className="font-display text-2xl font-semibold mb-2">No orders yet</p>
+          <p className="text-stone-500 mb-7">When you place an order, you can track it here.</p>
+          <Link href="/products" className="btn-primary">Start shopping</Link>
         </div>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
-            <Link
-              key={order._id}
-              href={`/orders/${order._id}`}
-              className="block bg-white rounded-2xl shadow-sm hover:shadow-md transition overflow-hidden"
-            >
-              <div className="bg-stone-50 px-5 py-3 flex flex-wrap justify-between items-center gap-2 text-sm">
-                <div>
-                  <span className="font-semibold text-stone-800">Order {shortId(order._id)}</span>
-                  <span className="text-stone-500"> · {formatDate(order.createdAt)}</span>
+            <Link key={order._id} href={`/orders/${order._id}`} className="block card overflow-hidden hover:shadow-md hover:border-brass-200 transition">
+              <div className="bg-sand/60 px-6 py-3.5 flex flex-wrap justify-between items-center gap-3 text-sm border-b border-linen">
+                <div className="flex flex-wrap gap-x-6 gap-y-1">
+                  <span><span className="text-stone-500">Order </span><span className="font-medium">{shortId(order._id)}</span></span>
+                  <span className="text-stone-500">{formatDate(order.createdAt)}</span>
                 </div>
                 <div className="flex gap-2">
                   <OrderStatusBadge status={order.status} />
                   <PaymentStatusBadge status={order.paymentStatus} />
                 </div>
               </div>
-              <div className="px-5 py-4 flex items-center gap-4">
-                <div className="flex -space-x-3">
+              <div className="px-6 py-5 flex items-center gap-5">
+                <div className="flex -space-x-4">
                   {order.items.slice(0, 3).map((item, i) => (
-                    <img key={i} src={item.image || PLACEHOLDER_IMG} alt="" className="w-14 h-14 rounded-lg object-cover border-2 border-white" />
+                    <img key={i} src={item.image || PLACEHOLDER_IMG} alt="" className="w-16 h-16 rounded-xl object-cover border-2 border-white bg-sand" />
                   ))}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-stone-800 line-clamp-1">
-                    {order.items.map((i) => i.name).join(", ")}
-                  </p>
-                  <p className="text-sm text-stone-500">
-                    {order.paymentMethod === "COD" ? "Cash on Delivery" : "Paid by UPI"} · {order.items.reduce((s, i) => s + i.qty, 0)} item(s)
+                  <p className="line-clamp-1">{order.items.map((i) => i.name).join(", ")}</p>
+                  <p className="text-sm text-stone-500 mt-0.5">
+                    {order.items.reduce((s, i) => s + i.qty, 0)} item(s) · {order.paymentMethod === "COD" ? "Cash on Delivery" : "Paid by UPI"}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-stone-900">{formatPrice(order.totalPrice)}</p>
-                  <p className="text-sm text-amber-700">Track →</p>
+                  <p className="font-display text-2xl font-semibold">{formatPrice(order.totalPrice)}</p>
+                  <p className="text-sm text-brass-700 inline-flex items-center gap-1">Track <Icon name="arrow" className="w-3.5 h-3.5" /></p>
                 </div>
               </div>
             </Link>
