@@ -19,6 +19,7 @@ const allowedOrigins = [
   process.env.ADMIN_URL,
   "http://localhost:3000",
   "http://localhost:3001",
+  "https://lunovraa-n8d4.vercel.app/",
 ].filter(Boolean);
 
 app.use(cors({ origin: allowedOrigins, credentials: true }));
