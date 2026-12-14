@@ -1,0 +1,271 @@
+// Category-based placeholder defaults for price (INR), stock, material, color, and description.
+// Edit any entry below or override values inside CATALOG_ITEMS as needed.
+export const CATEGORY_DEFAULTS = {
+  "Display Stands": {
+    price: 399,
+    oldPrice: 549,
+    stock: 10,
+    material: "Iron, powder-coated",
+    color: "Matte black",
+    description: "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art.",
+  },
+  "Candle & Diya": {
+    price: 749,
+    oldPrice: 999,
+    stock: 10,
+    material: "Iron & brass finish",
+    color: "Gold",
+    description: "Festive tabletop urli and diya decor piece with refined metalwork and warm finish.",
+  },
+  "Candle Holders": {
+    price: 899,
+    oldPrice: 1199,
+    stock: 10,
+    material: "Iron, powder-coated",
+    color: "Matte black & gold",
+    description: "Sculptural metal candle holder designed for warm ambient lighting on tables or walls.",
+  },
+  "Mug Holders": {
+    price: 849,
+    oldPrice: 1149,
+    stock: 10,
+    material: "Iron, powder-coated",
+    color: "Matte black",
+    description: "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves.",
+  },
+  "Pendant Lights": {
+    price: 1899,
+    oldPrice: 2499,
+    stock: 10,
+    material: "Iron cage / glass / metal",
+    color: "Matte black",
+    description: "Architectural hanging light fixture with signature wireframe silhouette for modern interiors.",
+  },
+  "Coffee & Napkin Holders": {
+    price: 699,
+    oldPrice: 899,
+    stock: 10,
+    material: "Iron wire & wood",
+    color: "Matte black & gold",
+    description: "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins.",
+  },
+  "Kitchen Organizers": {
+    price: 1199,
+    oldPrice: 1599,
+    stock: 10,
+    material: "Iron wire & wood base",
+    color: "Matte black & gold",
+    description: "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage.",
+  },
+};
+
+// Format: [page, sku, name, category, dimensions, price?, oldPrice?, stock?, isFeatured?, color?]
+const RAW_ITEMS = [
+  // Display Stands (p.3-9, 7 items)
+  [3, "LNV-EAL-DS45-001", "Compact Double Display Stand", "Display Stands", "Approx. 4.5 in H x 3 in W x 4 in D", 349, 499, 10, true],
+  [4, "LNV-EAL-MW45-002", "Minimal Wire Display Stand", "Display Stands", "Compact tabletop format", 329, 449, 10, false],
+  [5, "LNV-EAL-GP45-003", "Gallery Plate Display", "Display Stands", "Ideal for small plates and tiles", 349, 499, 10, true],
+  [6, "LNV-EAL-AF8-004", "Classic A-Frame Stand", "Display Stands", "Approx. 8 in H", 399, null, 10, false],
+  [7, "LNV-EAL-SW8-005", "Swirl Accent Easel", "Display Stands", "Approx. 8 in H", 429, 599, 10, false],
+  [8, "LNV-EAL-EW9-006", "Elevated Square-Wire Stand", "Display Stands", "Approx. 9.25 in H", 449, 599, 10, false],
+  [9, "LNV-EAL-TR8-007", "Tripod Display Easel", "Display Stands", "Approx. 8 in H", 449, null, 10, false],
+
+  // Candle & Diya (p.11-18, 8 items)
+  [11, "LNV-CDU-UR21-101", "Emerald Floral Urli Bowl", "Candle & Diya", "21.5 cm diameter x 14.5 cm height", 999, 1299, 10, true, "Emerald & Gold"],
+  [12, "LNV-CDU-UR21-102", "Royal Gold Urli Bowl", "Candle & Diya", "21 cm diameter x 14.5 cm overall height", 899, 1199, 10, true, "Gold"],
+  [13, "LNV-CDU-UR20-103", "Floral Gold Urli on Stand", "Candle & Diya", "20 cm diameter x 23 cm height", 949, 1249, 10, false, "Gold"],
+  [14, "LNV-CDU-CS3-104", "Three-Tier Petal Candle Stands", "Candle & Diya", "Set of 3 assorted heights", 1099, 1399, 10, false, "Gold"],
+  [15, "LNV-CDU-DY2-105", "Classic Brass Diya Pair", "Candle & Diya", "2.5 x 2.5 x 2.5 in each", 449, 599, 10, false, "Antique Brass"],
+  [16, "LNV-CDU-LD2-106", "Lotus Diya Pair", "Candle & Diya", "2.5 x 2.5 x 2.5 in each", 449, 599, 10, false, "Gold"],
+  [17, "LNV-CDU-PD2-107", "Golden Mini Display Pedestals", "Candle & Diya", "3.25 in top x 3.75 in base x 2 in height", 549, 699, 10, false, "Gold"],
+  [18, "LNV-CDU-BC1-108", "Bicycle Glass Candle Holder", "Candle & Diya", "Decorative tabletop format", 799, 999, 10, false, "Black & Amber"],
+
+  // Candle Holders (p.20-42, 23 items)
+  [20, "LNV-CH-SH01-201", "Aura Shadow Candle Holder", "Candle Holders", "Decorative tabletop format", 799, 999, 10, true, "Gold"],
+  [21, "LNV-CH-SH02-202", "Aster Shadow Candle Holder", "Candle Holders", "Decorative tabletop format", 799, 999, 10, false, "Gold"],
+  [22, "LNV-CH-TP02-203", "Golden Lotus Taper Pair", "Candle Holders", "Set of 2 assorted heights", 999, 1299, 10, false, "Gold"],
+  [23, "LNV-CH-FC05-204", "Floral Candelabra Tree", "Candle Holders", "Five-light tabletop format", 1499, 1899, 10, true, "Gold"],
+  [24, "LNV-CH-SH03-205", "Hydrangea Shadow Candle Holder", "Candle Holders", "Decorative tabletop format", 799, 999, 10, false, "Gold"],
+  [25, "LNV-CH-BT02-206", "Iris Botanical Taper Pair", "Candle Holders", "Set of 2 assorted heights", 999, 1299, 10, false, "Gold"],
+  [26, "LNV-CH-BR01-207", "Botanical Branch Taper Stand", "Candle Holders", "Single tabletop stand", 699, 899, 10, false, "Gold"],
+  [27, "LNV-CH-SH04-208", "Triangle Shadow Candle Holder", "Candle Holders", "Decorative tabletop format", 749, 949, 10, false, "Gold"],
+  [28, "LNV-CH-MS01-209", "Minimal Spiral Candle Holder", "Candle Holders", "Single tabletop holder", 599, null, 10, false, "Matte black"],
+  [29, "LNV-CH-WS02-210", "Symmetry Twin Wall Sconce", "Candle Holders", "Two-light wall-mounted format", 1199, 1499, 10, false, "Matte black"],
+  [30, "LNV-CH-GD02-211", "Geometric Black Taper Duo", "Candle Holders", "Set of 2 tabletop holders", 899, 1149, 10, false, "Matte black"],
+  [31, "LNV-CH-BT03-212", "Classic Black Taper Trio", "Candle Holders", "Set of 3 assorted heights", 1299, null, 10, true, "Matte black"],
+  [32, "LNV-CH-LW02-213", "Linear Black Wall Sconce Pair", "Candle Holders", "Set of 2 wall-mounted holders", 999, 1249, 10, false, "Matte black"],
+  [33, "LNV-CH-AW02-214", "Crossed Arc Wall Candle Pair", "Candle Holders", "Set of 2 wall-mounted holders", 1049, 1299, 10, false, "Matte black"],
+  [34, "LNV-CH-RT01-215", "Ring Handle Taper Tray", "Candle Holders", "Single tabletop holder", 599, 799, 10, false, "Matte black"],
+  [35, "LNV-CH-SP01-216", "Scrollwork Wall Pillar Holder", "Candle Holders", "Single wall-mounted holder", 699, 899, 10, false, "Matte black"],
+  [36, "LNV-CH-ST01-217", "Scrollwork Table Pillar Stand", "Candle Holders", "Single tabletop holder", 699, 899, 10, false, "Matte black"],
+  [37, "LNV-CH-CW02-218", "Minimal Clip Wall Holder Pair", "Candle Holders", "Set of 2 wall-mounted holders", 799, 999, 10, false, "Matte black"],
+  [38, "LNV-CH-BR02-219", "Bird Ring Tea-Light Holder", "Candle Holders", "Available in black and gold", 649, 849, 10, false, "Black & Gold"],
+  [39, "LNV-CH-OB04-220", "Olive Branch Four-Light Holder", "Candle Holders", "Four-light tabletop format", 1299, 1599, 10, false, "Matte black"],
+  [40, "LNV-CH-CT03-221", "Golden Circle-Base Taper Trio", "Candle Holders", "Set of 3 assorted heights", 1249, 1599, 10, false, "Gold"],
+  [41, "LNV-CH-GL01-222", "Geometric Star Glass Lantern", "Candle Holders", "18.5 cm W x 18 cm D x 15 cm H; approx. 0.5 kg", 949, 1199, 10, false, "Gold & Clear Glass"],
+  [42, "LNV-CH-SL01-223", "Spiral Cage Glass Lantern", "Candle Holders", "15 cm W x 16 cm H; approx. 0.4 kg", 899, 1149, 10, false, "Matte black & Glass"],
+
+  // Mug Holders (p.44-61, 18 items)
+  [44, "LNV-MH-MT08-401", "Amber Glass Mug Tree", "Mug Holders", "Eight-mug countertop organizer", 1499, 1899, 10, true, "Amber & Gold"],
+  [45, "LNV-MH-PR02-402", "Wall Frame & Plate Display Rail", "Mug Holders", "Two-position wall display", 799, 999, 10, false],
+  [46, "LNV-MH-VP04-403", "Vertical Four-Plate Wall Rack", "Mug Holders", "Four-tier wall-mounted display", 1099, 1399, 10, false],
+  [47, "LNV-MH-WM08-404", "Ornamental Wall Mug Rack", "Mug Holders", "35.9 in H x 5.35 in W; 1.8 in depth", 999, 1299, 10, true],
+  [48, "LNV-MH-GC06-405", "Round Glass Cup Carrier", "Mug Holders", "Six-glass serving carrier", 899, 1149, 10, false],
+  [49, "LNV-MH-CC04-406", "Four-Cup Countertop Caddy", "Mug Holders", "Four-cup countertop format", 749, 949, 10, false],
+  [50, "LNV-MH-PR03-407", "Three-Plate Scroll Display Rail", "Mug Holders", "Three-position wall display", 899, 1149, 10, false],
+  [51, "LNV-MH-HR06-408", "Six-Mug Hanging Rail", "Mug Holders", "Six-hook wall rail", 649, 849, 10, false],
+  [52, "LNV-MH-UR12-409", "Multi-Hook Kitchen Utility Rail", "Mug Holders", "Multi-hook wall organizer", 799, 999, 10, false],
+  [53, "LNV-MH-US08-410", "Under-Shelf Mug Hook Rack", "Mug Holders", "Under-shelf hanging format", 599, null, 10, false],
+  [54, "LNV-MH-DR08-411", "Double Wall Mug Rail Set", "Mug Holders", "Set of 2 four-hook rails", 899, 1149, 10, false],
+  [55, "LNV-MH-ML08-412", "Mixed-Loop Wall Mug Rack", "Mug Holders", "Eight-position wall organizer", 949, 1199, 10, false],
+  [56, "LNV-MH-CU08-413", "Cabinet Under-Shelf Mug Hooks", "Mug Holders", "Under-cabinet multi-hook set", 649, 849, 10, false],
+  [57, "LNV-MH-TR12-414", "Triple Wall Mug Rail Set", "Mug Holders", "Set of 3 four-hook rails", 1199, 1499, 10, true],
+  [58, "LNV-MH-UD12-415", "Under-Cabinet Double Hook Racks", "Mug Holders", "Set of 3 four-hook racks", 949, 1199, 10, false],
+  [59, "LNV-MH-TM06-416", "Compact Tower Mug Tree", "Mug Holders", "Six-mug countertop organizer", 799, 999, 10, false],
+  [60, "LNV-MH-SM06-417", "Scroll Base Mug Tree", "Mug Holders", "Six-mug countertop organizer", 849, 1099, 10, false],
+  [61, "LNV-MH-OT06-418", "Open Tower Mug Organizer", "Mug Holders", "Six-mug countertop format", 849, 1099, 10, false],
+
+  // Pendant Lights (p.63-131, 69 items)
+  [63, "LNV-LT-CL03-501", "Coconut Leaf Triple Pendant", "Pendant Lights", "60 cm W x 30 cm H; 90 cm adjustable chain", 3299, 4199, 10, true],
+  [64, "LNV-LT-CT03-502", "Coconut Tree Tiered Pendant", "Pendant Lights", "60 cm W x 60 cm fixture; 90 cm adjustable chain", 3499, 4499, 10, false],
+  [65, "LNV-LT-CG01-503", "Convertible Cage Light Shade", "Pendant Lights", "Compact multipurpose shade", 1399, 1799, 10, false],
+  [66, "LNV-LT-BW01-504", "Butterfly Wire Pendant", "Pendant Lights", "30 cm W x 21 cm shade; cable up to 123 cm", 1699, 2199, 10, false],
+  [67, "LNV-LT-CB01-505", "Black Crystal Globe Shade", "Pendant Lights", "27 cm W x 20 cm H", 2199, 2799, 10, false, "Black & Crystal"],
+  [68, "LNV-LT-CS01-506", "Silver Crystal Globe Shade", "Pendant Lights", "27 cm W x 20 cm H", 2199, 2799, 10, false, "Silver & Crystal"],
+  [69, "LNV-LT-DM01-507", "Diamond Mesh Pendant", "Pendant Lights", "Medium hanging shade", 1599, null, 10, false],
+  [70, "LNV-LT-BC01-508", "Bell Cage Pendant", "Pendant Lights", "16.5 cm W x 24.5 cm H; 65 cm suspension", 1499, 1899, 10, false],
+  [71, "LNV-LT-SC01-509", "Slim Capsule Cage Pendant", "Pendant Lights", "11.5 cm W x 20 cm H; 110 cm cable", 1499, 1899, 10, false],
+  [72, "LNV-LT-ID01-510", "Blue Industrial Dome Pendant", "Pendant Lights", "26 cm W x 20 cm H; 100 cm cable", 1799, 2299, 10, false, "Matte Blue"],
+  [73, "LNV-LT-AV01-511", "Antique Vase Cage Pendant", "Pendant Lights", "14 cm W x 23 cm H; 100 cm adjustable cable", 1699, 2199, 10, false, "Antique Brass"],
+  [74, "LNV-LT-VC01-512", "Vintage Capsule Pendant", "Pendant Lights", "11.5 cm W x 24 cm H; approx. 118 cm total", 1599, 1999, 10, false],
+  [75, "LNV-LT-AG01-513", "Angular Glass Cage Pendant", "Pendant Lights", "Compact single-light pendant", 1699, 2199, 10, false],
+  [76, "LNV-LT-SB01-514", "Spider Bloom Pendant", "Pendant Lights", "Medium single-light pendant", 1899, 2499, 10, true],
+  [77, "LNV-LT-GD01-515", "Heritage Green Dome Pendant", "Pendant Lights", "26 cm W x 27 cm H; 120 cm adjustable cable", 1899, 2399, 10, false, "Heritage Green"],
+  [78, "LNV-LT-MG01-516", "Mesh Globe Pendant", "Pendant Lights", "Mesh globe pendant; standard E27 mount", 1699, 2199, 10, false],
+  [79, "LNV-LT-DW01-517", "Diamond Wire Pendant", "Pendant Lights", "Single pendant; adjustable cable", 1599, 1999, 10, false],
+  [80, "LNV-LT-EG01-518", "Elegant Globe Cage Pendant", "Pendant Lights", "27.5 cm Dia x 110 cm max drop", 1899, 2399, 10, false],
+  [81, "LNV-LT-OV01-519", "Oval Cage Pendant", "Pendant Lights", "16 cm Dia x 110 cm max drop", 1599, 1999, 10, false],
+  [82, "LNV-LT-FL01-520", "Wire Cage Floor Lamp", "Pendant Lights", "27.5 cm Dia x 160 cm H", 3499, 4499, 10, false],
+  [83, "LNV-LT-TP03-521", "Triple Globe Cage Pendant", "Pendant Lights", "75.5 cm W x 110 cm max drop", 2999, 3799, 10, true],
+  [84, "LNV-LT-TL01-522", "Globe Cage Table Lamp", "Pendant Lights", "16 cm Dia x 23 cm H", 1699, 2199, 10, false],
+  [85, "LNV-LT-CP01-523", "Cylinder Cage Pendant", "Pendant Lights", "13 cm Dia x 110 cm max drop", 1499, 1899, 10, false],
+  [86, "LNV-LT-CT01-524", "Two-Tone Cylinder Table Lamp", "Pendant Lights", "13 cm Dia x 31 cm H", 1799, 2299, 10, false],
+  [87, "LNV-LT-CP03-525", "Triple Cylinder Cage Pendant", "Pendant Lights", "73 cm W x 110 cm max drop", 2899, 3699, 10, false],
+  [88, "LNV-LT-CS01-526", "Spiral Cage Ceiling Light", "Pendant Lights", "16 cm Dia x 16 cm H; 9 cm canopy", 1499, 1899, 10, false],
+  [89, "LNV-LT-SP03-527", "Triple Spiral Pendant", "Pendant Lights", "30 cm canopy; 15 cm shades; 120 cm adjustable drops", 2899, 3699, 10, false],
+  [90, "LNV-LT-SP04-528", "Linear Triple Spiral Pendant", "Pendant Lights", "50 cm W x 144 cm max H; 120 cm adjustable drops", 2999, 3799, 10, false],
+  [91, "LNV-LT-SP05-529", "Four-Light Spiral Island Pendant", "Pendant Lights", "77 cm W; 120 cm adjustable drop; 15 cm shades", 3499, 4499, 10, false],
+  [92, "LNV-LT-ID02-530", "Industrial Twin Dome Chandelier", "Pendant Lights", "Twin-dome linear pendant", 2799, 3499, 10, false],
+  [93, "LNV-LT-GC01-531", "Golden Globe Cage Ceiling Light", "Pendant Lights", "20 cm Dia x 20 cm H; 10 cm canopy", 1699, 2199, 10, false, "Gold"],
+  [94, "LNV-LT-GC03-533", "White Globe Cage Ceiling Light", "Pendant Lights", "20 cm Dia x 20 cm H; 10 cm canopy", 1699, 2199, 10, false, "Matte white"],
+  [95, "LNV-LT-WC01-534", "White Wood Canopy Cage Light", "Pendant Lights", "20 cm Dia x 18 cm H; 10 cm wood canopy", 1799, 2299, 10, false, "White & Wood"],
+  [96, "LNV-LT-GC04-535", "Black Globe Cage Ceiling Light", "Pendant Lights", "20 cm Dia x 20 cm H; 10 cm canopy", 1699, 2199, 10, false],
+  [97, "LNV-LT-WC02-536", "Black Wood Canopy Cage Light", "Pendant Lights", "20 cm Dia x 18 cm H; 10 cm wood canopy", 1799, 2299, 10, false, "Black & Wood"],
+  [98, "LNV-LT-OW01-537", "Orb Wire Ceiling Light", "Pendant Lights", "17 cm Dia x 17 cm H; 10 cm canopy", 1499, 1899, 10, false],
+  [99, "LNV-LT-SQ01-538", "Square Grid Ceiling Light", "Pendant Lights", "22 cm W x 16 cm H; 10 cm canopy", 1699, 2199, 10, false],
+  [100, "LNV-LT-DW02-539", "Diamond Wire Ceiling Light", "Pendant Lights", "16 cm W x 18 cm H; 10 cm canopy", 1499, 1899, 10, false],
+  [101, "LNV-LT-AF01-540", "Angular Frame Ceiling Light", "Pendant Lights", "16 cm W x 15 cm H; 10 cm canopy", 1499, 1899, 10, false],
+  [102, "LNV-LT-OC01-541", "Tall Oval Cage Ceiling Light", "Pendant Lights", "15 cm Dia x 23 cm H; 10 cm canopy", 1599, 1999, 10, false],
+  [103, "LNV-LT-RD01-542", "Ribbed Drum Ceiling Light", "Pendant Lights", "16 cm Dia x 18 cm H; 10 cm canopy", 1599, 1999, 10, false],
+  [104, "LNV-LT-FP01-543", "Faceted Prism Ceiling Light", "Pendant Lights", "15 cm W x 17 cm H; 10 cm canopy", 1599, 1999, 10, false],
+  [105, "LNV-LT-FP02-544", "White Faceted Prism Ceiling Light", "Pendant Lights", "15 cm W x 17 cm H; 10 cm canopy", 1599, 1999, 10, false, "Matte white"],
+  [106, "LNV-LT-DW03-545", "Diamond Wire Pendant", "Pendant Lights", "20 cm W x 27 cm H; 100 cm adjustable cable", 1699, 2199, 10, false],
+  [107, "LNV-LT-CF01-546", "Cross Frame Cage Pendant", "Pendant Lights", "16 cm W x 23 cm H; 100 cm cable", 1599, 1999, 10, false],
+  [108, "LNV-LT-CC01-547", "Classic Capsule Cage Pendant", "Pendant Lights", "18 cm W x 21 cm H; 100 cm cable", 1599, 1999, 10, false],
+  [109, "LNV-LT-WM01-548", "World Map Globe Pendant", "Pendant Lights", "20 cm Dia; single pendant", 1899, 2399, 10, false],
+  [110, "LNV-LT-SD01-549", "Spiral Drum Pendant", "Pendant Lights", "16 cm Dia x 18 cm H; 100 cm cable", 1599, 1999, 10, false],
+  [111, "LNV-LT-XB01-550", "Crosshatch Box Pendant", "Pendant Lights", "15 cm W x 16 cm H; 100 cm adjustable cable", 1499, 1899, 10, false],
+  [112, "LNV-LT-PL01-551", "Perforated Lantern Pendant", "Pendant Lights", "15 cm W x 23 cm H; 100 cm adjustable cable", 1699, 2199, 10, false],
+  [113, "LNV-LT-BW01-552", "Bell Wire Pendant", "Pendant Lights", "18 cm Dia x 26 cm H; 100 cm adjustable cable", 1699, 2199, 10, false],
+  [114, "LNV-LT-IR01-553", "Industrial Ring Ceiling Light", "Pendant Lights", "32 cm Dia x 12 cm H", 1999, 2599, 10, false],
+  [115, "LNV-LT-ORC01-554", "Rustic Orbit Ceiling Light", "Pendant Lights", "40 cm Dia x 17.5 cm H; 12 cm canopy", 2499, 3199, 10, false, "Rustic Bronze"],
+  [116, "LNV-LT-ORC02-555", "Antique Orbit Ceiling Light", "Pendant Lights", "40 cm Dia x 18 cm H; 12 cm canopy", 2499, 3199, 10, false, "Antique Brass"],
+  [117, "LNV-LT-ORC03-556", "Black Orbit Ceiling Light", "Pendant Lights", "40 cm Dia x 18 cm H; 12 cm canopy", 2499, 3199, 10, false],
+  [118, "LNV-LT-SQC01-557", "Antique Square Cage Ceiling Light", "Pendant Lights", "30 cm Dia x 18 cm H; 12 cm canopy", 2299, 2899, 10, false, "Antique Brass"],
+  [119, "LNV-LT-MGC01-558", "Antique Mesh Globe Ceiling Light", "Pendant Lights", "28.5 cm Dia x 24 cm H; 12 cm canopy", 2399, 2999, 10, false, "Antique Brass"],
+  [120, "LNV-LT-ORC04-559", "Black Spiral Orbit Ceiling Light", "Pendant Lights", "40 cm Dia x 17.5 cm H; 12 cm canopy", 2499, 3199, 10, false],
+  [121, "LNV-LT-WDC01-560", "Woven Dome Ceiling Light", "Pendant Lights", "43 cm Dia x 18 cm H", 2499, 3199, 10, false],
+  [122, "LNV-LT-CWC01-561", "Crosswire Globe Ceiling Light", "Pendant Lights", "25 cm Dia; 10 cm canopy; E27 max 40W", 1899, 2399, 10, false],
+  [123, "LNV-LT-CPR01-562", "Crystal Prism Square Ceiling Light", "Pendant Lights", "14 in W x 6.5 in H", 2799, 3499, 10, false, "Chrome & Crystal"],
+  [124, "LNV-LT-CPR02-563", "Crystal Prism Square Ceiling Light XL", "Pendant Lights", "14 in W x 10.5 in H", 3199, 3999, 10, false, "Chrome & Crystal"],
+  [125, "LNV-LT-CDS01-564", "Crystal Disc Square Ceiling Light", "Pendant Lights", "14 in W x 4.5 in H", 2699, 3399, 10, false, "Chrome & Crystal"],
+  [126, "LNV-LT-CBR01-565", "Crystal Bar Round Ceiling Light", "Pendant Lights", "14 in W x 10 in H", 3199, 3999, 10, true, "Gold & Crystal"],
+  [127, "LNV-LT-CBR02-566", "Crystal Bar Round Ceiling Light Compact", "Pendant Lights", "14 in W x 6.5 in H", 2799, 3499, 10, false, "Gold & Crystal"],
+  [128, "LNV-LT-CDR01-567", "Crystal Drop Square Ceiling Light", "Pendant Lights", "14 in W x 9 in H", 2999, 3799, 10, false, "Chrome & Crystal"],
+  [129, "LNV-LT-CDR02-568", "Crystal Drop Square Ceiling Light Compact", "Pendant Lights", "14 in W x 7 in H", 2799, 3499, 10, false, "Chrome & Crystal"],
+  [130, "LNV-LT-CBR03-569", "Crystal Bar Round Ceiling Light Grand", "Pendant Lights", "14 in W x 10 in H", 3299, 4199, 10, false, "Chrome & Crystal"],
+  [131, "LNV-LT-CBR04-570", "Crystal Bar Round Ceiling Light Slim", "Pendant Lights", "14 in W x 6.5 in H", 2799, 3499, 10, false, "Chrome & Crystal"],
+
+  // Coffee & Napkin Holders (p.134-142 + p.144-151, 17 items)
+  [134, "LNV-NH-FU01-601", "Floral U-Shape Napkin Holder", "Coffee & Napkin Holders", '5.5" W x 3.15" D x 5.1" H', 549, 699, 10, false, "Gold"],
+  [135, "LNV-NH-WC02-602", "Wide Countertop Napkin Holder", "Coffee & Napkin Holders", '9.6" L x 6.1" W x 2.85" H', 599, 749, 10, false, "Gold"],
+  [136, "LNV-PH-RH03-603", "Ring Handle Paper Towel Holder", "Coffee & Napkin Holders", '7" L x 7" W x 14.2" H', 749, 949, 10, false, "Gold"],
+  [137, "LNV-NH-SW04-604", "Square Wire Napkin Holder", "Coffee & Napkin Holders", '7" L x 7" W x 2.68" H', 549, 699, 10, false, "Gold"],
+  [138, "LNV-NH-OR05-605", "Classic Open Napkin Rack", "Coffee & Napkin Holders", '7" L x 7" W x 2.68" H', 549, 699, 10, false, "Matte black"],
+  [139, "LNV-NH-FU06-606", "Floral U-Shape Napkin Holder - Black", "Coffee & Napkin Holders", '5.5" W x 3.15" D x 5.1" H', 549, 699, 10, false, "Matte black", 140],
+  [140, "LNV-NH-AF07-607", "Arch Frame Napkin Holder", "Coffee & Napkin Holders", '5.5" W x 2.17" D x 5.4" H', 549, 699, 10, false, "Matte black", 141],
+  [141, "LNV-NH-DW08-608", "Diamond Wire Napkin Holder", "Coffee & Napkin Holders", '6.14" W x 2.17" D x 5.04" H', 499, 649, 10, false, "Gold", 142],
+  [142, "LNV-NH-DW09-609", "Diamond Wire Napkin Holder - Black", "Coffee & Napkin Holders", '5.08" W x 2.13" D x 4.22" H', 499, 649, 10, false, "Matte black"],
+  [144, "LNV-CH-RD01-701", "Round Coffee & Utensil Holder", "Coffee & Napkin Holders", "16.5 cm W x 18 cm H", 899, 1099, 10, true],
+  [145, "LNV-CH-RT01-702", "Rectangular Countertop Holder", "Coffee & Napkin Holders", "15.8 cm W x 14.1 cm D x 16.5 cm H", 899, 1149, 10, false],
+  [146, "LNV-CH-RD02-703", "Large Round Utensil Caddy", "Coffee & Napkin Holders", "6 in W x 7.5 in H", 949, 1199, 10, false],
+  [147, "LNV-CH-DC01-704", "Double Compartment Coffee Holder", "Coffee & Napkin Holders", "27 cm W x 10.6 cm D x 21.2 cm H", 1099, 1399, 10, true],
+  [148, "LNV-CH-FS01-705", "Fish-Shaped Coffee Holder", "Coffee & Napkin Holders", "8.66 in L x 4.72 in H; 4.33 in base", 899, 1149, 10, false],
+  [149, "LNV-CH-WV01-706", "Woven Wire Coffee Basket", "Coffee & Napkin Holders", "6.7 in W x 6.7 in H; 5.3 in base", 799, 999, 10, false],
+  [150, "LNV-CH-HB01-707", "Handled Coffee & Fruit Basket", "Coffee & Napkin Holders", "19.5 cm W x 15 cm D x 16 cm H; 12 cm base", 899, 1149, 10, false],
+  [151, "LNV-CH-SQ01-708", "Square Coffee Storage Basket", "Coffee & Napkin Holders", "15.5 cm W x 15.5 cm D x 17.5 cm H", 849, 1099, 10, false],
+
+  // Kitchen Organizers (p.153-165, 13 items)
+  [153, "LNV-KHO-FB12-801", "12-Inch Round Fruit & Bread Basket", "Kitchen Organizers", '12" dia. x 4" H; wood base approx. 7" dia.', 1099, 1399, 10, false],
+  [154, "LNV-KHO-FB10-802", "10-Inch Round Handled Basket", "Kitchen Organizers", '10" dia. x 3.5" H; wood base approx. 6" dia.', 949, 1199, 10, false],
+  [155, "LNV-KHO-2T12-803", "Two-Tier Fruit & Vegetable Basket", "Kitchen Organizers", 'Top 10" dia.; bottom 12" dia.; 12.6" H', 1599, 1999, 10, true],
+  [156, "LNV-KHO-CU10-804", "Double Cup & Tumbler Organizer", "Kitchen Organizers", "27 cm W x 11.9 cm D x 21.2 cm H", 1099, 1399, 10, false],
+  [157, "LNV-KHO-RS10-805", "10-Inch Round Wood Riser", "Kitchen Organizers", '10" dia. x 1.9" H; wood thickness 0.8"', 799, 999, 10, false, "Natural Wood"],
+  [158, "LNV-KHO-2T10-806", "Two-Tier Circular Produce Stand", "Kitchen Organizers", 'Top 10" dia.; bottom 12" dia.; 16" H', 1599, 1999, 10, false],
+  [159, "LNV-KHO-EG01-807", "Gold Multi-Compartment Egg Stand", "Kitchen Organizers", "Decorative tabletop format", 849, 1099, 10, false, "Gold"],
+  [160, "LNV-KHO-EG02-808", "Gold Scroll Egg Holder", "Kitchen Organizers", "Tabletop decorative format", 749, null, 10, false, "Gold", 164],
+  [161, "LNV-KHO-FB11-809", "11-Inch Gold Petal Fruit Bowl", "Kitchen Organizers", '11" diameter', 1199, 1499, 10, false, "Gold", 160],
+  [162, "LNV-KHO-EG03-810", "Gold Geometric Egg Stand", "Kitchen Organizers", "Tabletop decorative format", 849, 1099, 10, false, "Gold", 161],
+  [163, "LNV-KHO-PB12-811", "12-Inch Petal Wire Basket", "Kitchen Organizers", '30.5 cm / 12" dia. x 10.5 cm / 4.13" H', 1149, 1449, 10, false, undefined, 162],
+  [164, "LNV-KHO-RB14-812", "14-Inch Rectangular Fruit & Bread Basket", "Kitchen Organizers", '14" L x 8.3" W x 4" H', 1199, 1499, 10, true, undefined, 163],
+  [165, "LNV-KHO-WR24-813", "23.8-Inch Wall Storage Rack with Hooks", "Kitchen Organizers", '23.8" W x 11.8" D x 10.2" H', 1699, 2149, 10, false],
+];
+
+const makeSlug = (t) =>
+  t
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const slugCounts = new Map();
+for (const [, , name] of RAW_ITEMS) {
+  const base = makeSlug(name);
+  slugCounts.set(base, (slugCounts.get(base) || 0) + 1);
+}
+
+export const CATALOG_ITEMS = RAW_ITEMS.map(
+  ([page, sku, name, category, dimensions, price, oldPrice, stock, isFeatured, color, imagePage]) => {
+    const defaults = CATEGORY_DEFAULTS[category];
+    const baseSlug = makeSlug(name);
+    const skuSuffix = sku.toLowerCase().split("-").pop();
+    const slug = slugCounts.get(baseSlug) > 1 ? `${baseSlug}-${skuSuffix}` : baseSlug;
+
+    return {
+      page,
+      imagePage: imagePage ?? page,
+      sku,
+      name,
+      slug,
+      category,
+      dimensions,
+      price: price ?? defaults.price,
+      oldPrice: oldPrice === undefined ? defaults.oldPrice : oldPrice,
+      stock: stock ?? defaults.stock,
+      isFeatured: Boolean(isFeatured),
+      material: defaults.material,
+      color: color || defaults.color,
+      description: `${defaults.description} (Catalog SKU: ${sku}; Dimensions: ${dimensions}).`,
+    };
+  }
+);

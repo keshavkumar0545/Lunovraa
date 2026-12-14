@@ -1,0 +1,5007 @@
+{
+  "products": [
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf1",
+      "slug": "compact-double-display-stand",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:15.888Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-DS45-001; Dimensions: Approx. 4.5 in H x 3 in W x 4 in D).",
+      "dimensions": "Approx. 4.5 in H x 3 in W x 4 in D",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-EAL-DS45-001.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-DS45-001",
+          "_id": "6b1d0b3ff2e64cfd241d4e8d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Compact Double Display Stand",
+      "numReviews": 0,
+      "oldPrice": 499,
+      "price": 349,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:15.888Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf2",
+      "slug": "minimal-wire-display-stand",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:15.951Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-MW45-002; Dimensions: Compact tabletop format).",
+      "dimensions": "Compact tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065502/lunovra/catalog/LNV-EAL-MW45-002.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-MW45-002",
+          "_id": "6b1d0b3ff2e64cfd241d4e91"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Minimal Wire Display Stand",
+      "numReviews": 0,
+      "oldPrice": 449,
+      "price": 329,
+      "rating": 4.6,
+      "stock": 9,
+      "updatedAt": "2026-12-12T10:08:57.865Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf3",
+      "slug": "gallery-plate-display",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:15.999Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-GP45-003; Dimensions: Ideal for small plates and tiles).",
+      "dimensions": "Ideal for small plates and tiles",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-EAL-GP45-003.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-GP45-003",
+          "_id": "6b1d0b40f2e64cfd241d4e93"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Gallery Plate Display",
+      "numReviews": 0,
+      "oldPrice": 499,
+      "price": 349,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:15.999Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf4",
+      "slug": "classic-a-frame-stand",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:16.044Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-AF8-004; Dimensions: Approx. 8 in H).",
+      "dimensions": "Approx. 8 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065502/lunovra/catalog/LNV-EAL-AF8-004.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-AF8-004",
+          "_id": "6b1d0b40f2e64cfd241d4e95"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Classic A-Frame Stand",
+      "numReviews": 0,
+      "price": 399,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.044Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf5",
+      "slug": "swirl-accent-easel",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:16.089Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-SW8-005; Dimensions: Approx. 8 in H).",
+      "dimensions": "Approx. 8 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-EAL-SW8-005.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-SW8-005",
+          "_id": "6b1d0b40f2e64cfd241d4e97"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Swirl Accent Easel",
+      "numReviews": 0,
+      "oldPrice": 599,
+      "price": 429,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.089Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf6",
+      "slug": "elevated-square-wire-stand",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:16.134Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-EW9-006; Dimensions: Approx. 9.25 in H).",
+      "dimensions": "Approx. 9.25 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-EAL-EW9-006.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-EW9-006",
+          "_id": "6b1d0b40f2e64cfd241d4e99"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Elevated Square-Wire Stand",
+      "numReviews": 0,
+      "oldPrice": 599,
+      "price": 449,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.134Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf7",
+      "slug": "tripod-display-easel",
+      "__v": 0,
+      "category": "6b1d0b3ff2e64cfd241d4e89",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:16.178Z",
+      "description": "Minimalist iron display stand crafted for plates, frames, tiles, and tabletop art. (Catalog SKU: LNV-EAL-TR8-007; Dimensions: Approx. 8 in H).",
+      "dimensions": "Approx. 8 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-EAL-TR8-007.jpg",
+          "public_id": "lunovra/catalog/LNV-EAL-TR8-007",
+          "_id": "6b1d0b40f2e64cfd241d4e9b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Tripod Display Easel",
+      "numReviews": 0,
+      "price": 449,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.178Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf8",
+      "slug": "emerald-floral-urli-bowl",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Emerald & Gold",
+      "createdAt": "2026-12-12T08:52:16.308Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-UR21-101; Dimensions: 21.5 cm diameter x 14.5 cm height).",
+      "dimensions": "21.5 cm diameter x 14.5 cm height",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065503/lunovra/catalog/LNV-CDU-UR21-101.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-UR21-101",
+          "_id": "6b1d0b40f2e64cfd241d4ea0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron & brass finish",
+      "name": "Emerald Floral Urli Bowl",
+      "numReviews": 0,
+      "oldPrice": 1299,
+      "price": 999,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.308Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbf9",
+      "slug": "royal-gold-urli-bowl",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.350Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-UR21-102; Dimensions: 21 cm diameter x 14.5 cm overall height).",
+      "dimensions": "21 cm diameter x 14.5 cm overall height",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-UR21-102.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-UR21-102",
+          "_id": "6b1d0b40f2e64cfd241d4ea2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron & brass finish",
+      "name": "Royal Gold Urli Bowl",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 899,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.350Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbfa",
+      "slug": "floral-gold-urli-on-stand",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.396Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-UR20-103; Dimensions: 20 cm diameter x 23 cm height).",
+      "dimensions": "20 cm diameter x 23 cm height",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-UR20-103.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-UR20-103",
+          "_id": "6b1d0b40f2e64cfd241d4ea4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Floral Gold Urli on Stand",
+      "numReviews": 0,
+      "oldPrice": 1249,
+      "price": 949,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.396Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbfb",
+      "slug": "three-tier-petal-candle-stands",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.440Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-CS3-104; Dimensions: Set of 3 assorted heights).",
+      "dimensions": "Set of 3 assorted heights",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-CS3-104.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-CS3-104",
+          "_id": "6b1d0b40f2e64cfd241d4ea6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Three-Tier Petal Candle Stands",
+      "numReviews": 0,
+      "oldPrice": 1399,
+      "price": 1099,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.440Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbfc",
+      "slug": "classic-brass-diya-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Antique Brass",
+      "createdAt": "2026-12-12T08:52:16.482Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-DY2-105; Dimensions: 2.5 x 2.5 x 2.5 in each).",
+      "dimensions": "2.5 x 2.5 x 2.5 in each",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-DY2-105.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-DY2-105",
+          "_id": "6b1d0b40f2e64cfd241d4ea8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Classic Brass Diya Pair",
+      "numReviews": 0,
+      "oldPrice": 599,
+      "price": 449,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.482Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbfd",
+      "slug": "lotus-diya-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.527Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-LD2-106; Dimensions: 2.5 x 2.5 x 2.5 in each).",
+      "dimensions": "2.5 x 2.5 x 2.5 in each",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-LD2-106.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-LD2-106",
+          "_id": "6b1d0b40f2e64cfd241d4eaa"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Lotus Diya Pair",
+      "numReviews": 0,
+      "oldPrice": 599,
+      "price": 449,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.527Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbfe",
+      "slug": "golden-mini-display-pedestals",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.579Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-PD2-107; Dimensions: 3.25 in top x 3.75 in base x 2 in height).",
+      "dimensions": "3.25 in top x 3.75 in base x 2 in height",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065504/lunovra/catalog/LNV-CDU-PD2-107.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-PD2-107",
+          "_id": "6b1d0b40f2e64cfd241d4eac"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Golden Mini Display Pedestals",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.579Z"
+    },
+    {
+      "_id": "6b1d0b3f1ff866d1fb37fbff",
+      "slug": "bicycle-glass-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4e9e",
+      "color": "Black & Amber",
+      "createdAt": "2026-12-12T08:52:16.623Z",
+      "description": "Festive tabletop urli and diya decor piece with refined metalwork and warm finish. (Catalog SKU: LNV-CDU-BC1-108; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CDU-BC1-108.jpg",
+          "public_id": "lunovra/catalog/LNV-CDU-BC1-108",
+          "_id": "6b1d0b40f2e64cfd241d4eae"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron & brass finish",
+      "name": "Bicycle Glass Candle Holder",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.623Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc00",
+      "slug": "aura-shadow-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.752Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SH01-201; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CH-SH01-201.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SH01-201",
+          "_id": "6b1d0b40f2e64cfd241d4eb3"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Aura Shadow Candle Holder",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.752Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc01",
+      "slug": "aster-shadow-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.793Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SH02-202; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CH-SH02-202.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SH02-202",
+          "_id": "6b1d0b40f2e64cfd241d4eb5"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Aster Shadow Candle Holder",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.793Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc02",
+      "slug": "golden-lotus-taper-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.835Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-TP02-203; Dimensions: Set of 2 assorted heights).",
+      "dimensions": "Set of 2 assorted heights",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CH-TP02-203.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-TP02-203",
+          "_id": "6b1d0b40f2e64cfd241d4eb7"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Golden Lotus Taper Pair",
+      "numReviews": 0,
+      "oldPrice": 1299,
+      "price": 999,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.835Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc03",
+      "slug": "floral-candelabra-tree",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.879Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-FC05-204; Dimensions: Five-light tabletop format).",
+      "dimensions": "Five-light tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CH-FC05-204.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-FC05-204",
+          "_id": "6b1d0b40f2e64cfd241d4eb9"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Floral Candelabra Tree",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.879Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc04",
+      "slug": "hydrangea-shadow-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.923Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SH03-205; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065505/lunovra/catalog/LNV-CH-SH03-205.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SH03-205",
+          "_id": "6b1d0b40f2e64cfd241d4ebb"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Hydrangea Shadow Candle Holder",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.923Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc05",
+      "slug": "iris-botanical-taper-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:16.963Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-BT02-206; Dimensions: Set of 2 assorted heights).",
+      "dimensions": "Set of 2 assorted heights",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-BT02-206.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-BT02-206",
+          "_id": "6b1d0b40f2e64cfd241d4ebd"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Iris Botanical Taper Pair",
+      "numReviews": 0,
+      "oldPrice": 1299,
+      "price": 999,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:16.963Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc06",
+      "slug": "botanical-branch-taper-stand",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:17.005Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-BR01-207; Dimensions: Single tabletop stand).",
+      "dimensions": "Single tabletop stand",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-BR01-207.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-BR01-207",
+          "_id": "6b1d0b41f2e64cfd241d4ebf"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Botanical Branch Taper Stand",
+      "numReviews": 0,
+      "oldPrice": 899,
+      "price": 699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.005Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc07",
+      "slug": "triangle-shadow-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:17.048Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SH04-208; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-SH04-208.png",
+          "public_id": "lunovra/catalog/LNV-CH-SH04-208",
+          "_id": "6b1d0b41f2e64cfd241d4ec1"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Triangle Shadow Candle Holder",
+      "numReviews": 0,
+      "oldPrice": 949,
+      "price": 749,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.048Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc08",
+      "slug": "minimal-spiral-candle-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.089Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-MS01-209; Dimensions: Single tabletop holder).",
+      "dimensions": "Single tabletop holder",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-MS01-209.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-MS01-209",
+          "_id": "6b1d0b41f2e64cfd241d4ec3"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Minimal Spiral Candle Holder",
+      "numReviews": 0,
+      "price": 599,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.089Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc09",
+      "slug": "symmetry-twin-wall-sconce",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.132Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-WS02-210; Dimensions: Two-light wall-mounted format).",
+      "dimensions": "Two-light wall-mounted format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-WS02-210.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-WS02-210",
+          "_id": "6b1d0b41f2e64cfd241d4ec5"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Symmetry Twin Wall Sconce",
+      "numReviews": 0,
+      "oldPrice": 1499,
+      "price": 1199,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.132Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc0a",
+      "slug": "geometric-black-taper-duo",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.175Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-GD02-211; Dimensions: Set of 2 tabletop holders).",
+      "dimensions": "Set of 2 tabletop holders",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065506/lunovra/catalog/LNV-CH-GD02-211.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-GD02-211",
+          "_id": "6b1d0b41f2e64cfd241d4ec7"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Geometric Black Taper Duo",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.175Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc0b",
+      "slug": "classic-black-taper-trio",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.216Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-BT03-212; Dimensions: Set of 3 assorted heights).",
+      "dimensions": "Set of 3 assorted heights",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065507/lunovra/catalog/LNV-CH-BT03-212.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-BT03-212",
+          "_id": "6b1d0b41f2e64cfd241d4ec9"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Classic Black Taper Trio",
+      "numReviews": 0,
+      "price": 1299,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.216Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc0d",
+      "slug": "linear-black-wall-sconce-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.258Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-LW02-213; Dimensions: Set of 2 wall-mounted holders).",
+      "dimensions": "Set of 2 wall-mounted holders",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065507/lunovra/catalog/LNV-CH-LW02-213.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-LW02-213",
+          "_id": "6b1d0b41f2e64cfd241d4ecb"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Linear Black Wall Sconce Pair",
+      "numReviews": 0,
+      "oldPrice": 1249,
+      "price": 999,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.258Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc0e",
+      "slug": "crossed-arc-wall-candle-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.299Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-AW02-214; Dimensions: Set of 2 wall-mounted holders).",
+      "dimensions": "Set of 2 wall-mounted holders",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065507/lunovra/catalog/LNV-CH-AW02-214.png",
+          "public_id": "lunovra/catalog/LNV-CH-AW02-214",
+          "_id": "6b1d0b41f2e64cfd241d4ecd"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Crossed Arc Wall Candle Pair",
+      "numReviews": 0,
+      "oldPrice": 1299,
+      "price": 1049,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.299Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc0f",
+      "slug": "ring-handle-taper-tray",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.341Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-RT01-215; Dimensions: Single tabletop holder).",
+      "dimensions": "Single tabletop holder",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065507/lunovra/catalog/LNV-CH-RT01-215.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-RT01-215",
+          "_id": "6b1d0b41f2e64cfd241d4ecf"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Ring Handle Taper Tray",
+      "numReviews": 0,
+      "oldPrice": 799,
+      "price": 599,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.341Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc10",
+      "slug": "scrollwork-wall-pillar-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.383Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SP01-216; Dimensions: Single wall-mounted holder).",
+      "dimensions": "Single wall-mounted holder",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065507/lunovra/catalog/LNV-CH-SP01-216.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SP01-216",
+          "_id": "6b1d0b41f2e64cfd241d4ed1"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Scrollwork Wall Pillar Holder",
+      "numReviews": 0,
+      "oldPrice": 899,
+      "price": 699,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.383Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc11",
+      "slug": "scrollwork-table-pillar-stand",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.424Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-ST01-217; Dimensions: Single tabletop holder).",
+      "dimensions": "Single tabletop holder",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-ST01-217.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-ST01-217",
+          "_id": "6b1d0b41f2e64cfd241d4ed3"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Scrollwork Table Pillar Stand",
+      "numReviews": 0,
+      "oldPrice": 899,
+      "price": 699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.424Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc12",
+      "slug": "minimal-clip-wall-holder-pair",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.466Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-CW02-218; Dimensions: Set of 2 wall-mounted holders).",
+      "dimensions": "Set of 2 wall-mounted holders",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-CW02-218.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-CW02-218",
+          "_id": "6b1d0b41f2e64cfd241d4ed5"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Minimal Clip Wall Holder Pair",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.466Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc13",
+      "slug": "bird-ring-tea-light-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Black & Gold",
+      "createdAt": "2026-12-12T08:52:17.507Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-BR02-219; Dimensions: Available in black and gold).",
+      "dimensions": "Available in black and gold",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-BR02-219.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-BR02-219",
+          "_id": "6b1d0b41f2e64cfd241d4ed7"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Bird Ring Tea-Light Holder",
+      "numReviews": 0,
+      "oldPrice": 849,
+      "price": 649,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.507Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc14",
+      "slug": "olive-branch-four-light-holder",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.548Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-OB04-220; Dimensions: Four-light tabletop format).",
+      "dimensions": "Four-light tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-OB04-220.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-OB04-220",
+          "_id": "6b1d0b41f2e64cfd241d4ed9"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Olive Branch Four-Light Holder",
+      "numReviews": 0,
+      "oldPrice": 1599,
+      "price": 1299,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.548Z"
+    },
+    {
+      "_id": "6b1d0b401ff866d1fb37fc15",
+      "slug": "golden-circle-base-taper-trio",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:17.603Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-CT03-221; Dimensions: Set of 3 assorted heights).",
+      "dimensions": "Set of 3 assorted heights",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-CT03-221.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-CT03-221",
+          "_id": "6b1d0b41f2e64cfd241d4edb"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Golden Circle-Base Taper Trio",
+      "numReviews": 0,
+      "oldPrice": 1599,
+      "price": 1249,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.603Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc16",
+      "slug": "geometric-star-glass-lantern",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Gold & Clear Glass",
+      "createdAt": "2026-12-12T08:52:17.647Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-GL01-222; Dimensions: 18.5 cm W x 18 cm D x 15 cm H; approx. 0.5 kg).",
+      "dimensions": "18.5 cm W x 18 cm D x 15 cm H; approx. 0.5 kg",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065508/lunovra/catalog/LNV-CH-GL01-222.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-GL01-222",
+          "_id": "6b1d0b41f2e64cfd241d4edd"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Geometric Star Glass Lantern",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 949,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.647Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc17",
+      "slug": "spiral-cage-glass-lantern",
+      "__v": 0,
+      "category": "6b1d0b40f2e64cfd241d4eb1",
+      "color": "Matte black & Glass",
+      "createdAt": "2026-12-12T08:52:17.689Z",
+      "description": "Sculptural metal candle holder designed for warm ambient lighting on tables or walls. (Catalog SKU: LNV-CH-SL01-223; Dimensions: 15 cm W x 16 cm H; approx. 0.4 kg).",
+      "dimensions": "15 cm W x 16 cm H; approx. 0.4 kg",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-CH-SL01-223.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SL01-223",
+          "_id": "6b1d0b41f2e64cfd241d4edf"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Spiral Cage Glass Lantern",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.689Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc18",
+      "slug": "amber-glass-mug-tree",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Amber & Gold",
+      "createdAt": "2026-12-12T08:52:17.808Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-MT08-401; Dimensions: Eight-mug countertop organizer).",
+      "dimensions": "Eight-mug countertop organizer",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-MH-MT08-401.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-MT08-401",
+          "_id": "6b1d0b41f2e64cfd241d4ee4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Amber Glass Mug Tree",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.808Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc19",
+      "slug": "wall-frame-plate-display-rail",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.848Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-PR02-402; Dimensions: Two-position wall display).",
+      "dimensions": "Two-position wall display",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-MH-PR02-402.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-PR02-402",
+          "_id": "6b1d0b41f2e64cfd241d4ee6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Wall Frame & Plate Display Rail",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.848Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc1a",
+      "slug": "vertical-four-plate-wall-rack",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.889Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-VP04-403; Dimensions: Four-tier wall-mounted display).",
+      "dimensions": "Four-tier wall-mounted display",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-MH-VP04-403.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-VP04-403",
+          "_id": "6b1d0b41f2e64cfd241d4ee8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Vertical Four-Plate Wall Rack",
+      "numReviews": 0,
+      "oldPrice": 1399,
+      "price": 1099,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.889Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc1b",
+      "slug": "ornamental-wall-mug-rack",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.931Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-WM08-404; Dimensions: 35.9 in H x 5.35 in W; 1.8 in depth).",
+      "dimensions": "35.9 in H x 5.35 in W; 1.8 in depth",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-MH-WM08-404.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-WM08-404",
+          "_id": "6b1d0b41f2e64cfd241d4eea"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Ornamental Wall Mug Rack",
+      "numReviews": 0,
+      "oldPrice": 1299,
+      "price": 999,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.931Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc1c",
+      "slug": "round-glass-cup-carrier",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:17.971Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-GC06-405; Dimensions: Six-glass serving carrier).",
+      "dimensions": "Six-glass serving carrier",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-GC06-405.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-GC06-405",
+          "_id": "6b1d0b41f2e64cfd241d4eec"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Round Glass Cup Carrier",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:17.971Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc1e",
+      "slug": "four-cup-countertop-caddy",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.012Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-CC04-406; Dimensions: Four-cup countertop format).",
+      "dimensions": "Four-cup countertop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-CC04-406.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-CC04-406",
+          "_id": "6b1d0b42f2e64cfd241d4eee"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Four-Cup Countertop Caddy",
+      "numReviews": 0,
+      "oldPrice": 949,
+      "price": 749,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.012Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc1f",
+      "slug": "three-plate-scroll-display-rail",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.054Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-PR03-407; Dimensions: Three-position wall display).",
+      "dimensions": "Three-position wall display",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-PR03-407.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-PR03-407",
+          "_id": "6b1d0b42f2e64cfd241d4ef0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Three-Plate Scroll Display Rail",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.054Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc20",
+      "slug": "six-mug-hanging-rail",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.096Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-HR06-408; Dimensions: Six-hook wall rail).",
+      "dimensions": "Six-hook wall rail",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-HR06-408.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-HR06-408",
+          "_id": "6b1d0b42f2e64cfd241d4ef2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Six-Mug Hanging Rail",
+      "numReviews": 0,
+      "oldPrice": 849,
+      "price": 649,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.096Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc21",
+      "slug": "multi-hook-kitchen-utility-rail",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.138Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-UR12-409; Dimensions: Multi-hook wall organizer).",
+      "dimensions": "Multi-hook wall organizer",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-UR12-409.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-UR12-409",
+          "_id": "6b1d0b42f2e64cfd241d4ef4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Multi-Hook Kitchen Utility Rail",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.138Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc22",
+      "slug": "under-shelf-mug-hook-rack",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.179Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-US08-410; Dimensions: Under-shelf hanging format).",
+      "dimensions": "Under-shelf hanging format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065510/lunovra/catalog/LNV-MH-US08-410.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-US08-410",
+          "_id": "6b1d0b42f2e64cfd241d4ef6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Under-Shelf Mug Hook Rack",
+      "numReviews": 0,
+      "price": 599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.179Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc23",
+      "slug": "double-wall-mug-rail-set",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.222Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-DR08-411; Dimensions: Set of 2 four-hook rails).",
+      "dimensions": "Set of 2 four-hook rails",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065511/lunovra/catalog/LNV-MH-DR08-411.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-DR08-411",
+          "_id": "6b1d0b42f2e64cfd241d4ef8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Double Wall Mug Rail Set",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.222Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc24",
+      "slug": "mixed-loop-wall-mug-rack",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.264Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-ML08-412; Dimensions: Eight-position wall organizer).",
+      "dimensions": "Eight-position wall organizer",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065511/lunovra/catalog/LNV-MH-ML08-412.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-ML08-412",
+          "_id": "6b1d0b42f2e64cfd241d4efa"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Mixed-Loop Wall Mug Rack",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 949,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.264Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc25",
+      "slug": "cabinet-under-shelf-mug-hooks",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.305Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-CU08-413; Dimensions: Under-cabinet multi-hook set).",
+      "dimensions": "Under-cabinet multi-hook set",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065511/lunovra/catalog/LNV-MH-CU08-413.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-CU08-413",
+          "_id": "6b1d0b42f2e64cfd241d4efc"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Cabinet Under-Shelf Mug Hooks",
+      "numReviews": 0,
+      "oldPrice": 849,
+      "price": 649,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.305Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc26",
+      "slug": "triple-wall-mug-rail-set",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.346Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-TR12-414; Dimensions: Set of 3 four-hook rails).",
+      "dimensions": "Set of 3 four-hook rails",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065511/lunovra/catalog/LNV-MH-TR12-414.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-TR12-414",
+          "_id": "6b1d0b42f2e64cfd241d4efe"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Triple Wall Mug Rail Set",
+      "numReviews": 0,
+      "oldPrice": 1499,
+      "price": 1199,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.346Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc27",
+      "slug": "under-cabinet-double-hook-racks",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.405Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-UD12-415; Dimensions: Set of 3 four-hook racks).",
+      "dimensions": "Set of 3 four-hook racks",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065511/lunovra/catalog/LNV-MH-UD12-415.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-UD12-415",
+          "_id": "6b1d0b42f2e64cfd241d4f00"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Under-Cabinet Double Hook Racks",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 949,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.405Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc28",
+      "slug": "compact-tower-mug-tree",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.452Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-TM06-416; Dimensions: Six-mug countertop organizer).",
+      "dimensions": "Six-mug countertop organizer",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-MH-TM06-416.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-TM06-416",
+          "_id": "6b1d0b42f2e64cfd241d4f02"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Compact Tower Mug Tree",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.452Z"
+    },
+    {
+      "_id": "6b1d0b411ff866d1fb37fc29",
+      "slug": "scroll-base-mug-tree",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:18.493Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-SM06-417; Dimensions: Six-mug countertop organizer).",
+      "dimensions": "Six-mug countertop organizer",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-MH-SM06-417.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-SM06-417",
+          "_id": "6b1d0b42f2e64cfd241d4f04"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Scroll Base Mug Tree",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 849,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:18.493Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2a",
+      "slug": "open-tower-mug-organizer",
+      "__v": 0,
+      "category": "6b1d0b41f2e64cfd241d4ee2",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.037Z",
+      "description": "Space-saving metal mug and cup organizer built for kitchens, coffee bars, and dining shelves. (Catalog SKU: LNV-MH-OT06-418; Dimensions: Six-mug countertop format).",
+      "dimensions": "Six-mug countertop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-MH-OT06-418.jpg",
+          "public_id": "lunovra/catalog/LNV-MH-OT06-418",
+          "_id": "6b1d0b43f2e64cfd241d4f06"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Open Tower Mug Organizer",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 849,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.037Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2b",
+      "slug": "coconut-leaf-triple-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.157Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CL03-501; Dimensions: 60 cm W x 30 cm H; 90 cm adjustable chain).",
+      "dimensions": "60 cm W x 30 cm H; 90 cm adjustable chain",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-LT-CL03-501.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CL03-501",
+          "_id": "6b1d0b43f2e64cfd241d4f0b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron cage / glass / metal",
+      "name": "Coconut Leaf Triple Pendant",
+      "numReviews": 0,
+      "oldPrice": 4199,
+      "price": 3299,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.157Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2c",
+      "slug": "coconut-tree-tiered-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.198Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CT03-502; Dimensions: 60 cm W x 60 cm fixture; 90 cm adjustable chain).",
+      "dimensions": "60 cm W x 60 cm fixture; 90 cm adjustable chain",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-LT-CT03-502.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CT03-502",
+          "_id": "6b1d0b43f2e64cfd241d4f0d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Coconut Tree Tiered Pendant",
+      "numReviews": 0,
+      "oldPrice": 4499,
+      "price": 3499,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.198Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2d",
+      "slug": "convertible-cage-light-shade",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.239Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CG01-503; Dimensions: Compact multipurpose shade).",
+      "dimensions": "Compact multipurpose shade",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065512/lunovra/catalog/LNV-LT-CG01-503.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CG01-503",
+          "_id": "6b1d0b43f2e64cfd241d4f0f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Convertible Cage Light Shade",
+      "numReviews": 0,
+      "oldPrice": 1799,
+      "price": 1399,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.239Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2e",
+      "slug": "butterfly-wire-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.280Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-BW01-504; Dimensions: 30 cm W x 21 cm shade; cable up to 123 cm).",
+      "dimensions": "30 cm W x 21 cm shade; cable up to 123 cm",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-BW01-504.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-BW01-504",
+          "_id": "6b1d0b43f2e64cfd241d4f11"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Butterfly Wire Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.280Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc2f",
+      "slug": "black-crystal-globe-shade",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Black & Crystal",
+      "createdAt": "2026-12-12T08:52:19.322Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CB01-505; Dimensions: 27 cm W x 20 cm H).",
+      "dimensions": "27 cm W x 20 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-CB01-505.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CB01-505",
+          "_id": "6b1d0b43f2e64cfd241d4f13"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Black Crystal Globe Shade",
+      "numReviews": 0,
+      "oldPrice": 2799,
+      "price": 2199,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.322Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc30",
+      "slug": "silver-crystal-globe-shade",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Silver & Crystal",
+      "createdAt": "2026-12-12T08:52:19.363Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CS01-506; Dimensions: 27 cm W x 20 cm H).",
+      "dimensions": "27 cm W x 20 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-CS01-506.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CS01-506",
+          "_id": "6b1d0b43f2e64cfd241d4f15"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Silver Crystal Globe Shade",
+      "numReviews": 0,
+      "oldPrice": 2799,
+      "price": 2199,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.363Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc31",
+      "slug": "diamond-mesh-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.403Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-DM01-507; Dimensions: Medium hanging shade).",
+      "dimensions": "Medium hanging shade",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-DM01-507.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-DM01-507",
+          "_id": "6b1d0b43f2e64cfd241d4f17"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Diamond Mesh Pendant",
+      "numReviews": 0,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.403Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc32",
+      "slug": "bell-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.446Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-BC01-508; Dimensions: 16.5 cm W x 24.5 cm H; 65 cm suspension).",
+      "dimensions": "16.5 cm W x 24.5 cm H; 65 cm suspension",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-BC01-508.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-BC01-508",
+          "_id": "6b1d0b43f2e64cfd241d4f19"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Bell Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.446Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc33",
+      "slug": "slim-capsule-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.487Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SC01-509; Dimensions: 11.5 cm W x 20 cm H; 110 cm cable).",
+      "dimensions": "11.5 cm W x 20 cm H; 110 cm cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065513/lunovra/catalog/LNV-LT-SC01-509.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SC01-509",
+          "_id": "6b1d0b43f2e64cfd241d4f1b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Slim Capsule Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.487Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc34",
+      "slug": "blue-industrial-dome-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte Blue",
+      "createdAt": "2026-12-12T08:52:19.528Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ID01-510; Dimensions: 26 cm W x 20 cm H; 100 cm cable).",
+      "dimensions": "26 cm W x 20 cm H; 100 cm cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065514/lunovra/catalog/LNV-LT-ID01-510.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ID01-510",
+          "_id": "6b1d0b43f2e64cfd241d4f1d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Blue Industrial Dome Pendant",
+      "numReviews": 0,
+      "oldPrice": 2299,
+      "price": 1799,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.528Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc35",
+      "slug": "antique-vase-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Antique Brass",
+      "createdAt": "2026-12-12T08:52:19.569Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-AV01-511; Dimensions: 14 cm W x 23 cm H; 100 cm adjustable cable).",
+      "dimensions": "14 cm W x 23 cm H; 100 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065514/lunovra/catalog/LNV-LT-AV01-511.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-AV01-511",
+          "_id": "6b1d0b43f2e64cfd241d4f1f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Antique Vase Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.569Z"
+    },
+    {
+      "_id": "6b1d0b421ff866d1fb37fc36",
+      "slug": "vintage-capsule-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.611Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-VC01-512; Dimensions: 11.5 cm W x 24 cm H; approx. 118 cm total).",
+      "dimensions": "11.5 cm W x 24 cm H; approx. 118 cm total",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065514/lunovra/catalog/LNV-LT-VC01-512.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-VC01-512",
+          "_id": "6b1d0b43f2e64cfd241d4f21"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Vintage Capsule Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.611Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc37",
+      "slug": "angular-glass-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.653Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-AG01-513; Dimensions: Compact single-light pendant).",
+      "dimensions": "Compact single-light pendant",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065514/lunovra/catalog/LNV-LT-AG01-513.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-AG01-513",
+          "_id": "6b1d0b43f2e64cfd241d4f23"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Angular Glass Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.653Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc38",
+      "slug": "spider-bloom-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.704Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SB01-514; Dimensions: Medium single-light pendant).",
+      "dimensions": "Medium single-light pendant",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065514/lunovra/catalog/LNV-LT-SB01-514.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SB01-514",
+          "_id": "6b1d0b43f2e64cfd241d4f25"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron cage / glass / metal",
+      "name": "Spider Bloom Pendant",
+      "numReviews": 0,
+      "oldPrice": 2499,
+      "price": 1899,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.704Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc39",
+      "slug": "heritage-green-dome-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Heritage Green",
+      "createdAt": "2026-12-12T08:52:19.745Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-GD01-515; Dimensions: 26 cm W x 27 cm H; 120 cm adjustable cable).",
+      "dimensions": "26 cm W x 27 cm H; 120 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-GD01-515.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-GD01-515",
+          "_id": "6b1d0b43f2e64cfd241d4f27"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Heritage Green Dome Pendant",
+      "numReviews": 0,
+      "oldPrice": 2399,
+      "price": 1899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.745Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3a",
+      "slug": "mesh-globe-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.789Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-MG01-516; Dimensions: Mesh globe pendant; standard E27 mount).",
+      "dimensions": "Mesh globe pendant; standard E27 mount",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-MG01-516.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-MG01-516",
+          "_id": "6b1d0b43f2e64cfd241d4f29"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Mesh Globe Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.789Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3b",
+      "slug": "diamond-wire-pendant-517",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.832Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-DW01-517; Dimensions: Single pendant; adjustable cable).",
+      "dimensions": "Single pendant; adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-DW01-517.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-DW01-517",
+          "_id": "6b1d0b43f2e64cfd241d4f2b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Diamond Wire Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.832Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3c",
+      "slug": "elegant-globe-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.875Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-EG01-518; Dimensions: 27.5 cm Dia x 110 cm max drop).",
+      "dimensions": "27.5 cm Dia x 110 cm max drop",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-EG01-518.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-EG01-518",
+          "_id": "6b1d0b43f2e64cfd241d4f2d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Elegant Globe Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 2399,
+      "price": 1899,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.875Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3d",
+      "slug": "oval-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.917Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-OV01-519; Dimensions: 16 cm Dia x 110 cm max drop).",
+      "dimensions": "16 cm Dia x 110 cm max drop",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-OV01-519.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-OV01-519",
+          "_id": "6b1d0b43f2e64cfd241d4f2f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Oval Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.917Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3e",
+      "slug": "wire-cage-floor-lamp",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:19.959Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-FL01-520; Dimensions: 27.5 cm Dia x 160 cm H).",
+      "dimensions": "27.5 cm Dia x 160 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-FL01-520.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-FL01-520",
+          "_id": "6b1d0b43f2e64cfd241d4f31"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Wire Cage Floor Lamp",
+      "numReviews": 0,
+      "oldPrice": 4499,
+      "price": 3499,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:19.959Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc3f",
+      "slug": "triple-globe-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.004Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-TP03-521; Dimensions: 75.5 cm W x 110 cm max drop).",
+      "dimensions": "75.5 cm W x 110 cm max drop",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-TP03-521.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-TP03-521",
+          "_id": "6b1d0b44f2e64cfd241d4f33"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron cage / glass / metal",
+      "name": "Triple Globe Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 3799,
+      "price": 2999,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.004Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc40",
+      "slug": "globe-cage-table-lamp",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.045Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-TL01-522; Dimensions: 16 cm Dia x 23 cm H).",
+      "dimensions": "16 cm Dia x 23 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065515/lunovra/catalog/LNV-LT-TL01-522.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-TL01-522",
+          "_id": "6b1d0b44f2e64cfd241d4f35"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Globe Cage Table Lamp",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.045Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc41",
+      "slug": "cylinder-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.089Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CP01-523; Dimensions: 13 cm Dia x 110 cm max drop).",
+      "dimensions": "13 cm Dia x 110 cm max drop",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065516/lunovra/catalog/LNV-LT-CP01-523.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CP01-523",
+          "_id": "6b1d0b44f2e64cfd241d4f37"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Cylinder Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.089Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc42",
+      "slug": "two-tone-cylinder-table-lamp",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.130Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CT01-524; Dimensions: 13 cm Dia x 31 cm H).",
+      "dimensions": "13 cm Dia x 31 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065516/lunovra/catalog/LNV-LT-CT01-524.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CT01-524",
+          "_id": "6b1d0b44f2e64cfd241d4f39"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Two-Tone Cylinder Table Lamp",
+      "numReviews": 0,
+      "oldPrice": 2299,
+      "price": 1799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.130Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc43",
+      "slug": "triple-cylinder-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.171Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CP03-525; Dimensions: 73 cm W x 110 cm max drop).",
+      "dimensions": "73 cm W x 110 cm max drop",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065516/lunovra/catalog/LNV-LT-CP03-525.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CP03-525",
+          "_id": "6b1d0b44f2e64cfd241d4f3b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Triple Cylinder Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 3699,
+      "price": 2899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.171Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc44",
+      "slug": "spiral-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.213Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CS01-526; Dimensions: 16 cm Dia x 16 cm H; 9 cm canopy).",
+      "dimensions": "16 cm Dia x 16 cm H; 9 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065516/lunovra/catalog/LNV-LT-CS01-526.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CS01-526",
+          "_id": "6b1d0b44f2e64cfd241d4f3d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Spiral Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.213Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc45",
+      "slug": "triple-spiral-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.255Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SP03-527; Dimensions: 30 cm canopy; 15 cm shades; 120 cm adjustable drops).",
+      "dimensions": "30 cm canopy; 15 cm shades; 120 cm adjustable drops",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065516/lunovra/catalog/LNV-LT-SP03-527.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SP03-527",
+          "_id": "6b1d0b44f2e64cfd241d4f3f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Triple Spiral Pendant",
+      "numReviews": 0,
+      "oldPrice": 3699,
+      "price": 2899,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.255Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc46",
+      "slug": "linear-triple-spiral-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.296Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SP04-528; Dimensions: 50 cm W x 144 cm max H; 120 cm adjustable drops).",
+      "dimensions": "50 cm W x 144 cm max H; 120 cm adjustable drops",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-SP04-528.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SP04-528",
+          "_id": "6b1d0b44f2e64cfd241d4f41"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Linear Triple Spiral Pendant",
+      "numReviews": 0,
+      "oldPrice": 3799,
+      "price": 2999,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.296Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc47",
+      "slug": "four-light-spiral-island-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.338Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SP05-529; Dimensions: 77 cm W; 120 cm adjustable drop; 15 cm shades).",
+      "dimensions": "77 cm W; 120 cm adjustable drop; 15 cm shades",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-SP05-529.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SP05-529",
+          "_id": "6b1d0b44f2e64cfd241d4f43"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Four-Light Spiral Island Pendant",
+      "numReviews": 0,
+      "oldPrice": 4499,
+      "price": 3499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.338Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc48",
+      "slug": "industrial-twin-dome-chandelier",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.379Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ID02-530; Dimensions: Twin-dome linear pendant).",
+      "dimensions": "Twin-dome linear pendant",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-ID02-530.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ID02-530",
+          "_id": "6b1d0b44f2e64cfd241d4f45"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Industrial Twin Dome Chandelier",
+      "numReviews": 0,
+      "oldPrice": 3499,
+      "price": 2799,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.379Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc49",
+      "slug": "golden-globe-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:20.419Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-GC01-531; Dimensions: 20 cm Dia x 20 cm H; 10 cm canopy).",
+      "dimensions": "20 cm Dia x 20 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-GC01-531.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-GC01-531",
+          "_id": "6b1d0b44f2e64cfd241d4f47"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Golden Globe Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.419Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc4a",
+      "slug": "white-globe-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte white",
+      "createdAt": "2026-12-12T08:52:20.460Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-GC03-533; Dimensions: 20 cm Dia x 20 cm H; 10 cm canopy).",
+      "dimensions": "20 cm Dia x 20 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-GC03-533.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-GC03-533",
+          "_id": "6b1d0b44f2e64cfd241d4f49"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "White Globe Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.460Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc4b",
+      "slug": "white-wood-canopy-cage-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "White & Wood",
+      "createdAt": "2026-12-12T08:52:20.503Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-WC01-534; Dimensions: 20 cm Dia x 18 cm H; 10 cm wood canopy).",
+      "dimensions": "20 cm Dia x 18 cm H; 10 cm wood canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-WC01-534.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-WC01-534",
+          "_id": "6b1d0b44f2e64cfd241d4f4b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "White Wood Canopy Cage Light",
+      "numReviews": 0,
+      "oldPrice": 2299,
+      "price": 1799,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.503Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc4c",
+      "slug": "black-globe-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.549Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-GC04-535; Dimensions: 20 cm Dia x 20 cm H; 10 cm canopy).",
+      "dimensions": "20 cm Dia x 20 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065517/lunovra/catalog/LNV-LT-GC04-535.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-GC04-535",
+          "_id": "6b1d0b44f2e64cfd241d4f4d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Black Globe Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.549Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc4d",
+      "slug": "black-wood-canopy-cage-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Black & Wood",
+      "createdAt": "2026-12-12T08:52:20.591Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-WC02-536; Dimensions: 20 cm Dia x 18 cm H; 10 cm wood canopy).",
+      "dimensions": "20 cm Dia x 18 cm H; 10 cm wood canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065518/lunovra/catalog/LNV-LT-WC02-536.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-WC02-536",
+          "_id": "6b1d0b44f2e64cfd241d4f4f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Black Wood Canopy Cage Light",
+      "numReviews": 0,
+      "oldPrice": 2299,
+      "price": 1799,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.591Z"
+    },
+    {
+      "_id": "6b1d0b431ff866d1fb37fc4e",
+      "slug": "orb-wire-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.632Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-OW01-537; Dimensions: 17 cm Dia x 17 cm H; 10 cm canopy).",
+      "dimensions": "17 cm Dia x 17 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065518/lunovra/catalog/LNV-LT-OW01-537.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-OW01-537",
+          "_id": "6b1d0b44f2e64cfd241d4f51"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Orb Wire Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.632Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc4f",
+      "slug": "square-grid-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.675Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SQ01-538; Dimensions: 22 cm W x 16 cm H; 10 cm canopy).",
+      "dimensions": "22 cm W x 16 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065518/lunovra/catalog/LNV-LT-SQ01-538.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SQ01-538",
+          "_id": "6b1d0b44f2e64cfd241d4f53"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Square Grid Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.675Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc50",
+      "slug": "diamond-wire-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.716Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-DW02-539; Dimensions: 16 cm W x 18 cm H; 10 cm canopy).",
+      "dimensions": "16 cm W x 18 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065518/lunovra/catalog/LNV-LT-DW02-539.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-DW02-539",
+          "_id": "6b1d0b44f2e64cfd241d4f55"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Diamond Wire Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.716Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc51",
+      "slug": "angular-frame-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.757Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-AF01-540; Dimensions: 16 cm W x 15 cm H; 10 cm canopy).",
+      "dimensions": "16 cm W x 15 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-AF01-540.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-AF01-540",
+          "_id": "6b1d0b44f2e64cfd241d4f57"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Angular Frame Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.757Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc52",
+      "slug": "tall-oval-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.797Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-OC01-541; Dimensions: 15 cm Dia x 23 cm H; 10 cm canopy).",
+      "dimensions": "15 cm Dia x 23 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-OC01-541.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-OC01-541",
+          "_id": "6b1d0b44f2e64cfd241d4f59"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Tall Oval Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.797Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc53",
+      "slug": "ribbed-drum-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.838Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-RD01-542; Dimensions: 16 cm Dia x 18 cm H; 10 cm canopy).",
+      "dimensions": "16 cm Dia x 18 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-RD01-542.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-RD01-542",
+          "_id": "6b1d0b44f2e64cfd241d4f5b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Ribbed Drum Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.838Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc54",
+      "slug": "faceted-prism-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.879Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-FP01-543; Dimensions: 15 cm W x 17 cm H; 10 cm canopy).",
+      "dimensions": "15 cm W x 17 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-FP01-543.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-FP01-543",
+          "_id": "6b1d0b44f2e64cfd241d4f5d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Faceted Prism Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.879Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc55",
+      "slug": "white-faceted-prism-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte white",
+      "createdAt": "2026-12-12T08:52:20.921Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-FP02-544; Dimensions: 15 cm W x 17 cm H; 10 cm canopy).",
+      "dimensions": "15 cm W x 17 cm H; 10 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-FP02-544.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-FP02-544",
+          "_id": "6b1d0b44f2e64cfd241d4f5f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "White Faceted Prism Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.921Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc56",
+      "slug": "diamond-wire-pendant-545",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:20.963Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-DW03-545; Dimensions: 20 cm W x 27 cm H; 100 cm adjustable cable).",
+      "dimensions": "20 cm W x 27 cm H; 100 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-DW03-545.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-DW03-545",
+          "_id": "6b1d0b44f2e64cfd241d4f61"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Diamond Wire Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:20.963Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc57",
+      "slug": "cross-frame-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.005Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CF01-546; Dimensions: 16 cm W x 23 cm H; 100 cm cable).",
+      "dimensions": "16 cm W x 23 cm H; 100 cm cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-CF01-546.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CF01-546",
+          "_id": "6b1d0b45f2e64cfd241d4f63"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Cross Frame Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.005Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc58",
+      "slug": "classic-capsule-cage-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.049Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CC01-547; Dimensions: 18 cm W x 21 cm H; 100 cm cable).",
+      "dimensions": "18 cm W x 21 cm H; 100 cm cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065519/lunovra/catalog/LNV-LT-CC01-547.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CC01-547",
+          "_id": "6b1d0b45f2e64cfd241d4f65"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Classic Capsule Cage Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.049Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc59",
+      "slug": "world-map-globe-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.093Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-WM01-548; Dimensions: 20 cm Dia; single pendant).",
+      "dimensions": "20 cm Dia; single pendant",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065520/lunovra/catalog/LNV-LT-WM01-548.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-WM01-548",
+          "_id": "6b1d0b45f2e64cfd241d4f67"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "World Map Globe Pendant",
+      "numReviews": 0,
+      "oldPrice": 2399,
+      "price": 1899,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.093Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5a",
+      "slug": "spiral-drum-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.134Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SD01-549; Dimensions: 16 cm Dia x 18 cm H; 100 cm cable).",
+      "dimensions": "16 cm Dia x 18 cm H; 100 cm cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065520/lunovra/catalog/LNV-LT-SD01-549.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SD01-549",
+          "_id": "6b1d0b45f2e64cfd241d4f69"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Spiral Drum Pendant",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.134Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5b",
+      "slug": "crosshatch-box-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.175Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-XB01-550; Dimensions: 15 cm W x 16 cm H; 100 cm adjustable cable).",
+      "dimensions": "15 cm W x 16 cm H; 100 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065520/lunovra/catalog/LNV-LT-XB01-550.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-XB01-550",
+          "_id": "6b1d0b45f2e64cfd241d4f6b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crosshatch Box Pendant",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.175Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5c",
+      "slug": "perforated-lantern-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.216Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-PL01-551; Dimensions: 15 cm W x 23 cm H; 100 cm adjustable cable).",
+      "dimensions": "15 cm W x 23 cm H; 100 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065520/lunovra/catalog/LNV-LT-PL01-551.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-PL01-551",
+          "_id": "6b1d0b45f2e64cfd241d4f6d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Perforated Lantern Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.216Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5d",
+      "slug": "bell-wire-pendant",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.258Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-BW01-552; Dimensions: 18 cm Dia x 26 cm H; 100 cm adjustable cable).",
+      "dimensions": "18 cm Dia x 26 cm H; 100 cm adjustable cable",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-BW01-552.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-BW01-552",
+          "_id": "6b1d0b45f2e64cfd241d4f6f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Bell Wire Pendant",
+      "numReviews": 0,
+      "oldPrice": 2199,
+      "price": 1699,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.258Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5e",
+      "slug": "industrial-ring-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.298Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-IR01-553; Dimensions: 32 cm Dia x 12 cm H).",
+      "dimensions": "32 cm Dia x 12 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-IR01-553.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-IR01-553",
+          "_id": "6b1d0b45f2e64cfd241d4f71"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Industrial Ring Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2599,
+      "price": 1999,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.298Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc5f",
+      "slug": "rustic-orbit-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Rustic Bronze",
+      "createdAt": "2026-12-12T08:52:21.339Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ORC01-554; Dimensions: 40 cm Dia x 17.5 cm H; 12 cm canopy).",
+      "dimensions": "40 cm Dia x 17.5 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-ORC01-554.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ORC01-554",
+          "_id": "6b1d0b45f2e64cfd241d4f73"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Rustic Orbit Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3199,
+      "price": 2499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.339Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc60",
+      "slug": "antique-orbit-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Antique Brass",
+      "createdAt": "2026-12-12T08:52:21.382Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ORC02-555; Dimensions: 40 cm Dia x 18 cm H; 12 cm canopy).",
+      "dimensions": "40 cm Dia x 18 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-ORC02-555.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ORC02-555",
+          "_id": "6b1d0b45f2e64cfd241d4f75"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Antique Orbit Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3199,
+      "price": 2499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.382Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc61",
+      "slug": "black-orbit-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.424Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ORC03-556; Dimensions: 40 cm Dia x 18 cm H; 12 cm canopy).",
+      "dimensions": "40 cm Dia x 18 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-ORC03-556.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ORC03-556",
+          "_id": "6b1d0b45f2e64cfd241d4f77"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Black Orbit Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3199,
+      "price": 2499,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.424Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc62",
+      "slug": "antique-square-cage-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Antique Brass",
+      "createdAt": "2026-12-12T08:52:21.466Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-SQC01-557; Dimensions: 30 cm Dia x 18 cm H; 12 cm canopy).",
+      "dimensions": "30 cm Dia x 18 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-SQC01-557.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-SQC01-557",
+          "_id": "6b1d0b45f2e64cfd241d4f79"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Antique Square Cage Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2899,
+      "price": 2299,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.466Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc63",
+      "slug": "antique-mesh-globe-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Antique Brass",
+      "createdAt": "2026-12-12T08:52:21.506Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-MGC01-558; Dimensions: 28.5 cm Dia x 24 cm H; 12 cm canopy).",
+      "dimensions": "28.5 cm Dia x 24 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-MGC01-558.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-MGC01-558",
+          "_id": "6b1d0b45f2e64cfd241d4f7b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Antique Mesh Globe Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2999,
+      "price": 2399,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.506Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc64",
+      "slug": "black-spiral-orbit-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.574Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-ORC04-559; Dimensions: 40 cm Dia x 17.5 cm H; 12 cm canopy).",
+      "dimensions": "40 cm Dia x 17.5 cm H; 12 cm canopy",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065521/lunovra/catalog/LNV-LT-ORC04-559.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-ORC04-559",
+          "_id": "6b1d0b45f2e64cfd241d4f7d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Black Spiral Orbit Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3199,
+      "price": 2499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.574Z"
+    },
+    {
+      "_id": "6b1d0b441ff866d1fb37fc65",
+      "slug": "woven-dome-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.615Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-WDC01-560; Dimensions: 43 cm Dia x 18 cm H).",
+      "dimensions": "43 cm Dia x 18 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065522/lunovra/catalog/LNV-LT-WDC01-560.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-WDC01-560",
+          "_id": "6b1d0b45f2e64cfd241d4f7f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Woven Dome Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3199,
+      "price": 2499,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.615Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc66",
+      "slug": "crosswire-globe-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:21.656Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CWC01-561; Dimensions: 25 cm Dia; 10 cm canopy; E27 max 40W).",
+      "dimensions": "25 cm Dia; 10 cm canopy; E27 max 40W",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065522/lunovra/catalog/LNV-LT-CWC01-561.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CWC01-561",
+          "_id": "6b1d0b45f2e64cfd241d4f81"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crosswire Globe Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 2399,
+      "price": 1899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.656Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc67",
+      "slug": "crystal-prism-square-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:21.698Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CPR01-562; Dimensions: 14 in W x 6.5 in H).",
+      "dimensions": "14 in W x 6.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065522/lunovra/catalog/LNV-LT-CPR01-562.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CPR01-562",
+          "_id": "6b1d0b45f2e64cfd241d4f83"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Prism Square Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3499,
+      "price": 2799,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.698Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc68",
+      "slug": "crystal-prism-square-ceiling-light-xl",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:21.740Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CPR02-563; Dimensions: 14 in W x 10.5 in H).",
+      "dimensions": "14 in W x 10.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065522/lunovra/catalog/LNV-LT-CPR02-563.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CPR02-563",
+          "_id": "6b1d0b45f2e64cfd241d4f85"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Prism Square Ceiling Light XL",
+      "numReviews": 0,
+      "oldPrice": 3999,
+      "price": 3199,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.740Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc69",
+      "slug": "crystal-disc-square-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:21.781Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CDS01-564; Dimensions: 14 in W x 4.5 in H).",
+      "dimensions": "14 in W x 4.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CDS01-564.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CDS01-564",
+          "_id": "6b1d0b45f2e64cfd241d4f87"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Disc Square Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3399,
+      "price": 2699,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.781Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6a",
+      "slug": "crystal-bar-round-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Gold & Crystal",
+      "createdAt": "2026-12-12T08:52:21.822Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CBR01-565; Dimensions: 14 in W x 10 in H).",
+      "dimensions": "14 in W x 10 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CBR01-565.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CBR01-565",
+          "_id": "6b1d0b45f2e64cfd241d4f89"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Bar Round Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3999,
+      "price": 3199,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.822Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6b",
+      "slug": "crystal-bar-round-ceiling-light-compact",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Gold & Crystal",
+      "createdAt": "2026-12-12T08:52:21.864Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CBR02-566; Dimensions: 14 in W x 6.5 in H).",
+      "dimensions": "14 in W x 6.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CBR02-566.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CBR02-566",
+          "_id": "6b1d0b45f2e64cfd241d4f8b"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Bar Round Ceiling Light Compact",
+      "numReviews": 0,
+      "oldPrice": 3499,
+      "price": 2799,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.864Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6c",
+      "slug": "crystal-drop-square-ceiling-light",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:21.907Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CDR01-567; Dimensions: 14 in W x 9 in H).",
+      "dimensions": "14 in W x 9 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CDR01-567.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CDR01-567",
+          "_id": "6b1d0b45f2e64cfd241d4f8d"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Drop Square Ceiling Light",
+      "numReviews": 0,
+      "oldPrice": 3799,
+      "price": 2999,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:21.907Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6d",
+      "slug": "crystal-drop-square-ceiling-light-compact",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:22.025Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CDR02-568; Dimensions: 14 in W x 7 in H).",
+      "dimensions": "14 in W x 7 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CDR02-568.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CDR02-568",
+          "_id": "6b1d0b46f2e64cfd241d4f8f"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Drop Square Ceiling Light Compact",
+      "numReviews": 0,
+      "oldPrice": 3499,
+      "price": 2799,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.025Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6e",
+      "slug": "crystal-bar-round-ceiling-light-grand",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:22.066Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CBR03-569; Dimensions: 14 in W x 10 in H).",
+      "dimensions": "14 in W x 10 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CBR03-569.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CBR03-569",
+          "_id": "6b1d0b46f2e64cfd241d4f91"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Bar Round Ceiling Light Grand",
+      "numReviews": 0,
+      "oldPrice": 4199,
+      "price": 3299,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.066Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc6f",
+      "slug": "crystal-bar-round-ceiling-light-slim",
+      "__v": 0,
+      "category": "6b1d0b43f2e64cfd241d4f09",
+      "color": "Chrome & Crystal",
+      "createdAt": "2026-12-12T08:52:22.107Z",
+      "description": "Architectural hanging light fixture with signature wireframe silhouette for modern interiors. (Catalog SKU: LNV-LT-CBR04-570; Dimensions: 14 in W x 6.5 in H).",
+      "dimensions": "14 in W x 6.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065524/lunovra/catalog/LNV-LT-CBR04-570.jpg",
+          "public_id": "lunovra/catalog/LNV-LT-CBR04-570",
+          "_id": "6b1d0b46f2e64cfd241d4f93"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron cage / glass / metal",
+      "name": "Crystal Bar Round Ceiling Light Slim",
+      "numReviews": 0,
+      "oldPrice": 3499,
+      "price": 2799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.107Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc70",
+      "slug": "floral-u-shape-napkin-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:22.235Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-FU01-601; Dimensions: 5.5\" W x 3.15\" D x 5.1\" H).",
+      "dimensions": "5.5\" W x 3.15\" D x 5.1\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065525/lunovra/catalog/LNV-NH-FU01-601.png",
+          "public_id": "lunovra/catalog/LNV-NH-FU01-601",
+          "_id": "6b1d0b46f2e64cfd241d4f98"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Floral U-Shape Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.235Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc71",
+      "slug": "wide-countertop-napkin-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:22.277Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-WC02-602; Dimensions: 9.6\" L x 6.1\" W x 2.85\" H).",
+      "dimensions": "9.6\" L x 6.1\" W x 2.85\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065525/lunovra/catalog/LNV-NH-WC02-602.png",
+          "public_id": "lunovra/catalog/LNV-NH-WC02-602",
+          "_id": "6b1d0b46f2e64cfd241d4f9a"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Wide Countertop Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 749,
+      "price": 599,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.277Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc72",
+      "slug": "ring-handle-paper-towel-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:22.318Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-PH-RH03-603; Dimensions: 7\" L x 7\" W x 14.2\" H).",
+      "dimensions": "7\" L x 7\" W x 14.2\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065525/lunovra/catalog/LNV-PH-RH03-603.png",
+          "public_id": "lunovra/catalog/LNV-PH-RH03-603",
+          "_id": "6b1d0b46f2e64cfd241d4f9c"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Ring Handle Paper Towel Holder",
+      "numReviews": 0,
+      "oldPrice": 949,
+      "price": 749,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.318Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc73",
+      "slug": "square-wire-napkin-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:22.360Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-SW04-604; Dimensions: 7\" L x 7\" W x 2.68\" H).",
+      "dimensions": "7\" L x 7\" W x 2.68\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065525/lunovra/catalog/LNV-NH-SW04-604.png",
+          "public_id": "lunovra/catalog/LNV-NH-SW04-604",
+          "_id": "6b1d0b46f2e64cfd241d4f9e"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Square Wire Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.360Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc74",
+      "slug": "classic-open-napkin-rack",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:22.402Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-OR05-605; Dimensions: 7\" L x 7\" W x 2.68\" H).",
+      "dimensions": "7\" L x 7\" W x 2.68\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065525/lunovra/catalog/LNV-NH-OR05-605.png",
+          "public_id": "lunovra/catalog/LNV-NH-OR05-605",
+          "_id": "6b1d0b46f2e64cfd241d4fa0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Classic Open Napkin Rack",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.402Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc75",
+      "slug": "floral-u-shape-napkin-holder-black",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:22.443Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-FU06-606; Dimensions: 5.5\" W x 3.15\" D x 5.1\" H).",
+      "dimensions": "5.5\" W x 3.15\" D x 5.1\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065526/lunovra/catalog/LNV-NH-FU06-606.png",
+          "public_id": "lunovra/catalog/LNV-NH-FU06-606",
+          "_id": "6b1d0b46f2e64cfd241d4fa2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Floral U-Shape Napkin Holder - Black",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.443Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc76",
+      "slug": "arch-frame-napkin-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:22.484Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-AF07-607; Dimensions: 5.5\" W x 2.17\" D x 5.4\" H).",
+      "dimensions": "5.5\" W x 2.17\" D x 5.4\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065526/lunovra/catalog/LNV-NH-AF07-607.png",
+          "public_id": "lunovra/catalog/LNV-NH-AF07-607",
+          "_id": "6b1d0b46f2e64cfd241d4fa4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Arch Frame Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 699,
+      "price": 549,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.484Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc77",
+      "slug": "diamond-wire-napkin-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:22.525Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-DW08-608; Dimensions: 6.14\" W x 2.17\" D x 5.04\" H).",
+      "dimensions": "6.14\" W x 2.17\" D x 5.04\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065527/lunovra/catalog/LNV-NH-DW08-608.png",
+          "public_id": "lunovra/catalog/LNV-NH-DW08-608",
+          "_id": "6b1d0b46f2e64cfd241d4fa6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Diamond Wire Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 649,
+      "price": 499,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.525Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc78",
+      "slug": "diamond-wire-napkin-holder-black",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black",
+      "createdAt": "2026-12-12T08:52:22.565Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-NH-DW09-609; Dimensions: 5.08\" W x 2.13\" D x 4.22\" H).",
+      "dimensions": "5.08\" W x 2.13\" D x 4.22\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065527/lunovra/catalog/LNV-NH-DW09-609.png",
+          "public_id": "lunovra/catalog/LNV-NH-DW09-609",
+          "_id": "6b1d0b46f2e64cfd241d4fa8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Diamond Wire Napkin Holder - Black",
+      "numReviews": 0,
+      "oldPrice": 649,
+      "price": 499,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.565Z"
+    },
+    {
+      "_id": "6b1d0b451ff866d1fb37fc79",
+      "slug": "round-coffee-utensil-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.606Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-RD01-701; Dimensions: 16.5 cm W x 18 cm H).",
+      "dimensions": "16.5 cm W x 18 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065527/lunovra/catalog/LNV-CH-RD01-701.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-RD01-701",
+          "_id": "6b1d0b46f2e64cfd241d4faa"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron wire & wood",
+      "name": "Round Coffee & Utensil Holder",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 899,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.606Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7a",
+      "slug": "rectangular-countertop-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.646Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-RT01-702; Dimensions: 15.8 cm W x 14.1 cm D x 16.5 cm H).",
+      "dimensions": "15.8 cm W x 14.1 cm D x 16.5 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065527/lunovra/catalog/LNV-CH-RT01-702.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-RT01-702",
+          "_id": "6b1d0b46f2e64cfd241d4fac"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Rectangular Countertop Holder",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.646Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7b",
+      "slug": "large-round-utensil-caddy",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.688Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-RD02-703; Dimensions: 6 in W x 7.5 in H).",
+      "dimensions": "6 in W x 7.5 in H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065527/lunovra/catalog/LNV-CH-RD02-703.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-RD02-703",
+          "_id": "6b1d0b46f2e64cfd241d4fae"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Large Round Utensil Caddy",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 949,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.688Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7c",
+      "slug": "double-compartment-coffee-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.743Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-DC01-704; Dimensions: 27 cm W x 10.6 cm D x 21.2 cm H).",
+      "dimensions": "27 cm W x 10.6 cm D x 21.2 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-CH-DC01-704.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-DC01-704",
+          "_id": "6b1d0b46f2e64cfd241d4fb0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron wire & wood",
+      "name": "Double Compartment Coffee Holder",
+      "numReviews": 0,
+      "oldPrice": 1399,
+      "price": 1099,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.743Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7d",
+      "slug": "fish-shaped-coffee-holder",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.784Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-FS01-705; Dimensions: 8.66 in L x 4.72 in H; 4.33 in base).",
+      "dimensions": "8.66 in L x 4.72 in H; 4.33 in base",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-CH-FS01-705.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-FS01-705",
+          "_id": "6b1d0b46f2e64cfd241d4fb2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Fish-Shaped Coffee Holder",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.784Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7e",
+      "slug": "woven-wire-coffee-basket",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.829Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-WV01-706; Dimensions: 6.7 in W x 6.7 in H; 5.3 in base).",
+      "dimensions": "6.7 in W x 6.7 in H; 5.3 in base",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-CH-WV01-706.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-WV01-706",
+          "_id": "6b1d0b46f2e64cfd241d4fb4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Woven Wire Coffee Basket",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.829Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc7f",
+      "slug": "handled-coffee-fruit-basket",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.883Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-HB01-707; Dimensions: 19.5 cm W x 15 cm D x 16 cm H; 12 cm base).",
+      "dimensions": "19.5 cm W x 15 cm D x 16 cm H; 12 cm base",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-CH-HB01-707.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-HB01-707",
+          "_id": "6b1d0b46f2e64cfd241d4fb6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Handled Coffee & Fruit Basket",
+      "numReviews": 0,
+      "oldPrice": 1149,
+      "price": 899,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.883Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc80",
+      "slug": "square-coffee-storage-basket",
+      "__v": 0,
+      "category": "6b1d0b46f2e64cfd241d4f96",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:22.923Z",
+      "description": "Countertop wire organizer for coffee pods, utensils, paper towels, and table napkins. (Catalog SKU: LNV-CH-SQ01-708; Dimensions: 15.5 cm W x 15.5 cm D x 17.5 cm H).",
+      "dimensions": "15.5 cm W x 15.5 cm D x 17.5 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-CH-SQ01-708.jpg",
+          "public_id": "lunovra/catalog/LNV-CH-SQ01-708",
+          "_id": "6b1d0b46f2e64cfd241d4fb8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood",
+      "name": "Square Coffee Storage Basket",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 849,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:22.923Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc81",
+      "slug": "12-inch-round-fruit-bread-basket",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.042Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-FB12-801; Dimensions: 12\" dia. x 4\" H; wood base approx. 7\" dia.).",
+      "dimensions": "12\" dia. x 4\" H; wood base approx. 7\" dia.",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-KHO-FB12-801.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-FB12-801",
+          "_id": "6b1d0b47f2e64cfd241d4fbd"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "12-Inch Round Fruit & Bread Basket",
+      "numReviews": 0,
+      "oldPrice": 1399,
+      "price": 1099,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.042Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc82",
+      "slug": "10-inch-round-handled-basket",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.084Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-FB10-802; Dimensions: 10\" dia. x 3.5\" H; wood base approx. 6\" dia.).",
+      "dimensions": "10\" dia. x 3.5\" H; wood base approx. 6\" dia.",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065528/lunovra/catalog/LNV-KHO-FB10-802.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-FB10-802",
+          "_id": "6b1d0b47f2e64cfd241d4fbf"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "10-Inch Round Handled Basket",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 949,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.084Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc83",
+      "slug": "two-tier-fruit-vegetable-basket",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.125Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-2T12-803; Dimensions: Top 10\" dia.; bottom 12\" dia.; 12.6\" H).",
+      "dimensions": "Top 10\" dia.; bottom 12\" dia.; 12.6\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065529/lunovra/catalog/LNV-KHO-2T12-803.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-2T12-803",
+          "_id": "6b1d0b47f2e64cfd241d4fc1"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron wire & wood base",
+      "name": "Two-Tier Fruit & Vegetable Basket",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.125Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc84",
+      "slug": "double-cup-tumbler-organizer",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.169Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-CU10-804; Dimensions: 27 cm W x 11.9 cm D x 21.2 cm H).",
+      "dimensions": "27 cm W x 11.9 cm D x 21.2 cm H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065529/lunovra/catalog/LNV-KHO-CU10-804.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-CU10-804",
+          "_id": "6b1d0b47f2e64cfd241d4fc3"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "Double Cup & Tumbler Organizer",
+      "numReviews": 0,
+      "oldPrice": 1399,
+      "price": 1099,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.169Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc85",
+      "slug": "10-inch-round-wood-riser",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Natural Wood",
+      "createdAt": "2026-12-12T08:52:23.210Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-RS10-805; Dimensions: 10\" dia. x 1.9\" H; wood thickness 0.8\").",
+      "dimensions": "10\" dia. x 1.9\" H; wood thickness 0.8\"",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065529/lunovra/catalog/LNV-KHO-RS10-805.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-RS10-805",
+          "_id": "6b1d0b47f2e64cfd241d4fc5"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "10-Inch Round Wood Riser",
+      "numReviews": 0,
+      "oldPrice": 999,
+      "price": 799,
+      "rating": 4.6,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.210Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc86",
+      "slug": "two-tier-circular-produce-stand",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.251Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-2T10-806; Dimensions: Top 10\" dia.; bottom 12\" dia.; 16\" H).",
+      "dimensions": "Top 10\" dia.; bottom 12\" dia.; 16\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065529/lunovra/catalog/LNV-KHO-2T10-806.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-2T10-806",
+          "_id": "6b1d0b47f2e64cfd241d4fc7"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "Two-Tier Circular Produce Stand",
+      "numReviews": 0,
+      "oldPrice": 1999,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.251Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc87",
+      "slug": "gold-multi-compartment-egg-stand",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:23.297Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-EG01-807; Dimensions: Decorative tabletop format).",
+      "dimensions": "Decorative tabletop format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-EG01-807.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-EG01-807",
+          "_id": "6b1d0b47f2e64cfd241d4fc9"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "Gold Multi-Compartment Egg Stand",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 849,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T08:52:23.297Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc88",
+      "slug": "gold-scroll-egg-holder",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:23.339Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-EG02-808; Dimensions: Tabletop decorative format).",
+      "dimensions": "Tabletop decorative format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-EG02-808.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-EG02-808",
+          "_id": "6b1d0b47f2e64cfd241d4fcb"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "Gold Scroll Egg Holder",
+      "numReviews": 0,
+      "price": 1,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T10:12:39.074Z",
+      "oldPrice": null
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc89",
+      "slug": "11-inch-gold-petal-fruit-bowl",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:23.382Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-FB11-809; Dimensions: 11\" diameter).",
+      "dimensions": "11\" diameter",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-FB11-809.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-FB11-809",
+          "_id": "6b1d0b47f2e64cfd241d4fcd"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "11-Inch Gold Petal Fruit Bowl",
+      "numReviews": 0,
+      "oldPrice": 1499,
+      "price": 1,
+      "rating": 4.5,
+      "stock": 10,
+      "updatedAt": "2026-12-12T10:12:33.100Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc8a",
+      "slug": "gold-geometric-egg-stand",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Gold",
+      "createdAt": "2026-12-12T08:52:23.425Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-EG03-810; Dimensions: Tabletop decorative format).",
+      "dimensions": "Tabletop decorative format",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-EG03-810.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-EG03-810",
+          "_id": "6b1d0b47f2e64cfd241d4fcf"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "Gold Geometric Egg Stand",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 1,
+      "rating": 4.6,
+      "stock": 9,
+      "updatedAt": "2026-12-12T12:36:53.519Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc8b",
+      "slug": "12-inch-petal-wire-basket",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.466Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-PB12-811; Dimensions: 30.5 cm / 12\" dia. x 10.5 cm / 4.13\" H).",
+      "dimensions": "30.5 cm / 12\" dia. x 10.5 cm / 4.13\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-PB12-811.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-PB12-811",
+          "_id": "6b1d0b47f2e64cfd241d4fd1"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "12-Inch Petal Wire Basket",
+      "numReviews": 0,
+      "oldPrice": 1449,
+      "price": 1,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-12T10:11:46.914Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc8c",
+      "slug": "14-inch-rectangular-fruit-bread-basket",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.508Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-RB14-812; Dimensions: 14\" L x 8.3\" W x 4\" H).",
+      "dimensions": "14\" L x 8.3\" W x 4\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-RB14-812.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-RB14-812",
+          "_id": "6b1d0b47f2e64cfd241d4fd3"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron wire & wood base",
+      "name": "14-Inch Rectangular Fruit & Bread Basket",
+      "numReviews": 0,
+      "oldPrice": 1499,
+      "price": 1,
+      "rating": 4.8,
+      "stock": 10,
+      "updatedAt": "2026-12-12T10:11:37.491Z"
+    },
+    {
+      "_id": "6b1d0b461ff866d1fb37fc8d",
+      "slug": "23-8-inch-wall-storage-rack-with-hooks",
+      "__v": 0,
+      "category": "6b1d0b47f2e64cfd241d4fbb",
+      "color": "Matte black & gold",
+      "createdAt": "2026-12-12T08:52:23.549Z",
+      "description": "Durable open-wire kitchen basket and riser designed for countertop produce, bread, and storage. (Catalog SKU: LNV-KHO-WR24-813; Dimensions: 23.8\" W x 11.8\" D x 10.2\" H).",
+      "dimensions": "23.8\" W x 11.8\" D x 10.2\" H",
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065531/lunovra/catalog/LNV-KHO-WR24-813.jpg",
+          "public_id": "lunovra/catalog/LNV-KHO-WR24-813",
+          "_id": "6b1d0b47f2e64cfd241d4fd5"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron wire & wood base",
+      "name": "23.8-Inch Wall Storage Rack with Hooks",
+      "numReviews": 0,
+      "oldPrice": 2149,
+      "price": 1,
+      "rating": 4.9,
+      "stock": 10,
+      "updatedAt": "2026-12-12T10:11:28.268Z"
+    }
+  ],
+  "checkouts": [
+    {
+      "_id": "6b1cf1c85e4061bdfeda76f1",
+      "user": "6b1bfe64a4416081a36ddc17",
+      "items": [
+        {
+          "product": "6b1c13a91ff866d1fb37408d",
+          "name": "Gold Scroll Egg Holder",
+          "image": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1cf1c85e4061bdfeda76f2"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "KESHAV KUMAR",
+        "phone": "9027632500",
+        "street": "bhikanpur asdalpur chhajlet Moradabad\nkant road Moradabad",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "totalPrice": 1,
+      "status": "placed",
+      "keep": true,
+      "createdAt": "2026-12-12T07:03:36.262Z",
+      "updatedAt": "2026-12-12T07:04:34.166Z",
+      "__v": 0,
+      "razorpayOrderId": "order_UB2uyd4uzztbSD",
+      "paymentId": "pay_UB2vfBhKUum6uU",
+      "order": "6b1cf2015e4061bdfeda76fb"
+    },
+    {
+      "_id": "6b1d1c588f21067ff4bb03c5",
+      "user": "6b1d1ab18f21067ff4bb01a4",
+      "items": [
+        {
+          "product": "6b1d0b411ff866d1fb37fc17",
+          "name": "Spiral Cage Glass Lantern",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065509/lunovra/catalog/LNV-CH-SL01-223.jpg",
+          "price": 899,
+          "qty": 1,
+          "_id": "6b1d1c588f21067ff4bb03c6"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Sameer Ahmad",
+        "phone": "7088990692",
+        "street": "Rampur Dhoraha Kasipur Road, Near Zakir export Gali No.3\nNear Zakir export",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244001"
+      },
+      "itemsPrice": 899,
+      "totalPrice": 899,
+      "status": "created",
+      "keep": false,
+      "createdAt": "2026-12-12T10:05:12.369Z",
+      "updatedAt": "2026-12-12T10:05:13.428Z",
+      "__v": 0,
+      "razorpayOrderId": "order_UB60oHEyev1Ok3"
+    },
+    {
+      "_id": "6b1d1cf38f21067ff4bb0862",
+      "user": "6b1d1ab18f21067ff4bb01a4",
+      "items": [
+        {
+          "product": "6b1d0b3f1ff866d1fb37fbf2",
+          "name": "Minimal Wire Display Stand",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065502/lunovra/catalog/LNV-EAL-MW45-002.jpg",
+          "price": 329,
+          "qty": 1,
+          "_id": "6b1d1cf38f21067ff4bb0863"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Sameer Ahmad",
+        "phone": "7088990692",
+        "street": "Rampur Dhoraha Kasipur Road, Near Zakir export Gali No.3\nNear Zakir export",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244001"
+      },
+      "itemsPrice": 329,
+      "totalPrice": 329,
+      "status": "placed",
+      "keep": true,
+      "createdAt": "2026-12-12T10:07:47.779Z",
+      "updatedAt": "2026-12-12T10:08:58.344Z",
+      "__v": 0,
+      "razorpayOrderId": "order_UB63Y2LeHsYdsL",
+      "paymentId": "pay_UB64QnfD2tvACs",
+      "order": "6b1d1d3a8f21067ff4bb087e"
+    },
+    {
+      "_id": "6b1d3fb9dd75ef8ddced08e0",
+      "user": "6b1d3f8add75ef8ddced08d8",
+      "items": [
+        {
+          "product": "6b1d0b461ff866d1fb37fc8a",
+          "name": "Gold Geometric Egg Stand",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-EG03-810.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1d3fb9dd75ef8ddced08e1"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Abdul Basit",
+        "phone": "8979014475",
+        "street": "221, Nawabpura road Gadda Nala vali gali Gokul Das building",
+        "city": "MORADABAD",
+        "state": "UTTAR PRADESH",
+        "pincode": "244001"
+      },
+      "itemsPrice": 1,
+      "totalPrice": 1,
+      "status": "placed",
+      "keep": true,
+      "createdAt": "2026-12-12T12:36:09.502Z",
+      "updatedAt": "2026-12-12T12:36:54.003Z",
+      "__v": 0,
+      "razorpayOrderId": "order_UB8aGWXkalxfmT",
+      "paymentId": "pay_UB8aPkEH3gn5ah",
+      "order": "6b1d3fe5dd75ef8ddced08ea"
+    }
+  ],
+  "categories": [
+    {
+      "_id": "6b1d0b3ff2e64cfd241d4e89",
+      "name": "Display Stands",
+      "slug": "display-stands",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:15.827Z",
+      "updatedAt": "2026-12-12T08:52:15.827Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b40f2e64cfd241d4e9e",
+      "name": "Candle & Diya",
+      "slug": "candle-diya",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:16.264Z",
+      "updatedAt": "2026-12-12T08:52:16.264Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b40f2e64cfd241d4eb1",
+      "name": "Candle Holders",
+      "slug": "candle-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:16.711Z",
+      "updatedAt": "2026-12-12T08:52:16.711Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b41f2e64cfd241d4ee2",
+      "name": "Mug Holders",
+      "slug": "mug-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:17.769Z",
+      "updatedAt": "2026-12-12T08:52:17.769Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b43f2e64cfd241d4f09",
+      "name": "Pendant Lights",
+      "slug": "pendant-lights",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:19.117Z",
+      "updatedAt": "2026-12-12T08:52:19.117Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b46f2e64cfd241d4f96",
+      "name": "Coffee & Napkin Holders",
+      "slug": "coffee-napkin-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:22.195Z",
+      "updatedAt": "2026-12-12T08:52:22.195Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d0b47f2e64cfd241d4fbb",
+      "name": "Kitchen Organizers",
+      "slug": "kitchen-organizers",
+      "icon": "🏠",
+      "createdAt": "2026-12-12T08:52:23.001Z",
+      "updatedAt": "2026-12-12T08:52:23.001Z",
+      "__v": 0
+    }
+  ],
+  "orders": [
+    {
+      "_id": "6b143c9372f7464200c2f0c0",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1182e4f186c7c10ec59d76",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796309731/decornest/products/rnksg1pji8zf4hgkwkmk.png",
+          "price": 123,
+          "qty": 1,
+          "_id": "6b143c9372f7464200c2f0c1"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 123,
+      "deliveryCharge": 40,
+      "totalPrice": 163,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-05T16:32:19.792Z",
+          "_id": "6b143c9372f7464200c2f0c2"
+        }
+      ],
+      "createdAt": "2026-12-05T16:32:19.806Z",
+      "updatedAt": "2026-12-05T16:32:19.806Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b143cb572f7464200c2f0c8",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1182e4f186c7c10ec59d76",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796309731/decornest/products/rnksg1pji8zf4hgkwkmk.png",
+          "price": 123,
+          "qty": 1,
+          "_id": "6b143cb572f7464200c2f0c9"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 123,
+      "deliveryCharge": 40,
+      "totalPrice": 163,
+      "paymentMethod": "COD",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed (Cash on Delivery)",
+          "date": "2026-12-05T16:32:53.456Z",
+          "_id": "6b143cb572f7464200c2f0ca"
+        }
+      ],
+      "createdAt": "2026-12-05T16:32:53.458Z",
+      "updatedAt": "2026-12-05T16:32:53.458Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1ab2330a6e5ec5156c803e",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1161e430e6597471befcbc",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796301287/lunovra/products/nngapaphetjwk2qfdoxb.png",
+          "price": 4567,
+          "qty": 1,
+          "_id": "6b1ab2330a6e5ec5156c803f"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 4567,
+      "deliveryCharge": 40,
+      "totalPrice": 4607,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Confirmed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-10T14:07:47.776Z",
+          "_id": "6b1ab2330a6e5ec5156c8040"
+        },
+        {
+          "status": "Confirmed",
+          "note": "",
+          "date": "2026-12-10T14:31:25.409Z",
+          "_id": "6b1ab7bd0a6e5ec5156c81ec"
+        }
+      ],
+      "createdAt": "2026-12-10T14:07:47.780Z",
+      "updatedAt": "2026-12-10T14:31:25.415Z",
+      "__v": 1
+    },
+    {
+      "_id": "6b1ab9740a6e5ec5156c8248",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1161e430e6597471befcbc",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796301287/lunovra/products/nngapaphetjwk2qfdoxb.png",
+          "price": 4567,
+          "qty": 1,
+          "_id": "6b1ab9740a6e5ec5156c8249"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 4567,
+      "deliveryCharge": 40,
+      "totalPrice": 4607,
+      "paymentMethod": "COD",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed (Cash on Delivery)",
+          "date": "2026-12-10T14:38:44.741Z",
+          "_id": "6b1ab9740a6e5ec5156c824a"
+        }
+      ],
+      "createdAt": "2026-12-10T14:38:44.745Z",
+      "updatedAt": "2026-12-10T14:38:44.745Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1ab9a20a6e5ec5156c829c",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1161e430e6597471befcbc",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796301287/lunovra/products/nngapaphetjwk2qfdoxb.png",
+          "price": 4567,
+          "qty": 1,
+          "_id": "6b1ab9a20a6e5ec5156c829d"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 4567,
+      "deliveryCharge": 40,
+      "totalPrice": 4607,
+      "paymentMethod": "COD",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed (Cash on Delivery)",
+          "date": "2026-12-10T14:39:30.506Z",
+          "_id": "6b1ab9a20a6e5ec5156c829e"
+        }
+      ],
+      "createdAt": "2026-12-10T14:39:30.508Z",
+      "updatedAt": "2026-12-10T14:39:30.508Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1ab9dc0a6e5ec5156c8320",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1161e430e6597471befcbc",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796301287/lunovra/products/nngapaphetjwk2qfdoxb.png",
+          "price": 4567,
+          "qty": 1,
+          "_id": "6b1ab9dc0a6e5ec5156c8321"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 4567,
+      "deliveryCharge": 40,
+      "totalPrice": 4607,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-10T14:40:28.620Z",
+          "_id": "6b1ab9dc0a6e5ec5156c8322"
+        }
+      ],
+      "createdAt": "2026-12-10T14:40:28.623Z",
+      "updatedAt": "2026-12-10T14:40:28.623Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1b9890cb2cc9eb8582dae3",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1b97b0cb2cc9eb8582da27",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796970415/decornest/products/uz4ksk7pmt2zu7or0m15.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1b9890cb2cc9eb8582dae4"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 40,
+      "totalPrice": 41,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-11T06:30:40.113Z",
+          "_id": "6b1b9890cb2cc9eb8582dae5"
+        }
+      ],
+      "createdAt": "2026-12-11T06:30:40.119Z",
+      "updatedAt": "2026-12-11T06:30:41.906Z",
+      "__v": 0,
+      "payment": {
+        "gatewayOrderId": "order_UAdp46lx7ZBHqm"
+      }
+    },
+    {
+      "_id": "6b1b9a1dcb2cc9eb8582db0b",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1b97b0cb2cc9eb8582da27",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796970415/decornest/products/uz4ksk7pmt2zu7or0m15.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1b9a1dcb2cc9eb8582db0c"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 40,
+      "totalPrice": 41,
+      "paymentMethod": "COD",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed (Cash on Delivery)",
+          "date": "2026-12-11T06:37:17.340Z",
+          "_id": "6b1b9a1dcb2cc9eb8582db0d"
+        }
+      ],
+      "createdAt": "2026-12-11T06:37:17.344Z",
+      "updatedAt": "2026-12-11T06:37:17.344Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1b9dd2cb2cc9eb8582dc31",
+      "user": "6b11814010a18d9ed73feef4",
+      "items": [
+        {
+          "product": "6b1b9db0cb2cc9eb8582dbfa",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796971951/decornest/products/vf8mxqg3ho8hgty3hgw3.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1b9dd2cb2cc9eb8582dc32"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Admin",
+        "phone": "9027632500",
+        "street": "keshav123",
+        "city": "Moradabad",
+        "state": "cvbnm,",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 40,
+      "totalPrice": 41,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-11T06:53:06.009Z",
+          "_id": "6b1b9dd2cb2cc9eb8582dc33"
+        }
+      ],
+      "createdAt": "2026-12-11T06:53:06.013Z",
+      "updatedAt": "2026-12-11T06:53:06.856Z",
+      "__v": 0,
+      "payment": {
+        "gatewayOrderId": "order_UAeCkCtrzhEpZR"
+      }
+    },
+    {
+      "_id": "6b1bffbfbaed9d514002d92c",
+      "user": "6b1bfe64a4416081a36ddc17",
+      "items": [
+        {
+          "product": "6b1b9db0cb2cc9eb8582dbfa",
+          "name": "Decorative vases",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796971951/decornest/products/vf8mxqg3ho8hgty3hgw3.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1bffbfbaed9d514002d92d"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "KESHAV KUMAR",
+        "phone": "9027632500",
+        "street": "bhikanpur asdalpur chhajlet Moradabad\nkant road Moradabad",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 40,
+      "totalPrice": 41,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Pending",
+      "status": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Waiting for UPI payment",
+          "date": "2026-12-11T13:50:55.251Z",
+          "_id": "6b1bffbfbaed9d514002d92e"
+        }
+      ],
+      "createdAt": "2026-12-11T13:50:55.256Z",
+      "updatedAt": "2026-12-11T13:50:55.256Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1cf2015e4061bdfeda76fb",
+      "user": "6b1bfe64a4416081a36ddc17",
+      "items": [
+        {
+          "product": "6b1c13a91ff866d1fb37408d",
+          "name": "Gold Scroll Egg Holder",
+          "image": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1cf1c85e4061bdfeda76f2"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "KESHAV KUMAR",
+        "phone": "9027632500",
+        "street": "bhikanpur asdalpur chhajlet Moradabad\nkant road Moradabad",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244501"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 0,
+      "totalPrice": 1,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Paid",
+      "payment": {
+        "gatewayOrderId": "order_UB2uyd4uzztbSD",
+        "paymentId": "pay_UB2vfBhKUum6uU",
+        "mode": "upi",
+        "vpa": "9027632500@ybl",
+        "paidAt": "2026-12-12T07:04:33.921Z"
+      },
+      "status": "Confirmed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed",
+          "date": "2026-12-12T07:04:33.921Z",
+          "_id": "6b1cf2015e4061bdfeda76fd"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Payment received via UPI",
+          "date": "2026-12-12T07:04:33.921Z",
+          "_id": "6b1cf2015e4061bdfeda76fe"
+        }
+      ],
+      "createdAt": "2026-12-12T07:04:33.924Z",
+      "updatedAt": "2026-12-12T07:04:33.924Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d1d3a8f21067ff4bb087e",
+      "user": "6b1d1ab18f21067ff4bb01a4",
+      "items": [
+        {
+          "product": "6b1d0b3f1ff866d1fb37fbf2",
+          "name": "Minimal Wire Display Stand",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065502/lunovra/catalog/LNV-EAL-MW45-002.jpg",
+          "price": 329,
+          "qty": 1,
+          "_id": "6b1d1cf38f21067ff4bb0863"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Sameer Ahmad",
+        "phone": "7088990692",
+        "street": "Rampur Dhoraha Kasipur Road, Near Zakir export Gali No.3\nNear Zakir export",
+        "city": "Moradabad",
+        "state": "Uttar Pradesh",
+        "pincode": "244001"
+      },
+      "itemsPrice": 329,
+      "deliveryCharge": 0,
+      "totalPrice": 329,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Paid",
+      "payment": {
+        "gatewayOrderId": "order_UB63Y2LeHsYdsL",
+        "paymentId": "pay_UB64QnfD2tvACs",
+        "mode": "upi",
+        "vpa": "9045363986@ptaxis",
+        "paidAt": "2026-12-12T10:08:58.100Z"
+      },
+      "status": "Confirmed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed",
+          "date": "2026-12-12T10:08:58.100Z",
+          "_id": "6b1d1d3a8f21067ff4bb0880"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Payment received via UPI",
+          "date": "2026-12-12T10:08:58.100Z",
+          "_id": "6b1d1d3a8f21067ff4bb0881"
+        }
+      ],
+      "createdAt": "2026-12-12T10:08:58.104Z",
+      "updatedAt": "2026-12-12T10:08:58.104Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d3fe5dd75ef8ddced08ea",
+      "user": "6b1d3f8add75ef8ddced08d8",
+      "items": [
+        {
+          "product": "6b1d0b461ff866d1fb37fc8a",
+          "name": "Gold Geometric Egg Stand",
+          "image": "https://res.cloudinary.com/e9cj7qba/image/upload/v1797065530/lunovra/catalog/LNV-KHO-EG03-810.jpg",
+          "price": 1,
+          "qty": 1,
+          "_id": "6b1d3fb9dd75ef8ddced08e1"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Abdul Basit",
+        "phone": "8979014475",
+        "street": "221, Nawabpura road Gadda Nala vali gali Gokul Das building",
+        "city": "MORADABAD",
+        "state": "UTTAR PRADESH",
+        "pincode": "244001"
+      },
+      "itemsPrice": 1,
+      "deliveryCharge": 0,
+      "totalPrice": 1,
+      "paymentMethod": "UPI",
+      "paymentStatus": "Paid",
+      "payment": {
+        "gatewayOrderId": "order_UB8aGWXkalxfmT",
+        "paymentId": "pay_UB8aPkEH3gn5ah",
+        "mode": "upi",
+        "vpa": "8979014475@upi",
+        "paidAt": "2026-12-12T12:36:53.754Z"
+      },
+      "status": "Confirmed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed",
+          "date": "2026-12-12T12:36:53.754Z",
+          "_id": "6b1d3fe5dd75ef8ddced08ec"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Payment received via UPI",
+          "date": "2026-12-12T12:36:53.754Z",
+          "_id": "6b1d3fe5dd75ef8ddced08ed"
+        }
+      ],
+      "createdAt": "2026-12-12T12:36:53.757Z",
+      "updatedAt": "2026-12-12T12:36:53.757Z",
+      "__v": 0
+    }
+  ],
+  "users": [
+    {
+      "_id": "6b118101334cbc8b3167cf42",
+      "name": "Admin",
+      "email": "admin123",
+      "password": "$2b$10$RPggdMtJr.5nn0Z8VtbIou8yo3siy5vleozfBoLeFaq2lcc.u58DW",
+      "role": "admin",
+      "wishlist": [],
+      "addresses": [],
+      "createdAt": "2026-12-03T14:47:29.998Z",
+      "updatedAt": "2026-12-03T14:47:29.998Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b11814010a18d9ed73feef4",
+      "name": "Admin",
+      "email": "admin123@gmail.com",
+      "password": "$2b$10$zwKHJP0Qcx1vST9kAgIqYOqAhKxOKPfSM.8nix9NnTW0pFOix55/e",
+      "role": "admin",
+      "wishlist": [],
+      "addresses": [],
+      "createdAt": "2026-12-03T14:48:32.306Z",
+      "updatedAt": "2026-12-03T14:48:32.306Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1bfe64a4416081a36ddc17",
+      "name": "KESHAV KUMAR",
+      "email": "keshavkumar054505@gmail.com",
+      "phone": "9027632500",
+      "password": "$2b$10$ox8vKzDSKXCyH2Lk16KI.eLx23hrXsqPSC3owTnHuvWJBnoVpcKvW",
+      "role": "user",
+      "addresses": [],
+      "createdAt": "2026-12-11T13:45:08.515Z",
+      "updatedAt": "2026-12-11T13:45:08.515Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1cd26f4ac0ce7f4295e403",
+      "name": "Faiz Elahi",
+      "email": "faizelahi260@gmail.com",
+      "phone": "6396451436",
+      "password": "$2b$10$aGZu0/fPERtWb9R7r8Shwel5e4evJkCcFykOwtnuA7AtxGpkrjLOG",
+      "role": "user",
+      "addresses": [],
+      "createdAt": "2026-12-12T04:49:51.314Z",
+      "updatedAt": "2026-12-12T04:49:51.314Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d1ab18f21067ff4bb01a4",
+      "name": "Sameer Ahmad",
+      "email": "sameerahmad2160@gmail.com",
+      "phone": "7088990692",
+      "password": "$2b$10$JBxhPsat63WeqqV57IBMjeqdGlitldOa2KIsPPWX6NjjVejKSlcpe",
+      "role": "user",
+      "addresses": [],
+      "createdAt": "2026-12-12T09:58:09.949Z",
+      "updatedAt": "2026-12-12T09:58:09.949Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1d3f8add75ef8ddced08d8",
+      "name": "Abdul Basit",
+      "email": "abdulbasit2222122@gmail.com",
+      "phone": "8979014475",
+      "password": "$2b$10$yccckbE16KkRdv3F0wFlKuORn/LbkFMDcpax1yUH8ugb7uIFHG3lq",
+      "role": "user",
+      "addresses": [],
+      "createdAt": "2026-12-12T12:35:22.787Z",
+      "updatedAt": "2026-12-12T12:35:22.787Z",
+      "__v": 0
+    }
+  ],
+  "carts": []
+}

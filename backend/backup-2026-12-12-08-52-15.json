@@ -1,0 +1,513 @@
+{
+  "products": [
+    {
+      "_id": "6b1c13a81ff866d1fb37407e",
+      "slug": "test-gallery-plate-display",
+      "__v": 0,
+      "category": "6b1c13a870598ea056e3b08e",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:52.926Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Approx. 8 in H",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a870598ea056e3b091"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a870598ea056e3b092"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Gallery Plate Display",
+      "numReviews": 0,
+      "oldPrice": 499,
+      "price": 349,
+      "rating": 4.5,
+      "stock": 25,
+      "updatedAt": "2026-12-11T15:15:52.926Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb37407f",
+      "slug": "test-classic-a-frame-stand",
+      "__v": 0,
+      "category": "6b1c13a870598ea056e3b08e",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.029Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Approx. 9 in H",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b097"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b098"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Classic A-Frame Stand",
+      "numReviews": 0,
+      "price": 399,
+      "rating": 4.6,
+      "stock": 12,
+      "updatedAt": "2026-12-11T15:15:53.029Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb374080",
+      "slug": "test-royal-gold-urli-bowl",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b09b",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.174Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "21.5 cm diameter",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b09d"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b09e"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Royal Gold Urli Bowl",
+      "numReviews": 0,
+      "oldPrice": 1199,
+      "price": 899,
+      "rating": 4.7,
+      "stock": 8,
+      "updatedAt": "2026-12-11T15:15:53.174Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb374081",
+      "slug": "test-lotus-diya-pair",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b09b",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.260Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Set of 2",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0a1"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0a2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Lotus Diya Pair",
+      "numReviews": 0,
+      "oldPrice": 599,
+      "price": 449,
+      "rating": 4.8,
+      "stock": 0,
+      "updatedAt": "2026-12-11T15:15:53.260Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb374082",
+      "slug": "test-classic-black-taper-trio",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0a5",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.398Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Set of 3",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0a7"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0a8"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Classic Black Taper Trio",
+      "numReviews": 0,
+      "price": 1299,
+      "rating": 4.9,
+      "stock": 15,
+      "updatedAt": "2026-12-11T15:15:53.398Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb374083",
+      "slug": "test-scrollwork-wall-pillar-holder",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0a5",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.495Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Approx. 10 in H",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0ab"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0ac"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Scrollwork Wall Pillar Holder",
+      "numReviews": 0,
+      "oldPrice": 899,
+      "price": 699,
+      "rating": 4.5,
+      "stock": 4,
+      "updatedAt": "2026-12-11T15:15:53.495Z"
+    },
+    {
+      "_id": "6b1c13a81ff866d1fb374084",
+      "slug": "test-spider-bloom-pendant",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0af",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.619Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "E27 bulb holder",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0b1"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0b2"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Spider Bloom Pendant",
+      "numReviews": 0,
+      "oldPrice": 2499,
+      "price": 1899,
+      "rating": 4.6,
+      "stock": 6,
+      "updatedAt": "2026-12-11T15:15:53.619Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb374085",
+      "slug": "test-diamond-mesh-pendant",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0af",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.704Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "E27 bulb holder",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0b5"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0b6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Diamond Mesh Pendant",
+      "numReviews": 0,
+      "price": 1599,
+      "rating": 4.7,
+      "stock": 10,
+      "updatedAt": "2026-12-11T15:15:53.704Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb374086",
+      "slug": "test-amber-glass-mug-tree",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0b9",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.831Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Holds 6 mugs",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0bb"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0bc"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Amber Glass Mug Tree",
+      "numReviews": 0,
+      "oldPrice": 1899,
+      "price": 1499,
+      "rating": 4.8,
+      "stock": 9,
+      "updatedAt": "2026-12-11T15:15:53.831Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb374087",
+      "slug": "test-under-shelf-mug-hook-rack",
+      "__v": 0,
+      "category": "6b1c13a970598ea056e3b0b9",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:53.935Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Fits 12 mugs",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13a970598ea056e3b0bf"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13a970598ea056e3b0c0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Under-Shelf Mug Hook Rack",
+      "numReviews": 0,
+      "price": 599,
+      "rating": 4.9,
+      "stock": 20,
+      "updatedAt": "2026-12-11T15:15:53.935Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb374089",
+      "slug": "test-round-coffee-utensil-holder",
+      "__v": 0,
+      "category": "6b1c13aa70598ea056e3b0c3",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:54.066Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "16.5 cm x 18 cm",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13aa70598ea056e3b0c5"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13aa70598ea056e3b0c6"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Round Coffee & Utensil Holder",
+      "numReviews": 0,
+      "oldPrice": 1099,
+      "price": 899,
+      "rating": 4.5,
+      "stock": 14,
+      "updatedAt": "2026-12-11T15:15:54.066Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb37408a",
+      "slug": "test-diamond-wire-napkin-holder",
+      "__v": 0,
+      "category": "6b1c13aa70598ea056e3b0c3",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:54.158Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "7 x 7 x 2.7 in",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13aa70598ea056e3b0c9"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13aa70598ea056e3b0ca"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Diamond Wire Napkin Holder",
+      "numReviews": 0,
+      "oldPrice": 649,
+      "price": 499,
+      "rating": 4.6,
+      "stock": 3,
+      "updatedAt": "2026-12-11T15:15:54.158Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb37408b",
+      "slug": "test-14-inch-fruit-bread-basket",
+      "__v": 0,
+      "category": "6b1c13aa70598ea056e3b0cd",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:54.290Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "14 x 8.3 x 4 in",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c13aa70598ea056e3b0cf"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c13aa70598ea056e3b0d0"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "14-Inch Fruit & Bread Basket",
+      "numReviews": 0,
+      "oldPrice": 1499,
+      "price": 1199,
+      "rating": 4.7,
+      "stock": 11,
+      "updatedAt": "2026-12-11T15:15:54.290Z"
+    },
+    {
+      "_id": "6b1c13a91ff866d1fb37408d",
+      "slug": "test-gold-scroll-egg-holder",
+      "__v": 0,
+      "category": "6b1c13aa70598ea056e3b0cd",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:15:54.373Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Holds 6 eggs",
+      "images": [
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-1",
+          "_id": "6b1c13aa70598ea056e3b0d3"
+        },
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-2",
+          "_id": "6b1c13aa70598ea056e3b0d4"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": false,
+      "material": "Iron, powder-coated",
+      "name": "Gold Scroll Egg Holder",
+      "numReviews": 0,
+      "price": 1,
+      "rating": 4.8,
+      "stock": 17,
+      "updatedAt": "2026-12-12T07:04:33.686Z",
+      "oldPrice": 90
+    }
+  ],
+  "categories": [
+    {
+      "_id": "6b1c13a870598ea056e3b08e",
+      "name": "Display Stands",
+      "slug": "display-stands",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:52.875Z",
+      "updatedAt": "2026-12-11T15:15:52.875Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13a970598ea056e3b09b",
+      "name": "Candle & Diya",
+      "slug": "candle-diya",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:53.125Z",
+      "updatedAt": "2026-12-11T15:15:53.125Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13a970598ea056e3b0a5",
+      "name": "Candle Holders",
+      "slug": "candle-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:53.349Z",
+      "updatedAt": "2026-12-11T15:15:53.349Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13a970598ea056e3b0af",
+      "name": "Pendant Lights",
+      "slug": "pendant-lights",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:53.578Z",
+      "updatedAt": "2026-12-11T15:15:53.578Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13a970598ea056e3b0b9",
+      "name": "Mug Holders",
+      "slug": "mug-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:53.789Z",
+      "updatedAt": "2026-12-11T15:15:53.789Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13aa70598ea056e3b0c3",
+      "name": "Coffee & Napkin Holders",
+      "slug": "coffee-napkin-holders",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:54.024Z",
+      "updatedAt": "2026-12-11T15:15:54.024Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c13aa70598ea056e3b0cd",
+      "name": "Kitchen Organizers",
+      "slug": "kitchen-organizers",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:15:54.247Z",
+      "updatedAt": "2026-12-11T15:15:54.247Z",
+      "__v": 0
+    }
+  ]
+}

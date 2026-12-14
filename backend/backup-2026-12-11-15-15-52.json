@@ -1,0 +1,113 @@
+{
+  "products": [
+    {
+      "_id": "6b1161e430e6597471befcbc",
+      "title": "faiz",
+      "slug": "azsxdfcgvhbjnkm",
+      "sku": "wertyuiohgf",
+      "description": "sdfghjkl;sdxfcvghbjnmk,.",
+      "price": 90,
+      "mrp": 345678,
+      "category": "6b1ab66d0a6e5ec5156c80ce",
+      "subcategory": "",
+      "collections": [
+        "kitchen-organizers"
+      ],
+      "size": "0987654334",
+      "stock": 234563,
+      "catalogPage": null,
+      "featured": true,
+      "isNew": false,
+      "isActive": true,
+      "images": [
+        {
+          "url": "https://res.cloudinary.com/e9cj7qba/image/upload/v1796301287/lunovra/products/nngapaphetjwk2qfdoxb.png",
+          "publicId": "lunovra/products/nngapaphetjwk2qfdoxb",
+          "alt": "faiz",
+          "position": 0,
+          "_id": "6b1161e830e6597471befcbd"
+        }
+      ],
+      "updatedAt": "2026-12-11T15:05:45.128Z",
+      "__v": 0,
+      "color": "blue",
+      "dimensions": "30*45*60",
+      "isFeatured": false,
+      "material": "wood",
+      "name": "Decorative vases",
+      "numReviews": 0,
+      "oldPrice": 3489,
+      "rating": 0
+    },
+    {
+      "_id": "6b1c13101ff866d1fb374032",
+      "slug": "test-gallery-plate-display",
+      "__v": 0,
+      "category": "6b1c131109bd4bf38bca0c62",
+      "color": "Matte black",
+      "createdAt": "2026-12-11T15:13:21.438Z",
+      "description": "Crafted in metal and finished for a clean, modern look. Minimal form, reliable support.",
+      "dimensions": "Approx. 8 in H",
+      "images": [
+        {
+          "url": "https://www.dekorcompany.com/cdn/shop/files/fa3c7dbe-0850-4592-8a88-20d1d94124e6.png?v=1791714729&width=1200",
+          "public_id": "test-image-1",
+          "_id": "6b1c131109bd4bf38bca0c65"
+        },
+        {
+          "url": "https://specials-images.forbesimg.com/imageserve/61fc4d9fc2a1abd24879be48/Unique-Home-Decor-Ideas--Urban-Outfitters-Miriam-Hanging-Chair/960x0.jpg?fit=scale",
+          "public_id": "test-image-2",
+          "_id": "6b1c131109bd4bf38bca0c66"
+        }
+      ],
+      "isActive": true,
+      "isFeatured": true,
+      "material": "Iron, powder-coated",
+      "name": "Gallery Plate Display",
+      "numReviews": 0,
+      "oldPrice": 499,
+      "price": 349,
+      "rating": 4.5,
+      "stock": 25,
+      "updatedAt": "2026-12-11T15:13:21.438Z"
+    }
+  ],
+  "categories": [
+    {
+      "_id": "6b1182a2f186c7c10ec59d74",
+      "name": "vase",
+      "slug": "vase",
+      "icon": "@",
+      "createdAt": "2026-12-03T14:54:26.571Z",
+      "updatedAt": "2026-12-03T14:54:26.571Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1ab6600a6e5ec5156c80b2",
+      "name": "jxkjbdjkdhjq",
+      "slug": "jxkjbdjkdhjq",
+      "icon": "🏠",
+      "createdAt": "2026-12-10T14:25:36.989Z",
+      "updatedAt": "2026-12-10T14:25:36.989Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1ab66d0a6e5ec5156c80ce",
+      "name": "jbcwkjcwbadm",
+      "slug": "jbcwkjcwbadm",
+      "icon": "🏠",
+      "createdAt": "2026-12-10T14:25:49.719Z",
+      "updatedAt": "2026-12-10T14:25:49.719Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b1c131109bd4bf38bca0c62",
+      "name": "Display Stands",
+      "slug": "display-stands",
+      "icon": "🏠",
+      "createdAt": "2026-12-11T15:13:21.384Z",
+      "updatedAt": "2026-12-11T15:13:21.384Z",
+      "__v": 0
+    }
+  ]
+}

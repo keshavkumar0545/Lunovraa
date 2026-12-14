@@ -6,11 +6,11 @@ import { Category, formatPrice, PLACEHOLDER_IMG, Product, ProductList } from "@/
 
 type StockFilter = "" | "low" | "out";
 
-export default function ProductsManager({ onChanged }: { onChanged?: () => void }) {
+export default function ProductsManager({ onChanged, initialStock = "" }: { onChanged?: () => void; initialStock?: StockFilter }) {
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState(""); // search text that was submitted
   const [category, setCategory] = useState("");
-  const [stock, setStock] = useState<StockFilter>("");
+  const [stock, setStock] = useState<StockFilter>(initialStock);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ProductList | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);

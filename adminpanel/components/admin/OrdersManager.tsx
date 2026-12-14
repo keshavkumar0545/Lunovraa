@@ -20,11 +20,13 @@ const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 const shortTime = (iso: string) => new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 
-export default function OrdersManager({ onChanged }: { onChanged?: () => void }) {
+type Props = { onChanged?: () => void; initialStatus?: OrderStatus; initialOpenId?: string };
+
+export default function OrdersManager({ onChanged, initialStatus, initialOpenId }: Props) {
   const [orders, setOrders] = useState<Order[] | null>(null);
-  const [filter, setFilter] = useState<OrderStatus | "">("");
+  const [filter, setFilter] = useState<OrderStatus | "">(initialStatus || "");
   const [search, setSearch] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(initialOpenId || null);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
 

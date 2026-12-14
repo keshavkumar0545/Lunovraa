@@ -1,10 +1,20 @@
 import { Router } from "express";
-import { createCheckout, verifyPayment, markPaymentFailed, razorpayWebhook } from "../controllers/paymentController.js";
-import { protect } from "../middleware/auth.js";
+import {
+  getMyOrders, getOrder, cancelOrder, getAllOrders, getOrderStats, updateOrderStatus, emailCustomer,
+} from "../controllers/orderController.js";
+import { getDashboard, exportDashboard } from "../controllers/dashboardController.js";
+import { protect, adminOnly } from "../middleware/auth.js";
 
+// Orders are created by the payment routes, only after Razorpay confirms the payment
 const router = Router();
-router.post("/razorpay/checkout", protect, createCheckout);
-router.post("/razorpay/verify", protect, verifyPayment);
-router.post("/razorpay/failed", protect, markPaymentFailed);
-router.post("/razorpay/webhook", razorpayWebhook); // Razorpay's server calls this (no login token)
+router.use(protect);
+router.get("/my", getMyOrders);
+router.get("/stats", adminOnly, getOrderStats);
+router.get("/dashboard", adminOnly, getDashboard);
+router.get("/dashboard/export", adminOnly, exportDashboard);
+router.get("/", adminOnly, getAllOrders);
+router.get("/:id", getOrder);
+router.put("/:id/cancel", cancelOrder);
+router.put("/:id/status", adminOnly, updateOrderStatus);
+router.post("/:id/email", adminOnly, emailCustomer);
 export default router;
