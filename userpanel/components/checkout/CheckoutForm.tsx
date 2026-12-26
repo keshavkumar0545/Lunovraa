@@ -85,7 +85,7 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
     <form onSubmit={pay} className="grid lg:grid-cols-[1fr_400px] gap-10">
       <div className="space-y-6">
         {/* Address */}
-        <section className="card p-7">
+        <section className="lv-checkout-card">
           <Step n={1} title="Delivery address" />
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label="Full name"><input name="fullName" required value={address.fullName} onChange={handleChange} className="input" /></Field>
@@ -100,9 +100,9 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
         </section>
 
         {/* Payment (UPI only) */}
-        <section className="card p-7">
+        <section className="lv-checkout-card">
           <Step n={2} title="Payment" />
-          <div className="flex items-start gap-4 rounded-xl p-5 border-2 border-ink bg-sand/60">
+          <div className="flex items-start gap-4 p-5 border-2 border-ink bg-sand/60">
             <span className="w-11 h-11 rounded-full bg-ink text-ivory flex items-center justify-center shrink-0">
               <Icon name="upi" />
             </span>
@@ -123,13 +123,13 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
       </div>
 
       {/* Summary */}
-      <aside className="card p-7 h-fit lg:sticky lg:top-32">
+      <aside className="lv-checkout-card h-fit lg:sticky lg:top-32">
         <Step n={3} title="Order summary" />
         <ul className="space-y-4 max-h-72 overflow-y-auto mb-6 pr-1">
           {lines.map((l) => (
             <li key={l.productId} className="flex gap-3 items-center">
               <div className="relative shrink-0">
-                <img src={l.image || PLACEHOLDER_IMG} alt="" className="w-16 h-16 rounded-xl object-cover bg-sand" />
+                <img src={l.image || PLACEHOLDER_IMG} alt="" className="w-16 h-16 object-cover bg-sand" />
                 <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-ink text-ivory text-[11px] flex items-center justify-center">{l.qty}</span>
               </div>
               <div className="flex-1 min-w-0">
@@ -143,8 +143,8 @@ function CheckoutFormInner({ lines, onOrderPlaced, user }: Props & { user: User 
 
         <PriceSummary itemsPrice={itemsPrice} itemCount={itemCount} />
 
-        {error && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl px-4 py-3 mt-5">{error}</p>}
-        {info && <p className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-xl px-4 py-3 mt-5">{info}</p>}
+        {error && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3 mt-5">{error}</p>}
+        {info && <p className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-4 py-3 mt-5">{info}</p>}
 
         <button disabled={paying || lines.length === 0} className="btn-primary w-full mt-6 !py-4 text-[15px]">
           {paying ? "Waiting for payment..." : <><Icon name="lock" className="w-4 h-4" /> Pay {formatPrice(total)} with UPI</>}

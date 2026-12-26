@@ -1,155 +1,200 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
-import Icon, { Logo } from "./Icons";
+import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
+import Icon from "./Icons";
 import { useAuth } from "@/context/AuthContext";
+import { api, Category } from "@/lib/api";
 import { useCartItems } from "@/lib/cart";
+import { categoryHref, groupCategories } from "@/lib/nav";
 
-const LINKS = [
-  { href: "/products", label: "Shop All" },
-  { href: "/products?sort=newest", label: "New Arrivals" },
-  { href: "/about", label: "Our Story" },
-  { href: "/contact", label: "Contact" },
-];
+// Categories are loaded once and shared by every page
+let categoriesRequest: Promise<Category[]> | null = null;
+const loadCategories = () => (categoriesRequest ??= api<Category[]>("/api/categories").catch(() => []));
 
+// Announcement bar + header (same look as the LUNOVRA demo)
 export default function Navbar() {
   const router = useRouter();
   const { user, logout } = useAuth();
-  const [open, setOpen] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [drawer, setDrawer] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cartCount = (useCartItems() || []).reduce((sum, i) => sum + i.qty, 0);
+  const groups = groupCategories(categories);
+
+  useEffect(() => {
+    let alive = true;
+    loadCategories().then((list) => alive && setCategories(list));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // "Added to cart" message
+  useEffect(() => {
+    const onAdded = (e: Event) => {
+      setToast(`${(e as CustomEvent<string>).detail} added to your cart`);
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToast(""), 3500);
+    };
+    window.addEventListener("cart:added", onAdded);
+    return () => window.removeEventListener("cart:added", onAdded);
+  }, []);
+
+  // Close the menus when a link inside them is clicked
+  const closeOnLink = (e: MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) {
+      setDrawer(false);
+      setAccountOpen(false);
+    }
+  };
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     const q = search.trim();
     router.push(q ? `/products?search=${encodeURIComponent(q)}` : "/products");
-    setOpen(false);
     setSearchOpen(false);
+    setDrawer(false);
   };
 
   const handleLogout = () => {
     logout();
-    setOpen(false);
+    setAccountOpen(false);
+    setDrawer(false);
     router.push("/");
   };
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="bg-ink text-ivory/90 text-[12px] tracking-[0.15em] uppercase text-center py-2 px-4">
-        Free delivery across India<span className="hidden sm:inline"> · Secure UPI payments</span>
+    <>
+      <div className="lv-announce">
+        <p>Free delivery across India on every order</p>
+        <p>Secure UPI payments by Razorpay · Easy cancellation</p>
       </div>
 
-      <div className="bg-ivory/95 backdrop-blur border-b border-linen">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center gap-6">
-          <button className="lg:hidden -ml-1 p-2" onClick={() => setOpen(!open)} aria-label="Menu">
-            <Icon name={open ? "close" : "menu"} className="w-6 h-6" />
+      <header className="lv-header">
+        <div className="lv-header-row">
+          <button className="lv-icon-btn lv-menu-btn" onClick={() => setDrawer(true)} aria-label="Open menu">
+            <Icon name="menu" className="w-6 h-6" />
           </button>
 
-          <Link href="/" aria-label="LUNOVRA home" className="shrink-0">
-            <Logo />
+          <Link href="/" className="lv-logo" aria-label="LUNOVRA home">
+            <img src="/images/brand/lunovra-lockup.png" alt="LUNOVRA" width={1100} height={190} />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8 ml-6 text-[14px] tracking-wide">
-            {LINKS.map((l) => (
-              <Link
-                key={l.label}
-                href={l.href}
-                className="relative py-1 transition hover:text-brass-600 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-brass-500 after:transition-all hover:after:w-full"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
+          <nav className="lv-nav" aria-label="Main">
+            <ul>
+              <li><Link href="/">Home</Link></li>
+              {groups.map((g) => (
+                <li key={g.label} className="lv-has-sub">
+                  <button type="button" aria-haspopup="true">
+                    {g.label} <Chevron />
+                  </button>
+                  <div className="lv-sub">
+                    {g.items.map((c) => (
+                      <Link key={c._id} href={categoryHref(c)}>{c.name}</Link>
+                    ))}
+                  </div>
+                </li>
+              ))}
+              <li><Link href="/products">Shop All</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+            </ul>
+          </nav>
 
-          <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            {/* Search */}
-            <form onSubmit={handleSearch} className="hidden md:flex items-center relative">
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search décor..."
-                className="w-44 xl:w-60 bg-white border border-linen rounded-full pl-4 pr-10 py-2 text-sm focus:outline-none focus:border-brass-400 focus:w-64 xl:focus:w-72 transition-all"
-              />
-              <button className="absolute right-3 text-stone-500 hover:text-ink" aria-label="Search">
-                <Icon name="search" className="w-4 h-4" />
-              </button>
-            </form>
-            <button className="md:hidden p-2" onClick={() => setSearchOpen(!searchOpen)} aria-label="Search">
-              <Icon name="search" />
+          <div className="lv-actions">
+            <button className="lv-icon-btn" onClick={() => setSearchOpen((o) => !o)} aria-label="Search">
+              <Icon name="search" className="w-[21px] h-[21px]" />
             </button>
 
             {user ? (
-              <div className="hidden lg:flex items-center">
-                <Link href="/orders" className="flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600" title="My Orders">
-                  <Icon name="box" />
-                  <span>Orders</span>
-                </Link>
-                <div className="relative group">
-                  <button className="flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600">
-                    <span className="w-7 h-7 rounded-full bg-brass-100 text-brass-800 text-xs font-semibold flex items-center justify-center">
-                      {user.name.charAt(0).toUpperCase()}
-                    </span>
-                    <span>{user.name.split(" ")[0]}</span>
-                  </button>
-                  <div className="absolute right-0 top-full pt-2 hidden group-hover:block group-focus-within:block">
-                    <div className="card w-48 py-2 shadow-lg text-sm">
-                      <p className="px-4 py-2 text-xs text-stone-500 truncate">{user.email}</p>
-                      <Link href="/orders" className="block px-4 py-2 hover:bg-sand">My Orders</Link>
-                      <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-sand text-rose-700">Logout</button>
-                    </div>
+              <div className="lv-account">
+                <button className="lv-icon-btn" onClick={() => setAccountOpen((o) => !o)} aria-label="My account" aria-expanded={accountOpen}>
+                  <Icon name="user" className="w-[21px] h-[21px]" />
+                </button>
+                {accountOpen && (
+                  <div className="lv-account-menu" onClick={closeOnLink}>
+                    <p>Hi, {user.name.split(" ")[0]}<br />{user.email}</p>
+                    <Link href="/orders">My Orders</Link>
+                    <button onClick={handleLogout}>Log out</button>
                   </div>
-                </div>
+                )}
               </div>
             ) : (
-              <Link href="/login" className="hidden lg:flex items-center gap-2 px-3 py-2 text-sm hover:text-brass-600">
-                <Icon name="user" />
-                <span>Login</span>
+              <Link href="/login" className="lv-icon-btn" aria-label="Log in">
+                <Icon name="user" className="w-[21px] h-[21px]" />
               </Link>
             )}
 
-            <Link href="/cart" className="relative p-2 hover:text-brass-600" aria-label="Cart">
-              <Icon name="bag" className="w-6 h-6" />
-              {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 bg-brass-500 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
+            <Link href="/cart" className="lv-icon-btn" aria-label={`Cart, ${cartCount} items`}>
+              <Icon name="bag" className="w-[21px] h-[21px]" />
+              {cartCount > 0 && <span className="lv-count">{cartCount}</span>}
             </Link>
           </div>
-        </nav>
+        </div>
 
-        {/* Mobile search */}
         {searchOpen && (
-          <form onSubmit={handleSearch} className="md:hidden px-4 pb-3">
-            <input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search lamps, vases, wall art..." className="input !rounded-full !py-2.5" />
+          <form onSubmit={handleSearch} className="lv-searchbar" role="search">
+            <input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search display stands, candle holders, lights..." aria-label="Search products" />
+            <button className="lv-btn">Search</button>
           </form>
         )}
-      </div>
+      </header>
 
       {/* Mobile menu */}
-      {open && (
-        <div className="lg:hidden bg-ivory border-b border-linen shadow-lg">
-          <div className="px-6 py-4 flex flex-col text-[15px]">
-            {LINKS.map((l) => (
-              <Link key={l.label} href={l.href} onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">{l.label}</Link>
+      <div className={`lv-drawer ${drawer ? "lv-open" : ""}`} aria-hidden={!drawer}>
+        <div className="lv-drawer-scrim" onClick={() => setDrawer(false)} />
+        <div className="lv-drawer-panel" onClick={closeOnLink}>
+          <button className="lv-icon-btn lv-drawer-close" onClick={() => setDrawer(false)} aria-label="Close menu">
+            <Icon name="close" className="w-6 h-6" />
+          </button>
+          <ul>
+            <li><Link href="/">Home</Link></li>
+            {groups.map((g) => (
+              <li key={g.label}>
+                <details>
+                  <summary>{g.label}</summary>
+                  <ul>
+                    {g.items.map((c) => (
+                      <li key={c._id}><Link href={categoryHref(c)}>{c.name}</Link></li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
             ))}
-            <Link href="/cart" onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">Cart ({cartCount})</Link>
+            <li><Link href="/products">Shop All</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/cart">Cart ({cartCount})</Link></li>
             {user ? (
               <>
-                <Link href="/orders" onClick={() => setOpen(false)} className="py-3 border-b border-linen/70">My Orders</Link>
-                <button onClick={handleLogout} className="py-3 text-left text-rose-700">Logout ({user.name.split(" ")[0]})</button>
+                <li><Link href="/orders">My Orders</Link></li>
+                <li><button className="lv-drawer-link" onClick={handleLogout}>Log out</button></li>
               </>
             ) : (
-              <div className="flex gap-3 pt-4">
-                <Link href="/login" onClick={() => setOpen(false)} className="btn-outline flex-1 !py-2.5">Login</Link>
-                <Link href="/register" onClick={() => setOpen(false)} className="btn-primary flex-1 !py-2.5">Register</Link>
-              </div>
+              <>
+                <li><Link href="/login">Log in</Link></li>
+                <li><Link href="/register">Create account</Link></li>
+              </>
             )}
-          </div>
+          </ul>
         </div>
-      )}
-    </header>
+      </div>
+
+      <div className={`lv-toast ${toast ? "lv-show" : ""}`} role="status" aria-live="polite">
+        <span>{toast}</span>
+        <Link href="/cart">View cart</Link>
+      </div>
+    </>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+      <path d="m2 3.5 3 3 3-3" />
+    </svg>
   );
 }

@@ -30,9 +30,9 @@ export default function LoginForm() {
   };
 
   return (
-    <AuthShell title="Welcome back" subtitle="Login to continue shopping with LUNOVRA.">
+    <AuthShell title="Log in" subtitle="Log in to see your orders and check out faster.">
       <form onSubmit={handleSubmit} className="space-y-5">
-        {error && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-xl px-4 py-3">{error}</p>}
+        {error && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3">{error}</p>}
 
         <label className="block">
           <span className="block text-xs font-medium text-stone-600 mb-1.5 tracking-wide">Email</span>
@@ -56,12 +56,12 @@ export default function LoginForm() {
           </span>
         </label>
 
-        <button disabled={loading} className="btn-primary w-full !py-3.5">
-          {loading ? "Logging in..." : "Login"}
+        <button disabled={loading} className="lv-btn lv-btn-block">
+          {loading ? "Logging in..." : "Log in"}
         </button>
 
         <p className="text-center text-sm text-stone-600 pt-2">
-          New to LUNOVRA?{" "}
+          New here?{" "}
           <Link href={`/register?redirect=${encodeURIComponent(redirect)}`} className="text-brass-700 font-medium hover:underline">
             Create an account
           </Link>

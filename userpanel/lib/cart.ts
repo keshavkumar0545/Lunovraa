@@ -40,6 +40,8 @@ export function addToCart(product: Product, qty = 1) {
     });
   }
   save(cart);
+  // Lets the header show a small "Added to cart" message
+  window.dispatchEvent(new CustomEvent("cart:added", { detail: product.name }));
 }
 
 export function setCartQty(productId: string, qty: number) {

@@ -2,28 +2,33 @@
 import { useState } from "react";
 import { PLACEHOLDER_IMG } from "@/lib/api";
 
+// Main photo with ❮ ❯ arrows, a "1 / 5" counter and thumbnails (same look as the LUNOVRA demo)
 export default function ImageGallery({ images, name }: { images: { url: string }[]; name: string }) {
   const list = images?.length ? images : [{ url: PLACEHOLDER_IMG }];
   const [active, setActive] = useState(0);
+  const go = (step: number) => setActive((i) => (i + step + list.length) % list.length);
 
   return (
-    <div className="flex flex-col-reverse sm:flex-row sm:items-start gap-4">
+    <div>
+      <div className="lv-gallery-main">
+        <img src={list[active].url} alt={`${name}, photo ${active + 1}`} />
+        {list.length > 1 && (
+          <>
+            <button className="lv-gallery-nav lv-gallery-prev" onClick={() => go(-1)} aria-label="Previous photo">‹</button>
+            <button className="lv-gallery-nav lv-gallery-next" onClick={() => go(1)} aria-label="Next photo">›</button>
+            <span className="lv-gallery-count">{active + 1} / {list.length}</span>
+          </>
+        )}
+      </div>
       {list.length > 1 && (
-        <div className="no-scrollbar flex sm:flex-col gap-3 overflow-auto sm:w-20 shrink-0">
-          {list.map((img, i) => (
-            <button
-              key={img.url + i}
-              onClick={() => setActive(i)}
-              className={`shrink-0 w-16 sm:w-20 rounded-xl overflow-hidden border-2 transition ${i === active ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`}
-            >
-              <img src={img.url} alt="" className="w-full aspect-square object-cover" />
+        <div className="lv-thumbs">
+          {list.slice(0, 10).map((img, i) => (
+            <button key={img.url + i} className={`lv-thumb ${i === active ? "lv-selected" : ""}`} onClick={() => setActive(i)} aria-label={`Show photo ${i + 1}`}>
+              <img src={img.url} alt="" />
             </button>
           ))}
         </div>
       )}
-      <div className="flex-1 bg-sand rounded-3xl overflow-hidden">
-        <img src={list[active].url} alt={name} className="w-full aspect-square object-cover" />
-      </div>
     </div>
   );
 }

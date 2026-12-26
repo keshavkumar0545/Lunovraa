@@ -28,6 +28,17 @@ export type Address = { fullName: string; phone: string; street: string; city: s
 
 export type OrderStatus = "Pending" | "Confirmed" | "Shipped" | "Out for Delivery" | "Delivered" | "Cancelled";
 export type PaymentStatus = "Pending" | "Paid" | "Failed" | "Refunded";
+// A cancellation or return the customer asked for. The store approves or rejects it.
+export type OrderRequest = {
+  kind: "Cancel" | "Return";
+  status: "Pending" | "Processing" | "Approved" | "Rejected";
+  reason: string;
+  details?: string;
+  requestedAt: string;
+  decidedAt?: string;
+  adminNote?: string;
+  refundAmount?: number;
+};
 
 export type Order = {
   _id: string;
@@ -42,6 +53,7 @@ export type Order = {
   payment?: { gatewayOrderId?: string; paymentId?: string; mode?: string; vpa?: string; error?: string; paidAt?: string; refundId?: string; refundedAt?: string };
   status: OrderStatus;
   statusHistory: { status: string; note?: string; date: string }[];
+  request?: OrderRequest;
   createdAt: string;
 };
 

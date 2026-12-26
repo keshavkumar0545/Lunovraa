@@ -1,9 +1,30 @@
-import Icon from "./Icons";
 import { discountPercent, formatPrice, Product } from "@/lib/api";
 
-// Name, price, stock, full description and details. Used on the product page and the Buy Now page.
+// Name, price and stock. Used on the product page and the Buy Now page.
 export default function ProductInfo({ product }: { product: Product }) {
   const discount = discountPercent(product);
+  return (
+    <div className="lv-pdp-info">
+      {product.category && <span className="lv-eyebrow">{product.category.name}</span>}
+      <h1>{product.name}</h1>
+      <p className="lv-price lv-price-big">
+        <span className="lv-now">{formatPrice(product.price)}</span>
+        {discount > 0 && (
+          <>
+            <s>{formatPrice(product.oldPrice!)}</s>
+            <span className="lv-badge lv-badge-inline">{discount}% OFF</span>
+          </>
+        )}
+      </p>
+      <p className="lv-pdp-note">Inclusive of all taxes. Free delivery across India.</p>
+      {product.stock > 0 && product.stock <= 5 && <p className="lv-stock">Only {product.stock} left in stock</p>}
+      {product.stock <= 0 && <p className="lv-stock">Out of stock</p>}
+    </div>
+  );
+}
+
+// "Details" block: description plus material, size and colour
+export function ProductDetails({ product }: { product: Product }) {
   const details = [
     ["Category", product.category?.name],
     ["Material", product.material],
@@ -12,60 +33,14 @@ export default function ProductInfo({ product }: { product: Product }) {
   ].filter(([, v]) => v);
 
   return (
-    <div>
-      {product.category && <p className="eyebrow">{product.category.name}</p>}
-      <h1 className="font-display text-4xl md:text-5xl font-semibold leading-tight mt-3">{product.name}</h1>
-      {!!product.rating && <p className="text-sm text-stone-500 mt-2">★ {product.rating} rating</p>}
-
-      <div className="flex flex-wrap items-baseline gap-3 mt-5">
-        <span className="text-3xl font-medium">{formatPrice(product.price)}</span>
-        {discount > 0 && (
-          <>
-            <span className="text-lg text-stone-400 line-through">{formatPrice(product.oldPrice!)}</span>
-            <span className="bg-brass-100 text-brass-800 text-xs font-medium px-2.5 py-1 rounded-full">Save {discount}%</span>
-          </>
-        )}
-      </div>
-      <p className="text-xs text-stone-500 mt-1.5">Inclusive of all taxes · Free delivery</p>
-
-      <p className={`mt-5 inline-flex items-center gap-2 text-sm font-medium ${product.stock > 5 ? "text-emerald-700" : product.stock > 0 ? "text-brass-700" : "text-rose-700"}`}>
-        <span className={`w-2 h-2 rounded-full ${product.stock > 5 ? "bg-emerald-500" : product.stock > 0 ? "bg-brass-500" : "bg-rose-500"}`} />
-        {product.stock > 5 ? "In stock, ready to ship" : product.stock > 0 ? `Only ${product.stock} left in stock` : "Out of stock"}
-      </p>
-
-      <div className="mt-8 border-t border-linen pt-6">
-        <h2 className="eyebrow !text-ink mb-3">Description</h2>
-        <p className="text-stone-600 leading-relaxed whitespace-pre-line font-light">
-          {product.description || "A beautiful piece to complete your space."}
-        </p>
-      </div>
-
-      {details.length > 0 && (
-        <div className="mt-6">
-          <h2 className="eyebrow !text-ink mb-3">Details</h2>
-          <dl className="grid grid-cols-[110px_1fr] text-sm">
-            {details.map(([label, value]) => (
-              <div key={label} className="contents">
-                <dt className="py-2.5 border-b border-linen text-stone-500">{label}</dt>
-                <dd className="py-2.5 border-b border-linen">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      )}
-
-      <div className="mt-8 grid grid-cols-3 gap-3 text-center text-xs text-stone-600">
-        {[
-          ["truck", "Free delivery"],
-          ["shield", "Secure checkout"],
-          ["upi", "Pay by UPI"],
-        ].map(([icon, label]) => (
-          <div key={label} className="bg-sand rounded-xl py-4 px-2 flex flex-col items-center gap-2">
-            <Icon name={icon as "truck"} className="w-5 h-5 text-brass-600" />
-            {label}
-          </div>
-        ))}
-      </div>
-    </div>
+    <section className="lv-desc">
+      <h2>Details</h2>
+      <p style={{ whiteSpace: "pre-line" }}>{product.description || "A beautiful piece to complete your space."}</p>
+      <ul>
+        {details.map(([label, value]) => <li key={label}>{label}: {value}</li>)}
+        <li>Free delivery across India · dispatched in 1–3 business days</li>
+        <li>Secure UPI payment by Razorpay</li>
+      </ul>
+    </section>
   );
 }

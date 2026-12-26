@@ -65,10 +65,10 @@ export async function payWithRazorpay(lines: PayLine[], shippingAddress: Address
       amount: start.amount,
       currency: start.currency,
       order_id: start.razorpayOrderId,
-      name: "DecorNest",
+      name: "LUNOVRA",
       description: start.description,
       prefill: start.prefill,
-      theme: { color: "#b45309" },
+      theme: { color: "#1f1b16" },
       // Show only UPI: QR code on computers, and Google Pay / PhonePe / Paytm / BHIM buttons on phones
       config: {
         display: {

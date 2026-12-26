@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChangeEvent, FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import AuthShell from "./AuthShell";
 import { safeRedirect } from "./safeRedirect";
 
 type Fields = { name: string; email: string; phone: string; password: string; confirm: string };
@@ -52,47 +53,44 @@ export default function RegisterForm() {
     }
   };
 
-  const field = (key: keyof Fields, label: string, type = "text", extra: Record<string, string> = {}) => (
-    <div className="mb-4">
-      <label className="block text-sm font-medium text-stone-700 mb-1">{label}</label>
+  const field = (key: keyof Fields, label: string, type = "text", extra: Record<string, string> = {}, wide = false) => (
+    <label className={`block ${wide ? "sm:col-span-2" : ""}`}>
+      <span className="block text-xs font-medium text-stone-600 mb-1.5 tracking-wide">{label}</span>
       <input
         type={type}
         value={form[key]}
         onChange={set(key)}
         {...extra}
-        className={`w-full border rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 ${
-          errors[key] ? "border-rose-400 focus:ring-rose-400" : "border-stone-300 focus:ring-amber-600"
-        }`}
+        className={`input ${errors[key] ? "!border-rose-400 focus:!ring-rose-100" : ""}`}
       />
-      {errors[key] && <p className="text-xs text-rose-600 mt-1">{errors[key]}</p>}
-    </div>
+      {errors[key] && <span className="block text-xs text-rose-600 mt-1">{errors[key]}</span>}
+    </label>
   );
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-      <form onSubmit={handleSubmit} noValidate className="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
-        <h1 className="text-3xl font-serif font-bold text-stone-900 text-center">Create Account</h1>
-        <p className="text-stone-500 text-center mt-1 mb-6">Join DecorNest and start decorating</p>
+    <AuthShell title="Create account" subtitle="Join LUNOVRA to order, track deliveries and save your address.">
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {serverError && <p className="bg-rose-50 border border-rose-200 text-rose-700 text-sm px-4 py-3">{serverError}</p>}
 
-        {serverError && <p className="bg-rose-50 text-rose-700 text-sm rounded-lg px-4 py-3 mb-4">{serverError}</p>}
+        <div className="grid sm:grid-cols-2 gap-4">
+          {field("name", "Full name", "text", { autoComplete: "name" }, true)}
+          {field("email", "Email", "email", { autoComplete: "email" })}
+          {field("phone", "Mobile number", "tel", { inputMode: "numeric", placeholder: "10-digit mobile" })}
+          {field("password", "Password", "password", { autoComplete: "new-password", placeholder: "Letters + numbers" })}
+          {field("confirm", "Confirm password", "password", { autoComplete: "new-password" })}
+        </div>
 
-        {field("name", "Full Name", "text", { autoComplete: "name" })}
-        {field("email", "Email", "email", { autoComplete: "email" })}
-        {field("phone", "Mobile Number", "tel", { inputMode: "numeric", placeholder: "10-digit mobile number" })}
-        {field("password", "Password", "password", { autoComplete: "new-password", placeholder: "At least 6 characters, letters + numbers" })}
-        {field("confirm", "Confirm Password", "password", { autoComplete: "new-password" })}
-
-        <button disabled={loading} className="w-full bg-amber-700 text-white font-semibold py-3 rounded-lg hover:bg-amber-800 disabled:opacity-60 mt-2">
+        <button disabled={loading} className="lv-btn lv-btn-block">
           {loading ? "Creating account..." : "Create Account"}
         </button>
 
-        <p className="text-center text-sm text-stone-600 mt-6">
+        <p className="text-center text-sm text-stone-600 pt-2">
           Already have an account?{" "}
-          <Link href={`/login?redirect=${encodeURIComponent(redirect)}`} className="text-amber-700 font-medium hover:underline">
+          <Link href={`/login?redirect=${encodeURIComponent(redirect)}`} className="text-brass-700 font-medium hover:underline">
             Login
           </Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   );
 }

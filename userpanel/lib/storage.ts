@@ -18,7 +18,7 @@ function subscribe(callback: () => void) {
   };
 }
 
-// undefined while rendering on the server, then the saved string (or null)
+// Returns: undefined while the page is loading on the server, then the saved string (or null)
 export function useStorage(key: string): string | null | undefined {
   return useSyncExternalStore(
     subscribe,

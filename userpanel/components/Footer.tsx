@@ -1,75 +1,71 @@
+"use client";
 import Link from "next/link";
-import Icon, { Logo } from "./Icons";
-import { fullAddress, POLICY_LINKS, SITE } from "@/lib/site";
+import { FormEvent, useState } from "react";
+import { POLICY_LINKS, SITE } from "@/lib/site";
 
+// Dark footer with the newsletter band (same look as the LUNOVRA demo)
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  // There is no newsletter service yet, so this opens the customer's email app with a ready-made request
+  const subscribe = (e: FormEvent) => {
+    e.preventDefault();
+    const subject = "Please add me to the LUNOVRA newsletter";
+    const body = `Hi LUNOVRA team,\n\nPlease send new arrivals and festive offers to: ${email}\n\nThank you!`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
   return (
-    <footer className="bg-ink text-stone-300 mt-20">
-      {/* Trust strip */}
-      <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-          {[
-            ["truck", "Free Delivery", "On every order, across India"],
-            ["upi", "UPI Payments", "GPay, PhonePe, Paytm & more"],
-            ["shield", "Secure Checkout", "Payments protected by Razorpay"],
-            ["refresh", "Easy Cancellation", "Full refund before dispatch"],
-          ].map(([icon, title, text]) => (
-            <div key={title} className="flex items-start gap-3">
-              <Icon name={icon as "truck"} className="w-6 h-6 text-brass-300 shrink-0" />
-              <div>
-                <p className="text-ivory font-medium">{title}</p>
-                <p className="text-stone-400 text-xs mt-0.5">{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+    <footer className="lv-footer">
+      <div className="lv-footer-news">
+        <h2>Subscribe to our emails</h2>
+        <p>New arrivals and festive offers, straight to your inbox.</p>
+        <form className="lv-news-form" onSubmit={subscribe}>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address" aria-label="Your email address" />
+          <button className="lv-btn">Subscribe</button>
+        </form>
+        {sent && <p className="lv-news-done">Your email app has opened. Just press send and we&apos;ll add you.</p>}
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-4">
-          <Logo light />
-          <p className="font-display italic text-xl text-brass-300 mt-6">{SITE.tagline}</p>
-          <p className="text-sm leading-relaxed mt-3 max-w-xs text-stone-400">{SITE.description}</p>
+      <div className="lv-footer-grid">
+        <div>
+          <Link href="/" className="lv-footer-logo" aria-label="LUNOVRA home">
+            <img src="/images/brand/lunovra-lockup.png" alt="LUNOVRA" width={1100} height={190} />
+          </Link>
+          <p className="lv-footer-about">{SITE.tagline} Handcrafted in Moradabad and delivered free across India.</p>
         </div>
 
-        <div className="md:col-span-2">
-          <h4 className="eyebrow !text-brass-300 mb-4">Shop</h4>
-          <ul className="space-y-2.5 text-sm">
-            <li><Link href="/products" className="hover:text-ivory">All Products</Link></li>
-            <li><Link href="/products?sort=newest" className="hover:text-ivory">New Arrivals</Link></li>
-            <li><Link href="/cart" className="hover:text-ivory">Cart</Link></li>
-            <li><Link href="/orders" className="hover:text-ivory">Track Order</Link></li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-2">
-          <h4 className="eyebrow !text-brass-300 mb-4">Help</h4>
-          <ul className="space-y-2.5 text-sm">
+        <div>
+          <h3>Information</h3>
+          <ul>
             {POLICY_LINKS.map((l) => (
-              <li key={l.href}><Link href={l.href} className="hover:text-ivory">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
             ))}
           </ul>
         </div>
 
-        <div className="md:col-span-4">
-          <h4 className="eyebrow !text-brass-300 mb-4">Get in touch</h4>
-          <ul className="space-y-3 text-sm">
-            <li className="flex gap-3"><Icon name="pin" className="w-4 h-4 mt-0.5 shrink-0 text-brass-300" /><span>{fullAddress()}</span></li>
-            <li className="flex gap-3"><Icon name="mail" className="w-4 h-4 mt-0.5 shrink-0 text-brass-300" /><a href={`mailto:${SITE.email}`} className="hover:text-ivory">{SITE.email}</a></li>
-            <li className="flex gap-3"><Icon name="phone" className="w-4 h-4 mt-0.5 shrink-0 text-brass-300" /><a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-ivory">{SITE.phone}</a></li>
-            <li className="flex gap-3"><Icon name="clock" className="w-4 h-4 mt-0.5 shrink-0 text-brass-300" /><span>{SITE.hours}</span></li>
-            <li className="flex gap-3"><Icon name="heart" className="w-4 h-4 mt-0.5 shrink-0 text-brass-300" /><a href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noreferrer" className="hover:text-ivory">@{SITE.instagram}</a></li>
-            <li className="pt-2 text-xs text-stone-400">Dealer, wholesale &amp; export: <a href={`tel:${SITE.tradePhone.replace(/\s/g, "")}`} className="text-stone-300 hover:text-ivory">{SITE.tradePhone}</a></li>
+        <div>
+          <h3>Follow us</h3>
+          <ul>
+            <li><a href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></li>
+            <li><Link href="/orders">Track my order</Link></li>
           </ul>
+        </div>
+
+        <div>
+          <h3>We accept</h3>
+          <div className="lv-pay">
+            {["UPI", "Google Pay", "PhonePe", "Paytm", "BHIM"].map((m) => <span key={m}>{m}</span>)}
+          </div>
+          <p className="lv-footer-about" style={{ marginTop: 14, textAlign: "left" }}>Payments are secured by Razorpay.</p>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between gap-2 text-xs text-stone-500">
-          <p>© 2026 {SITE.name}. Owned &amp; operated by {SITE.legalName} ({SITE.constitution}).</p>
-          <p>GSTIN: {SITE.gstin}</p>
-        </div>
-      </div>
+      <p className="lv-copy">© 2026 {SITE.name}. All rights reserved. · GSTIN {SITE.gstin}</p>
     </footer>
   );
 }

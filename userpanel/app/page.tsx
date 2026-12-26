@@ -1,125 +1,243 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import Collections from "@/components/Collections";
-import Hero, { HeroSkeleton } from "@/components/Hero";
-import HomeShop, { HomeShopSkeleton } from "@/components/HomeShop";
-import Icon from "@/components/Icons";
-import ProductSection, { ProductsSkeleton } from "@/components/ProductSection";
-import { getData, ProductList } from "@/lib/api";
-import { SITE } from "@/lib/site";
+import ProductCard from "@/components/ProductCard";
+import Carousel from "@/components/store/Carousel";
+import HeroSlider, { Slide } from "@/components/store/HeroSlider";
+import { Category, discountPercent, formatPrice, getData, PLACEHOLDER_IMG, Product, ProductList } from "@/lib/api";
+import { categoryHref, productHref } from "@/lib/nav";
+import { COLLECTIONS } from "@/lib/site";
 
-type Search = Record<string, string | string[] | undefined>;
+const EMPTY: ProductList = { products: [], page: 1, pages: 0, total: 0 };
 
-export default function HomePage({ searchParams }: { searchParams: Promise<Search> }) {
+// Hero slides use the LUNOVRA catalog photos in /public/catalog
+const SLIDES: Slide[] = [
+  {
+    title: "Elegant display. Timeless spaces.",
+    text: "Handcrafted metal décor from Moradabad — display stands, candle holders and pendant lights, delivered free across India.",
+    cta: "Shop the collection",
+    href: "/products",
+    image: "/catalog/hero-candles.jpg",
+    tone: "linear-gradient(110deg, #3a2f26 0%, #6b5541 55%, #b49a7d 100%)",
+  },
+  {
+    title: "Light that sets the mood",
+    text: "Contemporary, industrial and vintage pendant lights for dining tables, cafés and cosy corners.",
+    cta: "Shop pendant lights",
+    href: "/products?category=pendant-lights",
+    image: "/catalog/hero-pendant.jpg",
+    tone: "linear-gradient(110deg, #2e2924 0%, #5a4d40 55%, #a39079 100%)",
+  },
+  {
+    title: "A beautiful, tidy kitchen",
+    text: "Mug trees, coffee and napkin holders and fruit baskets that keep your counter neat and stylish.",
+    cta: "Shop kitchen & storage",
+    href: "/products?category=mug-holders",
+    image: "/catalog/hero-mugtree.jpg",
+    tone: "linear-gradient(110deg, #33291f 0%, #6a5641 55%, #bca487 100%)",
+  },
+];
+
+const SERVICES = [
+  ["M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z", "Thoughtfully curated décor"],
+  ["M3 11 12 4l9 7v9H3z", "Made for every home"],
+  ["M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z", "Secure UPI shopping"],
+  ["M3 6h11v10H3zM14 9h4l3 3v4h-7", "Free delivery across India"],
+];
+
+export default function HomePage() {
   return (
     <>
-      <Suspense fallback={<HeroSkeleton />}>
-        <Hero />
-      </Suspense>
+      <HeroSlider slides={SLIDES} />
 
-      <Suspense fallback={null}>
-        <Collections />
-      </Suspense>
-
-      {/* All products + category filter */}
-      <Suspense fallback={<HomeShopSkeleton />}>
-        <HomeShop searchParams={searchParams} />
-      </Suspense>
-
-      <Suspense fallback={<ProductsSkeleton />}>
-        <ProductSection eyebrow="Loved by our customers" title="Bestsellers" query="featured=true&limit=8" hideIfEmpty />
-      </Suspense>
-
-      {/* Why LUNOVRA */}
-      <Suspense fallback={null}>
-        <Story />
-      </Suspense>
-
-      {/* How it works */}
-      <section className="max-w-7xl mx-auto px-6 pb-6">
-        <div className="text-center mb-10">
-          <p className="eyebrow mb-3">Simple &amp; safe</p>
-          <h2 className="font-display text-4xl font-semibold">How shopping works</h2>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            ["bag", "Pick your pieces", "Add to cart or tap Buy Now on anything you love."],
-            ["upi", "Pay by UPI", "Scan the QR or open GPay, PhonePe or Paytm. Secured by Razorpay."],
-            ["box", "We pack & ship", `Your order is confirmed instantly and dispatched in ${SITE.dispatchDays}.`],
-            ["truck", "Free delivery", "Track every step from My Orders. Updates by email too."],
-          ].map(([icon, title, text], i) => (
-            <div key={title} className="card p-7 relative">
-              <span className="absolute top-6 right-7 font-display text-5xl text-linen font-semibold">0{i + 1}</span>
-              <span className="w-12 h-12 rounded-full bg-brass-50 text-brass-600 flex items-center justify-center mb-5">
-                <Icon name={icon as "bag"} className="w-6 h-6" />
-              </span>
-              <h3 className="font-display text-2xl font-semibold">{title}</h3>
-              <p className="text-sm text-stone-600 mt-2 leading-relaxed">{text}</p>
-            </div>
+      <div className="lv-service">
+        <div className="lv-wrap lv-service-inner">
+          {SERVICES.map(([d, label]) => (
+            <span key={label}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d={d} /></svg>
+              {label}
+            </span>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* Trade enquiries (from the catalog) */}
-      <section className="max-w-7xl mx-auto px-6 pt-16">
-        <div className="rounded-[2rem] border border-brass-200 bg-brass-50 px-8 py-10 md:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <p className="eyebrow mb-2">Let&apos;s create better displays</p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold">Dealer · Wholesale · Retail · Export</h2>
-            <p className="text-stone-600 mt-2">Bulk orders and custom requirements — talk to our trade team.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a href={`tel:${SITE.tradePhone.replace(/\s/g, "")}`} className="btn-primary"><Icon name="phone" className="w-4 h-4" /> {SITE.tradePhone}</a>
-            <Link href="/contact" className="btn-outline">Send enquiry</Link>
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={<SectionSkeleton />}>
+        <HomeSections />
+      </Suspense>
     </>
   );
 }
 
-// Brand story. The photo is one of your products (a bestseller if you marked any).
-async function Story() {
-  const empty = { products: [], page: 1, pages: 0, total: 0 };
-  const featured = await getData<ProductList>("/api/products?featured=true&limit=1", empty);
-  const latest = featured.products.length ? featured : await getData<ProductList>("/api/products?limit=1&sort=newest", empty);
-  const product = latest.products[0];
-  const image = product?.images?.[0]?.url;
+async function HomeSections() {
+  const [categories, featured, latest, deals] = await Promise.all([
+    getData<Category[]>("/api/categories", []),
+    getData<ProductList>("/api/products?featured=true&limit=10", EMPTY),
+    getData<ProductList>("/api/products?sort=newest&limit=10", EMPTY),
+    getData<ProductList>("/api/products?sort=rating&limit=24", EMPTY),
+  ]);
+
+  // Featured = products marked "featured" in the admin panel (falls back to top rated)
+  const picks = featured.products.length ? featured.products : deals.products.slice(0, 10);
+  // "The LUNOVRA edit": four discounted pieces from different categories
+  const edit = pickEdit(deals.products.length ? deals.products : latest.products);
+  // Newest products that are not already in the featured row
+  const pickIds = new Set(picks.map((p) => p._id));
+  const arrivals = latest.products.filter((p) => !pickIds.has(p._id)).slice(0, 10);
+  const tiles = categories.map((c) => ({ ...c, image: COLLECTIONS.find((x) => x.slug === c.slug)?.image }));
+
+  if (!categories.length && !latest.products.length) {
+    return (
+      <section className="lv-section lv-wrap lv-center">
+        <p className="lv-muted">No products yet. Start the backend and add products in the admin panel.</p>
+      </section>
+    );
+  }
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      <div className={`grid overflow-hidden rounded-[2rem] bg-ink text-ivory ${image ? "md:grid-cols-2" : ""}`}>
-        {image && (
-          <Link href={`/product/${product.slug || product._id}`} className="block">
-            <img src={image} alt={product.name} className="w-full h-72 md:h-full object-cover" />
-          </Link>
-        )}
-        <div className="p-10 md:p-14 flex flex-col justify-center">
-          <p className="eyebrow !text-brass-300 mb-4">Minimal form. Reliable support.</p>
-          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight">
-            A refined, <span className="italic text-brass-300">gallery-inspired</span> presence.
-          </h2>
-          <p className="text-ivory/70 mt-5 leading-relaxed font-light">
-            LUNOVRA pieces bring a clean, modern look to plates, frames, books, candles and everyday kitchen essentials —
-            for homes, studios, retail displays and gifting.
-          </p>
-          <div className="grid grid-cols-2 gap-5 mt-8 text-sm">
-            {[
-              ["Premium metal", "Strong construction for confident display"],
-              ["Versatile use", "Plates, frames, books, art & décor"],
-              ["Modern finish", "Minimal silhouettes in timeless black & gold"],
-              ["Dealer ready", "For home, retail & export presentation"],
-            ].map(([title, text]) => (
-              <div key={title}>
-                <p className="text-brass-300 uppercase tracking-[0.15em] text-xs font-medium">{title}</p>
-                <p className="text-ivory/65 mt-1">{text}</p>
-              </div>
+    <>
+      {tiles.length > 0 && (
+        <section className="lv-section lv-wrap">
+          <Heading eyebrow="Explore" title="Shop by Collection" />
+          <div className="lv-tiles">
+            {tiles.slice(0, 10).map((c) => (
+              <Link key={c._id} href={categoryHref(c)} className="lv-tile">
+                <div className="lv-tile-media"><img src={c.image || PLACEHOLDER_IMG} alt="" loading="lazy" /></div>
+                <span>{c.name} <Arrow /></span>
+              </Link>
             ))}
           </div>
-          <Link href="/about" className="mt-9 inline-flex items-center gap-2 text-brass-300 hover:text-ivory w-fit">
-            Our story <Icon name="arrow" className="w-4 h-4" />
-          </Link>
-        </div>
+        </section>
+      )}
+
+      {edit.length > 0 && (
+        <section className="lv-section lv-band">
+          <div className="lv-wrap">
+            <Heading eyebrow="The LUNOVRA edit" title="Beautiful spaces, beautiful details" desc="Handpicked pieces at special prices." />
+            <div className="lv-action-grid">
+              {edit.map((p) => (
+                <article key={p._id} className="lv-action-card">
+                  <Link href={productHref(p)} className="lv-action-media">
+                    {discountPercent(p) > 0 && <span className="lv-badge">{discountPercent(p)}% OFF</span>}
+                    <img src={p.images?.[0]?.url || PLACEHOLDER_IMG} alt={p.name} loading="lazy" />
+                  </Link>
+                  <Link href={productHref(p)} className="lv-action-title">{p.name}</Link>
+                  <p className="lv-price">
+                    <span className="lv-now">{formatPrice(p.price)}</span>
+                    {discountPercent(p) > 0 && <s>{formatPrice(p.oldPrice!)}</s>}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {picks.length > 0 && (
+        <section className="lv-section lv-wrap">
+          <Heading eyebrow="Handpicked for you" title="Featured Products" />
+          <Carousel label="Featured products">
+            {picks.map((p) => <ProductCard key={p._id} product={p} />)}
+          </Carousel>
+          <div className="lv-view-all">
+            <Link href="/products" className="lv-btn lv-btn-ghost">Explore our collection <Arrow /></Link>
+          </div>
+        </section>
+      )}
+
+      <Editorial categories={categories} />
+
+      {arrivals.length > 0 && (
+        <section className="lv-section lv-wrap">
+          <Heading eyebrow="Just landed" title="New Arrivals" />
+          <Carousel label="New arrivals">
+            {arrivals.map((p) => <ProductCard key={p._id} product={p} />)}
+          </Carousel>
+          <div className="lv-view-all">
+            <Link href="/products?sort=newest" className="lv-btn lv-btn-ghost">View all new arrivals <Arrow /></Link>
+          </div>
+        </section>
+      )}
+
+      {tiles.length > 0 && (
+        <section className="lv-section lv-band">
+          <div className="lv-wrap">
+            <Heading eyebrow="Keep exploring" title="Find your favourite corner" />
+            <div className="lv-explore">
+              {exploreCards(tiles).map((c) => (
+                <Link key={c._id} href={categoryHref(c)} className="lv-explore-card">
+                  <img src={c.image || PLACEHOLDER_IMG} alt="" loading="lazy" />
+                  <span>{c.name} <Arrow /></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+// Editorial banner: links to "Candle Holders" if that category exists
+function Editorial({ categories }: { categories: Category[] }) {
+  const target = categories.find((c) => c.slug === "candle-holders") || categories[0];
+  return (
+    <section className="lv-editorial">
+      <div className="lv-editorial-image" style={{ backgroundImage: "url(/catalog/story.jpg)" }} role="img" aria-label="LUNOVRA candle holders on a styled table" />
+      <div className="lv-editorial-content">
+        <span className="lv-eyebrow">The art of living</span>
+        <h2>Small details. <em>Beautiful difference.</em></h2>
+        <p>Warm metal finishes, soft candlelight and pieces made to be noticed — crafted in Moradabad for homes, cafés and gifting.</p>
+        <Link href={target ? categoryHref(target) : "/products"} className="lv-btn">
+          Explore {target?.name || "the collection"} <Arrow />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function Heading({ eyebrow, title, desc }: { eyebrow: string; title: string; desc?: string }) {
+  return (
+    <div className="lv-heading">
+      <span className="lv-eyebrow">{eyebrow}</span>
+      <h2 className="lv-title">{title}</h2>
+      {desc && <p className="lv-heading-desc">{desc}</p>}
+    </div>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
+      <path d="M4 10 10 4M5 4h5v5" />
+    </svg>
+  );
+}
+
+function pickEdit(products: Product[]) {
+  const sorted = [...products].sort((a, b) => discountPercent(b) - discountPercent(a));
+  const seen = new Set<string>();
+  const out: Product[] = [];
+  for (const p of sorted) {
+    const cat = p.category?._id || p._id;
+    if (seen.has(cat)) continue;
+    seen.add(cat);
+    out.push(p);
+    if (out.length === 4) return out;
+  }
+  for (const p of sorted) if (out.length < 4 && !out.includes(p)) out.push(p);
+  return out;
+}
+
+// Four categories for the last section (the ones not shown first in the tiles, if there are enough)
+function exploreCards<T extends Category & { image?: string }>(tiles: T[]) {
+  return tiles.length >= 8 ? tiles.slice(-4) : [...tiles].reverse().slice(0, 4);
+}
+
+function SectionSkeleton() {
+  return (
+    <section className="lv-section lv-wrap">
+      <div className="lv-heading"><div className="h-10 w-72 mx-auto bg-sand animate-pulse" /></div>
+      <div className="lv-tiles">
+        {Array.from({ length: 5 }).map((_, i) => <div key={i} className="lv-tile-media animate-pulse" />)}
       </div>
     </section>
   );

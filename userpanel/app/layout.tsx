@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./store.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Cormorant_Garamond, Jost } from "next/font/google";
