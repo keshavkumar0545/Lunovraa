@@ -18,10 +18,10 @@ const userResponse = (user) => ({
 
 // POST /api/auth/register
 export const register = async (req, res) => {
-  const name = (req.body.name || "").trim();
-  const email = (req.body.email || "").trim().toLowerCase();
-  const phone = (req.body.phone || "").trim();
-  const password = req.body.password || "";
+  const name = String(req.body.name || "").trim().slice(0, 80);
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const phone = String(req.body.phone || "").trim();
+  const password = String(req.body.password || "");
 
   // Check every field before saving
   const errors = {};
@@ -49,8 +49,8 @@ export const register = async (req, res) => {
 
 // POST /api/auth/login
 export const login = async (req, res) => {
-  const email = (req.body.email || "").trim().toLowerCase();
-  const { password } = req.body;
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const password = typeof req.body.password === "string" ? req.body.password : "";
   if (!email || !password) {
     return res.status(400).json({ message: "Email and password are required" });
   }
@@ -70,13 +70,26 @@ export const getMe = async (req, res) => {
 export const updateMe = async (req, res) => {
   const user = await User.findById(req.user._id);
   const { name, phone, password, addresses } = req.body;
-  if (name) user.name = name.trim();
+  if (name) user.name = String(name).trim().slice(0, 80);
   if (phone) {
     if (!PHONE_RE.test(phone)) return res.status(400).json({ message: "Invalid mobile number" });
     user.phone = phone;
   }
-  if (addresses) user.addresses = addresses;
-  if (password) user.password = password;
+  if (addresses) {
+    if (!Array.isArray(addresses) || addresses.length > 10) return res.status(400).json({ message: "Invalid addresses" });
+    user.addresses = addresses;
+  }
+  if (password) {
+    // Someone using a stolen login can't lock the owner out without knowing the current password
+    if (!req.body.currentPassword || !(await user.matchPassword(String(req.body.currentPassword)))) {
+      return res.status(400).json({ message: "Current password is wrong" });
+    }
+    const pw = String(password);
+    if (pw.length < 6 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) {
+      return res.status(400).json({ message: "Password must be at least 6 characters with letters and numbers" });
+    }
+    user.password = pw;
+  }
   await user.save();
   res.json(userResponse(user));
 };

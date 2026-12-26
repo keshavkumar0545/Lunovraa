@@ -9,22 +9,24 @@ const makeSlug = (text) =>
 // GET /api/products?category=lighting&search=lamp&featured=true&sort=price_asc&page=1&limit=12
 export const getProducts = async (req, res) => {
   const { category, search, featured, minPrice, maxPrice, sort } = req.query;
-  const page = Number(req.query.page) || 1;
-  const limit = Number(req.query.limit) || 12;
+  // Keep page and limit in a safe range (a huge limit would make the server dump everything at once)
+  const page = Math.max(1, Math.floor(Number(req.query.page)) || 1);
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(req.query.limit)) || 12));
 
   const filter = { isActive: true };
 
   if (category) {
-    const cat = await Category.findOne({ slug: category });
+    const cat = await Category.findOne({ slug: String(category) });
     if (!cat) return res.json({ products: [], page, pages: 0, total: 0 });
     filter.category = cat._id;
   }
-  if (search) filter.name = { $regex: search, $options: "i" };
+  // Search text is matched literally (special characters can't be used to slow the database down)
+  if (search) filter.name = { $regex: String(search).slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
   if (featured === "true") filter.isFeatured = true;
   if (minPrice || maxPrice) {
     filter.price = {};
-    if (minPrice) filter.price.$gte = Number(minPrice);
-    if (maxPrice) filter.price.$lte = Number(maxPrice);
+    if (minPrice && Number.isFinite(Number(minPrice))) filter.price.$gte = Number(minPrice);
+    if (maxPrice && Number.isFinite(Number(maxPrice))) filter.price.$lte = Number(maxPrice);
   }
 
   const sortOptions = {
@@ -49,7 +51,8 @@ export const getProduct = async (req, res) => {
   const { idOrSlug } = req.params;
   const query = idOrSlug.match(/^[0-9a-fA-F]{24}$/) ? { _id: idOrSlug } : { slug: idOrSlug };
   const product = await Product.findOne(query).populate("category", "name slug");
-  if (!product) return res.status(404).json({ message: "Product not found" });
+  // A hidden product is not shown to customers
+  if (!product || product.isActive === false) return res.status(404).json({ message: "Product not found" });
   res.json(product);
 };
 

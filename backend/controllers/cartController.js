@@ -14,16 +14,18 @@ export const getCart = async (req, res) => {
 
 // POST /api/cart   { productId, qty }
 export const addToCart = async (req, res) => {
-  const { productId, qty = 1 } = req.body;
-  const product = await Product.findById(productId);
-  if (!product) return res.status(404).json({ message: "Product not found" });
+  const productId = String(req.body.productId || "");
+  const qty = Math.floor(Number(req.body.qty ?? 1));
+  if (!(qty >= 1 && qty <= 20)) return res.status(400).json({ message: "Invalid quantity" });
+  const product = await Product.findById(productId).catch(() => null);
+  if (!product || product.isActive === false) return res.status(404).json({ message: "Product not found" });
   if (product.stock < qty) return res.status(400).json({ message: "Not enough stock" });
 
   let cart = await Cart.findOne({ user: req.user._id });
   if (!cart) cart = new Cart({ user: req.user._id, items: [] });
 
   const item = cart.items.find((i) => i.product.toString() === productId);
-  if (item) item.qty += Number(qty);
+  if (item) item.qty = Math.min(20, item.qty + qty);
   else cart.items.push({ product: productId, qty });
 
   await cart.save();
@@ -36,7 +38,9 @@ export const updateCartItem = async (req, res) => {
   const item = cart?.items.find((i) => i.product.toString() === req.params.productId);
   if (!item) return res.status(404).json({ message: "Item not in cart" });
 
-  item.qty = Math.max(1, Number(req.body.qty));
+  const qty = Math.floor(Number(req.body.qty));
+  if (!(qty >= 1 && qty <= 20)) return res.status(400).json({ message: "Invalid quantity" });
+  item.qty = qty;
   await cart.save();
   res.json(await getPopulatedCart(req.user._id));
 };
