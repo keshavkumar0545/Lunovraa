@@ -29,6 +29,26 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
     setTimeout(() => setNotice(""), 3000);
   };
 
+  const [busyId, setBusyId] = useState("");
+
+  // Upload a new photo (file) or go back to the website's default photo (null)
+  const setPhoto = async (c: Category, file: File | null) => {
+    if (!file && !confirm(`Remove the photo of "${c.name}"? The website's default photo will be used again.`)) return;
+    setError("");
+    setBusyId(c._id);
+    try {
+      const fd = new FormData();
+      if (file) fd.append("image", file);
+      await adminApi(`/api/categories/${c._id}/image`, { method: "PUT", body: fd });
+      flash(file ? `Photo of "${c.name}" updated` : `Photo of "${c.name}" removed`);
+      setReloadKey((k) => k + 1);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update the photo");
+    } finally {
+      setBusyId("");
+    }
+  };
+
   const remove = async (c: Category) => {
     if (!confirm(`Delete the category "${c.name}"?`)) return;
     setError("");
@@ -51,7 +71,7 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
 
       <p className="flex gap-2 text-sm text-stone-600 bg-indigo-50/60 border border-indigo-100 rounded-xl px-4 py-3">
         <Icon name="info" className="w-4 h-4 mt-0.5 text-indigo-600" />
-        <span>A category appears on the website (home page, menu and shop filters) only when it has at least one product. Its photo is the one you upload here, otherwise the first product&apos;s photo.</span>
+        <span>A category appears on the website (home page, menu and shop filters) only when it has at least one product. Use &quot;Change photo&quot; to pick its photo; without one the website uses its default collection photo or the first product&apos;s photo.</span>
       </p>
 
       {notice && <p className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg px-4 py-2 text-sm">✓ {notice}</p>}
@@ -82,6 +102,25 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
               <button onClick={() => remove(c)} title="Delete category" className="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50">
                 <Icon name="trash" className="w-4 h-4" />
               </button>
+            </div>
+            <div className="px-4 pb-4 flex items-center gap-3 text-sm">
+              <label className={`inline-flex items-center gap-1.5 font-medium text-indigo-700 hover:text-indigo-900 cursor-pointer ${busyId === c._id ? "opacity-50 pointer-events-none" : ""}`}>
+                <Icon name="edit" className="w-4 h-4" />
+                {busyId === c._id ? "Uploading..." : "Change photo"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) setPhoto(c, file);
+                  }}
+                />
+              </label>
+              {c.image?.url && busyId !== c._id && (
+                <button onClick={() => setPhoto(c, null)} className="text-stone-500 hover:text-rose-600">Use default</button>
+              )}
             </div>
           </Card>
         ))}

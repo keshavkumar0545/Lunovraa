@@ -39,3 +39,17 @@ export const deleteCategory = async (req, res) => {
   await category.deleteOne();
   res.json({ message: "Category deleted" });
 };
+// PUT /api/categories/:id/image  (admin)
+// With a photo: it becomes the category's photo on the website.
+// Without one: the photo is removed and the website's default photo is used again.
+export const updateCategoryImage = async (req, res) => {
+  const category = await Category.findById(req.params.id);
+  if (!category) return res.status(404).json({ message: "Category not found" });
+
+  const oldImage = category.image?.public_id;
+  category.image = req.file ? await uploadToCloudinary(req.file.buffer, "decornest/categories") : undefined;
+  await category.save();
+  // Remove the old photo from Cloudinary only after the new one is saved
+  if (oldImage) await deleteFromCloudinary(oldImage).catch(() => {});
+  res.json(category);
+};
