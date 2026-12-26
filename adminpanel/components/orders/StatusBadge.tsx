@@ -1,25 +1,32 @@
 import { OrderStatus, PaymentStatus } from "@/lib/api";
 
 const orderColors: Record<OrderStatus, string> = {
-  Pending: "bg-yellow-100 text-yellow-800",
-  Confirmed: "bg-blue-100 text-blue-800",
-  Shipped: "bg-indigo-100 text-indigo-800",
-  "Out for Delivery": "bg-purple-100 text-purple-800",
-  Delivered: "bg-emerald-100 text-emerald-800",
-  Cancelled: "bg-stone-200 text-stone-600",
+  Pending: "bg-amber-50 text-amber-700 ring-amber-600/20",
+  Confirmed: "bg-sky-50 text-sky-700 ring-sky-600/20",
+  Shipped: "bg-indigo-50 text-indigo-700 ring-indigo-600/20",
+  "Out for Delivery": "bg-violet-50 text-violet-700 ring-violet-600/20",
+  Delivered: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  Cancelled: "bg-stone-100 text-stone-600 ring-stone-500/20",
 };
 
 const paymentColors: Record<PaymentStatus, string> = {
-  Pending: "bg-yellow-100 text-yellow-800",
-  Paid: "bg-emerald-100 text-emerald-800",
-  Failed: "bg-rose-100 text-rose-700",
-  Refunded: "bg-stone-200 text-stone-600",
+  Pending: "bg-amber-50 text-amber-700 ring-amber-600/20",
+  Paid: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  Failed: "bg-rose-50 text-rose-700 ring-rose-600/20",
+  Refunded: "bg-stone-100 text-stone-600 ring-stone-500/20",
 };
 
+const base = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ring-1 ring-inset whitespace-nowrap";
+
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
-  return <span className={`px-3 py-1 rounded-full text-xs font-semibold ${orderColors[status]}`}>{status}</span>;
+  return (
+    <span className={`${base} ${orderColors[status]}`}>
+      <span className="w-1.5 h-1.5 rounded-full bg-current" />
+      {status}
+    </span>
+  );
 }
 
 export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
-  return <span className={`px-3 py-1 rounded-full text-xs font-semibold ${paymentColors[status]}`}>Payment: {status}</span>;
+  return <span className={`${base} ${paymentColors[status]}`}>{status === "Paid" ? "✓ Paid" : status}</span>;
 }

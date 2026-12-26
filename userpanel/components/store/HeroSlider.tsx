@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export type Slide = { title: string; text: string; cta: string; href: string; image: string; tone: string };
+// image = wide photo for computers, mobileImage = tall photo for phones
+export type Slide = { title: string; text: string; cta: string; href: string; image: string; mobileImage: string; alt: string };
 
 // Full-width hero that changes every 6 seconds (same look as the LUNOVRA demo)
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
@@ -20,10 +21,19 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         <div
           key={s.title}
           className={`lv-slide ${i === active ? "lv-active" : ""}`}
-          style={{ background: s.tone }}
           aria-hidden={i !== active}
         >
-          <img className="lv-slide-photo" src={s.image} alt="" />
+          <picture>
+            <source media="(max-width: 700px)" srcSet={s.mobileImage} />
+            <img
+              className="lv-slide-photo"
+              src={s.image}
+              alt={s.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          </picture>
           <div className="lv-slide-inner">
             {i === 0 ? <h1>{s.title}</h1> : <h2 className="lv-slide-h">{s.title}</h2>}
             <p>{s.text}</p>

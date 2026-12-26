@@ -27,6 +27,19 @@ export type Address = { fullName: string; phone: string; street: string; city: s
 
 export type OrderStatus = "Pending" | "Confirmed" | "Shipped" | "Out for Delivery" | "Delivered" | "Cancelled";
 export type PaymentStatus = "Pending" | "Paid" | "Failed" | "Refunded";
+export type RequestKind = "Cancel" | "Return";
+export type RequestStatus = "Pending" | "Processing" | "Approved" | "Rejected";
+// A customer's cancellation or return request, waiting for the admin's decision
+export type OrderRequest = {
+  kind: RequestKind;
+  status: RequestStatus;
+  reason: string;
+  details?: string;
+  requestedAt: string;
+  decidedAt?: string;
+  adminNote?: string;
+  refundAmount?: number;
+};
 
 export type Order = {
   _id: string;
@@ -42,6 +55,7 @@ export type Order = {
   payment?: { gatewayOrderId?: string; paymentId?: string; mode?: string; vpa?: string; error?: string; paidAt?: string; refundId?: string; refundedAt?: string };
   status: OrderStatus;
   statusHistory: { status: string; note?: string; date: string }[];
+  request?: OrderRequest;
   createdAt: string;
   emailSent?: boolean; // only in the reply after an admin update
 };
@@ -67,6 +81,7 @@ export type DashboardStats = {
   orders: { total: number; today: number; paid: number; byStatus: Record<OrderStatus, number> };
   customers: { total: number; last30Days: number };
   products: { total: number; lowStock: number; outOfStock: number };
+  openRequests?: number; // cancel / return requests waiting for approval
   last7Days: { date: string; revenue: number; orders: number }[];
   lowStockProducts: { _id: string; name: string; stock: number; price: number; image?: string }[];
   recentOrders: Order[];

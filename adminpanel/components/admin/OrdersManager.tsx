@@ -239,6 +239,17 @@ function OrderDrawer({ order, onClose, onUpdated }: { order: Order; onClose: () 
       title={<span className="flex flex-wrap items-center gap-2">Order {shortId(order._id)} <OrderStatusBadge status={order.status} /> <PaymentStatusBadge status={order.paymentStatus} /></span>}
       subtitle={`Placed on ${formatDate(order.createdAt)}`}
     >
+      {/* Customer asked to cancel / return */}
+      {order.request && ["Pending", "Processing"].includes(order.request.status) && (
+        <div className="mb-5 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <Icon name="undo" className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>
+            <b>The customer asked to {order.request.kind === "Return" ? "return" : "cancel"} this order</b> · “{order.request.reason}”.
+            Approve or reject it in <b>Returns &amp; Cancels</b> in the menu.
+          </p>
+        </div>
+      )}
+
       {/* Update status */}
       <Section title="Update order">
         {order.status === "Cancelled" ? (

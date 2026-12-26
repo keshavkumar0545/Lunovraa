@@ -9,31 +9,34 @@ import { COLLECTIONS } from "@/lib/site";
 
 const EMPTY: ProductList = { products: [], page: 1, pages: 0, total: 0 };
 
-// Hero slides use the LUNOVRA catalog photos in /public/catalog
+// Hero photos are in /public/hero (Unsplash licence: free for commercial use)
 const SLIDES: Slide[] = [
   {
     title: "Elegant display. Timeless spaces.",
-    text: "Handcrafted metal décor from Moradabad — display stands, candle holders and pendant lights, delivered free across India.",
+    text: "Handcrafted metal décor from Moradabad — candle holders, display stands and pendant lights, delivered free across India.",
     cta: "Shop the collection",
     href: "/products",
-    image: "/catalog/hero-candles.jpg",
-    tone: "linear-gradient(110deg, #3a2f26 0%, #6b5541 55%, #b49a7d 100%)",
+    image: "/hero/candle-desktop.jpg",
+    mobileImage: "/hero/candle-mobile.jpg",
+    alt: "A glowing candle on a soft rug with fairy lights",
   },
   {
     title: "Light that sets the mood",
     text: "Contemporary, industrial and vintage pendant lights for dining tables, cafés and cosy corners.",
     cta: "Shop pendant lights",
     href: "/products?category=pendant-lights",
-    image: "/catalog/hero-pendant.jpg",
-    tone: "linear-gradient(110deg, #2e2924 0%, #5a4d40 55%, #a39079 100%)",
+    image: "/hero/pendant-desktop.jpg",
+    mobileImage: "/hero/pendant-mobile.jpg",
+    alt: "Brushed gold pendant lights hanging at different heights",
   },
   {
     title: "A beautiful, tidy kitchen",
     text: "Mug trees, coffee and napkin holders and fruit baskets that keep your counter neat and stylish.",
     cta: "Shop kitchen & storage",
-    href: "/products?category=mug-holders",
-    image: "/catalog/hero-mugtree.jpg",
-    tone: "linear-gradient(110deg, #33291f 0%, #6a5641 55%, #bca487 100%)",
+    href: "/products?category=kitchen-organizers",
+    image: "/hero/kitchen-desktop.jpg",
+    mobileImage: "/hero/kitchen-mobile.jpg",
+    alt: "A bright modern kitchen counter with lemons and cookware",
   },
 ];
 

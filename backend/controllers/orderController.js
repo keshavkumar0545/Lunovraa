@@ -2,7 +2,7 @@ import Order, { ORDER_STATUSES, PAYMENT_STATUSES } from "../models/Order.js";
 import Product from "../models/Product.js";
 import User from "../models/User.js";
 import { sendCustomOrderEmail, sendOrderStatusEmail, sendPaymentEmail } from "../utils/orderEmails.js";
-import { gatewayError, refundOrder } from "../utils/razorpay.js";
+import { gatewayError, refundOrder, refundPayment } from "../utils/razorpay.js";
 
 // New orders are created only after a successful Razorpay payment (see paymentController.js)
 
@@ -30,26 +30,173 @@ export const getOrder = async (req, res) => {
   res.json(order);
 };
 
-// PUT /api/orders/:id/cancel   (customer)  – allowed until the order is shipped; paid orders are refunded
-export const cancelOrder = async (req, res) => {
+const DAY = 24 * 60 * 60 * 1000;
+const RETURN_DAYS = Number(process.env.RETURN_DAYS) || 7; // same as the shop's refund policy
+const OPEN_REQUEST = ["Pending", "Processing"];
+const KIND_TEXT = { Cancel: "cancellation", Return: "return" };
+
+// When the order was delivered (from its history)
+const deliveredAt = (order) => [...order.statusHistory].reverse().find((h) => h.status === "Delivered")?.date || null;
+
+// POST /api/orders/:id/request   (customer)   { kind: "Cancel" | "Return", reason, details? }
+// The customer asks to cancel (before shipping) or return (after delivery). The admin approves or rejects it.
+export const requestOrderChange = async (req, res) => {
+  const kind = req.body?.kind;
+  const reason = String(req.body?.reason || "").trim().slice(0, 100);
+  const details = String(req.body?.details || "").trim().slice(0, 500);
+  if (!["Cancel", "Return"].includes(kind)) return res.status(400).json({ message: "Invalid request" });
+  if (!reason) return res.status(400).json({ message: "Please choose a reason" });
+
   const order = await Order.findOne({ _id: req.params.id, user: req.user._id }).catch(() => null);
   if (!order) return res.status(404).json({ message: "Order not found" });
-  if (!["Pending", "Confirmed"].includes(order.status)) {
-    return res.status(400).json({ message: "This order is already shipped and can't be cancelled now" });
+
+  if (OPEN_REQUEST.includes(order.request?.status)) {
+    return res.status(400).json({ message: `You have already asked for a ${KIND_TEXT[order.request.kind]}. We'll update you soon.` });
   }
+  if (order.request?.status === "Approved") return res.status(400).json({ message: "A request for this order was already approved" });
+  if (order.status === "Cancelled") return res.status(400).json({ message: "This order is already cancelled" });
+
+  if (kind === "Cancel" && !["Pending", "Confirmed"].includes(order.status)) {
+    return res.status(400).json({ message: "This order is already shipped, so it can't be cancelled. You can ask for a return after delivery." });
+  }
+  if (kind === "Return") {
+    if (order.status !== "Delivered") return res.status(400).json({ message: "You can ask for a return once the order is delivered" });
+    const delivered = deliveredAt(order);
+    if (delivered && Date.now() - new Date(delivered).getTime() > RETURN_DAYS * DAY) {
+      return res.status(400).json({ message: `Returns are accepted within ${RETURN_DAYS} days of delivery` });
+    }
+  }
+
+  order.request = { kind, status: "Pending", reason, details, requestedAt: new Date() };
+  order.statusHistory.push({ status: order.status, note: `${kind === "Cancel" ? "Cancellation" : "Return"} requested · ${reason}`, date: new Date() });
+  await order.save();
+
+  sendCustomOrderEmail(
+    order,
+    req.user,
+    `We received your ${KIND_TEXT[kind]} request`,
+    `We have received your request to ${kind === "Cancel" ? "cancel" : "return"} this order (reason: ${reason}). Our team will review it and email you soon.${
+      order.paymentStatus === "Paid" ? " If it is approved, your refund is sent back to your original payment method." : ""
+    }`
+  );
+  res.json(order);
+};
+
+// PUT /api/orders/:id/cancel   (customer)  – kept for older app versions: now creates a cancellation request
+export const cancelOrder = (req, res) =>
+  requestOrderChange({ params: req.params, user: req.user, body: { kind: "Cancel", reason: req.body?.reason || "Changed my mind", details: req.body?.details } }, res);
+
+// GET /api/orders/requests?status=Pending   (admin)   cancellation & return requests
+export const getRequests = async (req, res) => {
+  const wanted = String(req.query.status || "Pending");
+  const filter =
+    wanted === "All" ? { "request.status": { $exists: true } }
+    : wanted === "Pending" ? { "request.status": { $in: OPEN_REQUEST } }
+    : ["Approved", "Rejected"].includes(wanted) ? { "request.status": wanted }
+    : null;
+  if (!filter) return res.status(400).json({ message: "Invalid status" });
+
+  const [orders, pending, approved, rejected] = await Promise.all([
+    Order.find(filter).populate("user", "name email phone").sort({ "request.requestedAt": -1 }).limit(200),
+    Order.countDocuments({ "request.status": { $in: OPEN_REQUEST } }),
+    Order.countDocuments({ "request.status": "Approved" }),
+    Order.countDocuments({ "request.status": "Rejected" }),
+  ]);
+  res.json({ orders, counts: { Pending: pending, Approved: approved, Rejected: rejected, All: pending + approved + rejected } });
+};
+
+// PUT /api/orders/:id/request   (admin)   { action: "approve" | "reject", note?, amount?, restock? }
+// Approving refunds the customer through Razorpay (full amount unless a smaller amount is given).
+export const decideRequest = async (req, res) => {
+  const action = req.body?.action;
+  const note = String(req.body?.note || "").trim().slice(0, 300);
+  if (!["approve", "reject"].includes(action)) return res.status(400).json({ message: "Invalid action" });
+  if (action === "reject" && !note) return res.status(400).json({ message: "Please write a reason for the customer" });
+
+  // Lock the request so it can't be approved twice (two admins, double click) → no double refunds
+  const order = await Order.findOneAndUpdate(
+    { _id: req.params.id, "request.status": "Pending" },
+    { $set: { "request.status": "Processing" } },
+    { returnDocument: "after" }
+  )
+    .populate("user", "name email phone")
+    .catch(() => null);
+  if (!order) {
+    const exists = await Order.exists({ _id: req.params.id }).catch(() => null);
+    return res.status(exists ? 409 : 404).json({ message: exists ? "This request was already handled. Refresh the page." : "Order not found" });
+  }
+  const unlock = () => Order.updateOne({ _id: order._id, "request.status": "Processing" }, { $set: { "request.status": "Pending" } });
+  const kind = order.request.kind;
 
   try {
-    await refundOrder(order, "Cancelled by customer");
+    if (action === "reject") {
+      order.request.status = "Rejected";
+      order.statusHistory.push({ status: order.status, note: `${kind === "Cancel" ? "Cancellation" : "Return"} request declined · ${note}`, date: new Date() });
+    } else {
+      if (kind === "Cancel" && !["Pending", "Confirmed"].includes(order.status)) {
+        await unlock();
+        return res.status(400).json({ message: "This order is already shipped, so it can't be cancelled. Reject the request or wait for a return request." });
+      }
+
+      // Refund amount: full order total unless the admin gives a smaller amount
+      const amount = req.body.amount === undefined || req.body.amount === null || req.body.amount === "" ? order.totalPrice : Math.round(Number(req.body.amount) * 100) / 100;
+      if (!(amount > 0 && amount <= order.totalPrice)) {
+        await unlock();
+        return res.status(400).json({ message: `Refund amount must be between ₹1 and ₹${order.totalPrice}` });
+      }
+
+      let refundNote = "";
+      if (order.paymentStatus === "Paid" && order.payment?.paymentId) {
+        const refund = await refundPayment(order.payment.paymentId, amount, {
+          orderId: order._id.toString(),
+          reason: `${kind} approved${note ? `: ${note}` : ""}`.slice(0, 200),
+        });
+        order.paymentStatus = "Refunded";
+        order.set("payment.refundId", refund.id);
+        order.set("payment.refundedAt", new Date());
+        order.request.refundAmount = amount;
+        refundNote = `Refund of ₹${amount.toLocaleString("en-IN")} started`;
+      } else if (order.paymentStatus === "Paid") {
+        // Old Cash on Delivery order: there is no online payment to refund
+        order.paymentStatus = "Refunded";
+        order.set("payment.refundedAt", new Date());
+        order.request.refundAmount = amount;
+        refundNote = `Refund of ₹${amount.toLocaleString("en-IN")} to be paid manually (Cash on Delivery order)`;
+      }
+
+      const historyNote = [kind === "Cancel" ? "Cancellation approved" : "Return approved", refundNote, note].filter(Boolean).join(" · ");
+      if (kind === "Cancel") {
+        addStatus(order, "Cancelled", historyNote);
+        await restoreStock(order);
+      } else {
+        order.statusHistory.push({ status: "Returned", note: historyNote, date: new Date() });
+        if (req.body.restock !== false) await restoreStock(order);
+      }
+      order.request.status = "Approved";
+    }
+
+    order.request.decidedAt = new Date();
+    order.request.adminNote = note;
+    await order.save();
   } catch (err) {
-    console.error("❌ Refund failed:", gatewayError(err));
-    return res.status(502).json({ message: "Could not cancel right now. Please try again or contact support." });
+    await unlock();
+    console.error("❌ Request approval failed:", gatewayError(err));
+    return res.status(502).json({ message: `Refund failed, nothing was changed: ${gatewayError(err)}` });
   }
 
-  addStatus(order, "Cancelled", order.paymentStatus === "Refunded" ? "Cancelled by customer · refund started" : "Cancelled by customer");
-  await order.save();
-  await restoreStock(order);
-  sendOrderStatusEmail(order, req.user);
-  res.json(order);
+  // Tell the customer
+  const what = KIND_TEXT[kind];
+  const message =
+    order.request.status === "Rejected"
+      ? `We're sorry, we could not approve your ${what} request. Reason: ${note}. If you have questions, just reply to this email.`
+      : `Your ${what} request is approved.${
+          order.request.refundAmount
+            ? ` A refund of ₹${order.request.refundAmount.toLocaleString("en-IN")} has been started to your original payment method. It usually reaches your account in 5–7 business days.`
+            : ""
+        }${note ? ` Note from our team: ${note}` : ""}`;
+  const emailSent = await sendCustomOrderEmail(order, order.user, `Your ${what} request is ${order.request.status === "Rejected" ? "declined" : "approved"}`, message);
+
+  res.json({ ...order.toObject(), emailSent });
 };
 
 // GET /api/orders?status=Confirmed&search=   (admin)
@@ -75,7 +222,7 @@ export const getOrderStats = async (req, res) => {
       (r) => r[0] || { total: 0, count: 0 }
     );
 
-  const [allPaid, todayPaid, monthPaid, byStatus, daily, totalOrders, todayOrders, customers, newCustomers, products, lowStock, outOfStock, lowStockProducts, recentOrders] =
+  const [allPaid, todayPaid, monthPaid, byStatus, daily, totalOrders, todayOrders, customers, newCustomers, products, lowStock, outOfStock, lowStockProducts, recentOrders, openRequests] =
     await Promise.all([
       sum(paid),
       sum({ ...paid, createdAt: { $gte: today } }),
@@ -91,6 +238,7 @@ export const getOrderStats = async (req, res) => {
       Product.countDocuments({ stock: { $lte: 0 } }),
       Product.find({ stock: { $lte: 5 } }).select("name stock images price").sort({ stock: 1 }).limit(6).lean(),
       Order.find().populate("user", "name email").sort({ createdAt: -1 }).limit(6),
+      Order.countDocuments({ "request.status": { $in: OPEN_REQUEST } }),
     ]);
 
   // Last 7 days, including days without sales
@@ -116,6 +264,7 @@ export const getOrderStats = async (req, res) => {
     },
     customers: { total: customers, last30Days: newCustomers },
     products: { total: products, lowStock, outOfStock },
+    openRequests, // cancel / return requests waiting for the admin
     last7Days,
     lowStockProducts: lowStockProducts.map((p) => ({ _id: p._id, name: p.name, stock: p.stock, price: p.price, image: p.images?.[0]?.url })),
     recentOrders,
@@ -147,6 +296,13 @@ export const updateOrderStatus = async (req, res) => {
       }
     }
     addStatus(order, status, status === "Cancelled" && order.paymentStatus === "Refunded" ? [note, "Full refund started"].filter(Boolean).join(" · ") : note);
+    if (status === "Cancelled" && OPEN_REQUEST.includes(order.request?.status)) {
+      // The store cancelled it directly: close the customer's open request too
+      order.request.status = "Approved";
+      order.request.decidedAt = new Date();
+      order.request.adminNote = note || "Cancelled by store";
+      if (order.paymentStatus === "Refunded") order.request.refundAmount = order.totalPrice;
+    }
     statusChanged = true;
     if (status === "Cancelled") await restoreStock(order);
     if (status === "Delivered" && order.paymentMethod === "COD") {

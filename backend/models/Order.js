@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 
 export const ORDER_STATUSES = ["Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
 export const PAYMENT_STATUSES = ["Pending", "Paid", "Failed", "Refunded"];
+export const REQUEST_KINDS = ["Cancel", "Return"];
+export const REQUEST_STATUSES = ["Pending", "Processing", "Approved", "Rejected"];
 
 const orderSchema = new mongoose.Schema(
   {
@@ -43,6 +45,19 @@ const orderSchema = new mongoose.Schema(
       refundedAt: Date,
     },
 
+    // Cancellation / return asked for by the customer. The admin approves or rejects it;
+    // approving refunds the payment through Razorpay.
+    request: {
+      kind: { type: String, enum: REQUEST_KINDS },
+      status: { type: String, enum: REQUEST_STATUSES }, // "Processing" = approval (refund) in progress
+      reason: String,
+      details: String,
+      requestedAt: Date,
+      decidedAt: Date,
+      adminNote: String,
+      refundAmount: Number,
+    },
+
     // Order tracking
     status: { type: String, enum: ORDER_STATUSES, default: "Pending" },
     statusHistory: [
@@ -58,5 +73,6 @@ const orderSchema = new mongoose.Schema(
 
 orderSchema.index({ "payment.gatewayOrderId": 1 });
 orderSchema.index({ createdAt: -1 });
+orderSchema.index({ "request.status": 1, "request.requestedAt": -1 });
 
 export default mongoose.model("Order", orderSchema);

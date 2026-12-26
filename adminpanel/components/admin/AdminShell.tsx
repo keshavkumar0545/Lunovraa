@@ -3,11 +3,12 @@ import { ReactNode, useState } from "react";
 import Icon, { IconName } from "./Icon";
 import { AdminUser } from "@/lib/adminApi";
 
-export type View = "dashboard" | "orders" | "products" | "customers" | "categories";
+export type View = "dashboard" | "orders" | "requests" | "products" | "customers" | "categories";
 
 const NAV: { id: View; label: string; icon: IconName }[] = [
   { id: "dashboard", label: "Dashboard", icon: "dashboard" },
   { id: "orders", label: "Orders", icon: "orders" },
+  { id: "requests", label: "Returns & Cancels", icon: "undo" },
   { id: "products", label: "Products", icon: "products" },
   { id: "categories", label: "Categories", icon: "categories" },
   { id: "customers", label: "Customers", icon: "customers" },

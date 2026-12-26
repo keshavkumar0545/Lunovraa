@@ -9,6 +9,7 @@ import Modal from "@/components/admin/Modal";
 import OrdersManager from "@/components/admin/OrdersManager";
 import ProductForm from "@/components/admin/ProductForm";
 import ProductsManager from "@/components/admin/ProductsManager";
+import RequestsManager from "@/components/admin/RequestsManager";
 import UsersManager from "@/components/admin/UsersManager";
 import { adminApi, AdminUser } from "@/lib/adminApi";
 import { DashboardStats } from "@/lib/api";
@@ -17,6 +18,7 @@ import { parseJSON, useStorage, writeStorage } from "@/lib/storage";
 const PAGES: Record<View, { title: string; subtitle: string }> = {
   dashboard: { title: "Dashboard Overview", subtitle: "LUNOVRA · Elegant Display. Timeless Spaces." },
   orders: { title: "Orders", subtitle: "Every order here is already paid by UPI. Update the status — the customer gets an email at each step." },
+  requests: { title: "Returns & Cancellations", subtitle: "Approve or reject what customers asked for. Approving refunds them through Razorpay." },
   products: { title: "Products", subtitle: "Edit products, update stock, hide or feature them" },
   categories: { title: "Categories", subtitle: "Group your products, e.g. Lighting or Wall Art" },
   customers: { title: "Customers", subtitle: "Everyone who registered, with their orders and addresses" },
@@ -101,7 +103,7 @@ export default function AdminPage() {
       user={user}
       view={view}
       onNavigate={navigate}
-      badges={{ orders: toShip, products: stockAlerts }}
+      badges={{ orders: toShip, requests: stats?.openRequests || 0, products: stockAlerts }}
       title={PAGES[view].title}
       subtitle={PAGES[view].subtitle}
       actions={actions}
@@ -116,6 +118,7 @@ export default function AdminPage() {
       {view === "orders" && (
         <OrdersManager key={`o${navKey}`} onChanged={refreshStats} initialStatus={target?.orderStatus} initialOpenId={target?.orderId} />
       )}
+      {view === "requests" && <RequestsManager onChanged={refreshStats} />}
       {view === "products" && (
         <Card className="p-5">
           <ProductsManager key={`${productsKey}-${navKey}`} onChanged={refreshStats} initialStock={target?.stock} />

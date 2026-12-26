@@ -98,7 +98,7 @@ function pickGroup(requested, start, end) {
 const pct = (now, before) => (before ? Math.round(((now - before) / before) * 1000) / 10 : now ? null : 0); // null = "new" (nothing before)
 const round = (n) => Math.round(n * 100) / 100;
 const inRange = (from, to) => ({ $gte: new Date(from), $lt: new Date(to) });
-const ORDER_FIELDS = "createdAt totalPrice itemsPrice paymentStatus paymentMethod status payment.mode items user";
+const ORDER_FIELDS = "createdAt totalPrice itemsPrice paymentStatus paymentMethod status payment.mode items user request.refundAmount";
 
 async function loadDashboard(query) {
   const range = resolveRange(query);
@@ -107,7 +107,7 @@ async function loadDashboard(query) {
   const group = pickGroup(query.group, start, end);
   const shift = start - prevStart; // moves a previous-period date onto the matching current bucket
 
-  const [orders, prevOrders, newCustomers, prevNewCustomers, customersBefore, products, lowList, failedCheckouts, prevFailedCheckouts, pendingShipments, pendingRefunds, last24h] =
+  const [orders, prevOrders, newCustomers, prevNewCustomers, customersBefore, products, lowList, failedCheckouts, prevFailedCheckouts, pendingShipments, pendingRefunds, last24h, openRequests] =
     await Promise.all([
       Order.find({ createdAt: inRange(start, end) }).select(ORDER_FIELDS).lean(),
       Order.find({ createdAt: inRange(prevStart, prevEnd) }).select(ORDER_FIELDS).lean(),
@@ -121,6 +121,7 @@ async function loadDashboard(query) {
       Order.countDocuments({ status: { $in: ["Pending", "Confirmed"] } }),
       Order.countDocuments({ status: "Cancelled", paymentStatus: "Paid" }),
       Order.countDocuments({ createdAt: { $gte: new Date(Date.now() - DAY) } }),
+      Order.countDocuments({ "request.status": { $in: ["Pending", "Processing"] } }),
     ]);
 
   const paid = (list) => list.filter((o) => o.paymentStatus === "Paid");
@@ -239,7 +240,7 @@ async function loadDashboard(query) {
       failed: failedOrders + failedCheckouts,
       failedChange: pct(failedOrders + failedCheckouts, prevFailed),
       codOrders: count(orders, isCod),
-      refunds: { count: refunded.length, amount: sumTotal(refunded) },
+      refunds: { count: refunded.length, amount: refunded.reduce((s, o) => s + (o.request?.refundAmount ?? o.totalPrice ?? 0), 0) },
       onlineRevenue: sumTotal(curPaid.filter((o) => !isCod(o))),
       codRevenue: sumTotal(curPaid.filter(isCod)),
       methods: Object.entries(methods)
@@ -280,7 +281,7 @@ async function loadDashboard(query) {
       pendingShipments,
       failedPayments: failedOrders + failedCheckouts,
       pendingRefunds,
-      returnRequests: null, // the store has no returns feature yet
+      returnRequests: openRequests, // cancellation + return requests waiting for the admin
     },
     generatedAt: new Date().toISOString(),
   };
@@ -321,6 +322,7 @@ export const exportDashboard = async (req, res) => {
     ["Average order value (INR)", data.kpis.averageOrderValue],
     ["New customers", data.kpis.customers.new],
     ["Refunds", `${data.payments.refunds.count} (INR ${data.payments.refunds.amount})`],
+    ["Open cancel / return requests", data.alerts.returnRequests],
     ["Failed payments", data.payments.failed],
     ["Net profit", "Unavailable - products have no cost price"],
     [],
@@ -343,7 +345,7 @@ export const exportDashboard = async (req, res) => {
       o.payment?.paymentId || "",
     ]),
   ];
-  const csv = "\uFEFF" + rows.map((r) => r.map(cell).join(",")).join("\r\n"); // \uFEFF lets Excel show ₹ and Hindi names correctly
+  const csv = "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
   const name = `lunovra-sales-${new Date(range.start + IST).toISOString().slice(0, 10)}-to-${new Date(range.end - 1 + IST).toISOString().slice(0, 10)}.csv`;
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
   res.setHeader("Content-Disposition", `attachment; filename="${name}"`);

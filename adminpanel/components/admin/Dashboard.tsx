@@ -344,7 +344,7 @@ function buildAlerts(d: DashboardData): AlertItem[] {
     { key: "low", icon: "alert", label: "Low stock", detail: `${d.inventory.lowStockLimit} or fewer left`, count: a.lowStock, tone: "warning", target: { view: "products", stock: "low" } },
     { key: "failed", icon: "card", label: "Failed payments", detail: "In the selected period", count: a.failedPayments, tone: "error" },
     { key: "refund", icon: "undo", label: "Pending refunds", detail: "Cancelled but still marked paid", count: a.pendingRefunds, tone: "error", target: { view: "orders", orderStatus: "Cancelled" } },
-    { key: "return", icon: "undo", label: "Return requests", detail: "Returns aren't tracked in this store yet", count: a.returnRequests, tone: "muted" },
+    { key: "return", icon: "undo", label: "Cancel / return requests", detail: "Waiting for your approval", count: a.returnRequests, tone: "warning", target: { view: "requests" } },
   ];
 }
 
