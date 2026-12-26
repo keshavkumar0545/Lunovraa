@@ -3,9 +3,8 @@ import { Suspense } from "react";
 import ProductCard from "@/components/ProductCard";
 import Carousel from "@/components/store/Carousel";
 import HeroSlider, { Slide } from "@/components/store/HeroSlider";
-import { Category, discountPercent, formatPrice, getData, PLACEHOLDER_IMG, Product, ProductList } from "@/lib/api";
+import { Category, discountPercent, formatPrice, getData, PLACEHOLDER_IMG, Product, ProductList, withProducts } from "@/lib/api";
 import { categoryHref, productHref } from "@/lib/nav";
-import { COLLECTIONS } from "@/lib/site";
 
 const EMPTY: ProductList = { products: [], page: 1, pages: 0, total: 0 };
 
@@ -71,7 +70,7 @@ export default function HomePage() {
 }
 
 async function HomeSections() {
-  const [categories, featured, latest, deals] = await Promise.all([
+  const [allCategories, featured, latest, deals] = await Promise.all([
     getData<Category[]>("/api/categories", []),
     getData<ProductList>("/api/products?featured=true&limit=10", EMPTY),
     getData<ProductList>("/api/products?sort=newest&limit=10", EMPTY),
@@ -85,12 +84,17 @@ async function HomeSections() {
   // Newest products that are not already in the featured row
   const pickIds = new Set(picks.map((p) => p._id));
   const arrivals = latest.products.filter((p) => !pickIds.has(p._id)).slice(0, 10);
-  const tiles = categories.map((c) => ({ ...c, image: COLLECTIONS.find((x) => x.slug === c.slug)?.image }));
+  // Only categories that have products. Photo: the one uploaded in the admin panel,
+  // otherwise the first photo of a product in that category.
+  const categories = withProducts(allCategories);
+  const tiles = await Promise.all(categories.map(async (c) => ({ ...c, photo: c.image?.url || (await firstProductPhoto(c.slug)) })));
 
   if (!categories.length && !latest.products.length) {
     return (
       <section className="lv-section lv-wrap lv-center">
-        <p className="lv-muted">No products yet. Start the backend and add products in the admin panel.</p>
+        <span className="lv-eyebrow">Coming soon</span>
+        <h2 className="lv-title">Our new collection is on its way</h2>
+        <p className="lv-heading-desc">Fresh pieces are being added. Please check back soon.</p>
       </section>
     );
   }
@@ -103,7 +107,7 @@ async function HomeSections() {
           <div className="lv-tiles">
             {tiles.slice(0, 10).map((c) => (
               <Link key={c._id} href={categoryHref(c)} className="lv-tile">
-                <div className="lv-tile-media"><img src={c.image || PLACEHOLDER_IMG} alt="" loading="lazy" /></div>
+                <div className="lv-tile-media"><img src={c.photo || PLACEHOLDER_IMG} alt="" loading="lazy" /></div>
                 <span>{c.name} <Arrow /></span>
               </Link>
             ))}
@@ -167,7 +171,7 @@ async function HomeSections() {
             <div className="lv-explore">
               {exploreCards(tiles).map((c) => (
                 <Link key={c._id} href={categoryHref(c)} className="lv-explore-card">
-                  <img src={c.image || PLACEHOLDER_IMG} alt="" loading="lazy" />
+                  <img src={c.photo || PLACEHOLDER_IMG} alt="" loading="lazy" />
                   <span>{c.name} <Arrow /></span>
                 </Link>
               ))}
@@ -231,8 +235,13 @@ function pickEdit(products: Product[]) {
 }
 
 // Four categories for the last section (the ones not shown first in the tiles, if there are enough)
-function exploreCards<T extends Category & { image?: string }>(tiles: T[]) {
+function exploreCards<T extends Category>(tiles: T[]) {
   return tiles.length >= 8 ? tiles.slice(-4) : [...tiles].reverse().slice(0, 4);
+}
+
+async function firstProductPhoto(slug: string) {
+  const data = await getData<ProductList>(`/api/products?category=${encodeURIComponent(slug)}&limit=1`, EMPTY);
+  return data.products[0]?.images?.[0]?.url;
 }
 
 function SectionSkeleton() {

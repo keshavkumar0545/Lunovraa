@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import ProductCard from "@/components/ProductCard";
 import SortSelect from "@/components/store/SortSelect";
-import { Category, getData, ProductList } from "@/lib/api";
+import { Category, getData, ProductList, withProducts } from "@/lib/api";
 
 type Search = Record<string, string | string[] | undefined>;
 
@@ -39,6 +39,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<Search>
   };
 
   const active = categories.find((c) => c.slug === current.category);
+  const chips = withProducts(categories); // empty categories are not shown as filters
   const title = current.search ? `Search: “${current.search}”` : active?.name || "All Products";
   const page = data.page || 1;
 
@@ -51,7 +52,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<Search>
 
       <div className="lv-chips">
         <Link href={href({ category: undefined, search: undefined })} className={`lv-chip ${!current.category && !current.search ? "lv-chip-on" : ""}`}>All</Link>
-        {categories.map((c) => (
+        {chips.map((c) => (
           <Link key={c._id} href={href({ category: c.slug, search: undefined })} className={`lv-chip ${current.category === c.slug ? "lv-chip-on" : ""}`}>
             {c.name}
           </Link>

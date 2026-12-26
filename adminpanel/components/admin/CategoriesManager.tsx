@@ -49,6 +49,11 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
         <button onClick={() => setAdding(true)} className={btnPrimary}><Icon name="plus" className="w-4 h-4" /> Add Category</button>
       </div>
 
+      <p className="flex gap-2 text-sm text-stone-600 bg-indigo-50/60 border border-indigo-100 rounded-xl px-4 py-3">
+        <Icon name="info" className="w-4 h-4 mt-0.5 text-indigo-600" />
+        <span>A category appears on the website (home page, menu and shop filters) only when it has at least one product. Its photo is the one you upload here, otherwise the first product&apos;s photo.</span>
+      </p>
+
       {notice && <p className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg px-4 py-2 text-sm">✓ {notice}</p>}
       {error && <p className="bg-rose-50 text-rose-700 border border-rose-200 rounded-lg px-4 py-2 text-sm">{error}</p>}
 
@@ -72,6 +77,7 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-stone-900 truncate">{c.name}</p>
                 <p className="text-xs text-stone-500">{c.productCount ?? 0} product{c.productCount === 1 ? "" : "s"} · /{c.slug}</p>
+                <p className={`text-[11px] font-medium mt-1 ${c.productCount ? "text-emerald-700" : "text-stone-400"}`}>{c.productCount ? "● Shown on website" : "○ Hidden (no products)"}</p>
               </div>
               <button onClick={() => remove(c)} title="Delete category" className="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50">
                 <Icon name="trash" className="w-4 h-4" />

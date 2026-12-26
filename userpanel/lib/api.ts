@@ -1,7 +1,11 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 export const PLACEHOLDER_IMG = "https://placehold.co/600x600?text=LUNOVRA";
 
-export type Category = { _id: string; name: string; slug: string; icon?: string };
+// image = photo uploaded for the category in the admin panel; productCount = how many products it has
+export type Category = { _id: string; name: string; slug: string; icon?: string; image?: { url?: string }; productCount?: number };
+
+// Only categories that have products are shown on the website
+export const withProducts = (categories: Category[]) => categories.filter((c) => (c.productCount ?? 0) > 0);
 
 export type Product = {
   _id: string;

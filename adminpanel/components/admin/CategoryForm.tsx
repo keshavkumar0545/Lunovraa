@@ -41,13 +41,14 @@ export default function CategoryForm({ onSuccess }: { onSuccess: (msg: string) =
         <input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder="💡" className={inputClass} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-stone-700 mb-1">Category Image (optional)</label>
+        <label className="block text-sm font-medium text-stone-700 mb-1">Category photo (shown on the website&apos;s home page)</label>
         <input
           type="file"
           accept="image/*"
           onChange={(e) => setImage(e.target.files?.[0] || null)}
           className="block w-full text-sm text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-800"
         />
+        <p className="text-xs text-stone-500 mt-1.5">Square photo works best. If you skip it, the photo of the first product in this category is used.</p>
       </div>
       <div className="flex justify-end pt-2">
         <button disabled={loading} className="bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-indigo-800 disabled:opacity-60">
