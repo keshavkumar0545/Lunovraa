@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import InfoPage, { ContactNote, Section } from "@/components/InfoPage";
-import { SITE } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = { title: "Shipping Policy" };
 
-export default function ShippingPolicyPage() {
+export default async function ShippingPolicyPage() {
+  const SITE = await getSite();
   return (
     <InfoPage eyebrow="Help" title="Shipping Policy" updated="December 2026" current="/shipping-policy" intro="Free delivery on every order, anywhere in India.">
       <Section title="Delivery charges">

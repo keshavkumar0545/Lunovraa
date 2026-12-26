@@ -3,7 +3,7 @@ import { ReactNode, useState } from "react";
 import Icon, { IconName } from "./Icon";
 import { AdminUser } from "@/lib/adminApi";
 
-export type View = "dashboard" | "orders" | "requests" | "products" | "customers" | "categories";
+export type View = "dashboard" | "orders" | "requests" | "products" | "customers" | "categories" | "settings";
 
 const NAV: { id: View; label: string; icon: IconName }[] = [
   { id: "dashboard", label: "Dashboard", icon: "dashboard" },
@@ -12,6 +12,7 @@ const NAV: { id: View; label: string; icon: IconName }[] = [
   { id: "products", label: "Products", icon: "products" },
   { id: "categories", label: "Categories", icon: "categories" },
   { id: "customers", label: "Customers", icon: "customers" },
+  { id: "settings", label: "Store Settings", icon: "store" },
 ];
 
 type Props = {

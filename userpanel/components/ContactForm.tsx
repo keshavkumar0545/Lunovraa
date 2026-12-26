@@ -1,9 +1,10 @@
 "use client";
 import { FormEvent, useState } from "react";
-import { SITE } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 
 // Opens the customer's email app with the message filled in (no server needed)
 export default function ContactForm() {
+  const SITE = useSite();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [topic, setTopic] = useState("Order help");

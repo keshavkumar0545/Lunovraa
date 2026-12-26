@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoPage, { ContactNote, Section } from "@/components/InfoPage";
-import { fullAddress, SITE } from "@/lib/site";
+import { fullAddress } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = { title: "Terms & Conditions" };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const SITE = await getSite();
   return (
     <InfoPage eyebrow="Legal" title="Terms & Conditions" updated="December 2026" current="/terms" intro={`Please read these terms before shopping on ${SITE.website}.`}>
       <Section title="About these terms">
         <p>
           This website is owned and operated by {SITE.legalName}, a proprietorship trading as {SITE.name}, GSTIN {SITE.gstin}, with its
-          registered address at {fullAddress()}. By using this website or placing an order, you agree to these terms.
+          registered address at {fullAddress(SITE)}. By using this website or placing an order, you agree to these terms.
         </p>
       </Section>
 

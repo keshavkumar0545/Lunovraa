@@ -10,6 +10,7 @@ import OrdersManager from "@/components/admin/OrdersManager";
 import ProductForm from "@/components/admin/ProductForm";
 import ProductsManager from "@/components/admin/ProductsManager";
 import RequestsManager from "@/components/admin/RequestsManager";
+import SettingsManager from "@/components/admin/SettingsManager";
 import UsersManager from "@/components/admin/UsersManager";
 import { adminApi, AdminUser } from "@/lib/adminApi";
 import { DashboardStats } from "@/lib/api";
@@ -22,6 +23,7 @@ const PAGES: Record<View, { title: string; subtitle: string }> = {
   products: { title: "Products", subtitle: "Edit products, update stock, hide or feature them" },
   categories: { title: "Categories", subtitle: "Group your products, e.g. Lighting or Wall Art" },
   customers: { title: "Customers", subtitle: "Everyone who registered, with their orders and addresses" },
+  settings: { title: "Store Settings", subtitle: "Footer, contact and business details shown on the website" },
 };
 
 export default function AdminPage() {
@@ -130,6 +132,8 @@ export default function AdminPage() {
           <UsersManager currentAdminId={user._id} onChanged={refreshStats} />
         </Card>
       )}
+
+      {view === "settings" && <SettingsManager />}
 
       {addingProduct && (
         <Modal title="Add New Product" onClose={() => setAddingProduct(false)}>

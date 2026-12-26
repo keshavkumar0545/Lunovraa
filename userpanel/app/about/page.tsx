@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InfoPage, { Section } from "@/components/InfoPage";
-import { COLLECTIONS, fullAddress, SITE } from "@/lib/site";
+import { COLLECTIONS, fullAddress } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = { title: "About Us" };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const SITE = await getSite();
   return (
     <InfoPage eyebrow="Our story" title="Premium by design." intro={`${SITE.name} creates metal display stands, candle holders, lighting and kitchen organizers that bring a refined, gallery-inspired presence to everyday spaces.`} current="/about">
       <img src="/catalog/story.jpg" alt="LUNOVRA styled table" className="w-full h-72 object-cover rounded-2xl mb-10" />
@@ -53,7 +55,7 @@ export default function AboutPage() {
           <dt className="text-stone-500">Legal name</dt><dd>{SITE.legalName}</dd>
           <dt className="text-stone-500">Constitution</dt><dd>{SITE.constitution}</dd>
           <dt className="text-stone-500">GSTIN</dt><dd>{SITE.gstin}</dd>
-          <dt className="text-stone-500">Registered address</dt><dd>{fullAddress()}</dd>
+          <dt className="text-stone-500">Registered address</dt><dd>{fullAddress(SITE)}</dd>
           <dt className="text-stone-500">Email</dt><dd>{SITE.email}</dd>
           <dt className="text-stone-500">Phone</dt><dd>{SITE.phone}</dd>
         </dl>

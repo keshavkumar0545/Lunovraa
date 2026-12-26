@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { POLICY_LINKS, SITE } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
+import { POLICY_LINKS } from "@/lib/site";
 
 // Dark footer with the newsletter band (same look as the LUNOVRA demo)
 export default function Footer() {
+  const SITE = useSite();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
@@ -20,8 +22,8 @@ export default function Footer() {
   return (
     <footer className="lv-footer">
       <div className="lv-footer-news">
-        <h2>Subscribe to our emails</h2>
-        <p>New arrivals and festive offers, straight to your inbox.</p>
+        <h2>{SITE.newsletterTitle}</h2>
+        <p>{SITE.newsletterText}</p>
         <form className="lv-news-form" onSubmit={subscribe}>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address" aria-label="Your email address" />
           <button className="lv-btn">Subscribe</button>
@@ -34,7 +36,7 @@ export default function Footer() {
           <Link href="/" className="lv-footer-logo" aria-label="LUNOVRA home">
             <img src="/images/brand/lunovra-lockup.png" alt="LUNOVRA" width={1100} height={190} />
           </Link>
-          <p className="lv-footer-about">{SITE.tagline} Handcrafted in Moradabad and delivered free across India.</p>
+          <p className="lv-footer-about">{SITE.tagline} {SITE.footerAbout}</p>
         </div>
 
         <div>
@@ -59,9 +61,9 @@ export default function Footer() {
         <div>
           <h3>We accept</h3>
           <div className="lv-pay">
-            {["UPI", "Google Pay", "PhonePe", "Paytm", "BHIM"].map((m) => <span key={m}>{m}</span>)}
+            {SITE.paymentMethods.map((m) => <span key={m}>{m}</span>)}
           </div>
-          <p className="lv-footer-about" style={{ marginTop: 14, textAlign: "left" }}>Payments are secured by Razorpay.</p>
+          <p className="lv-footer-about" style={{ marginTop: 14, textAlign: "left" }}>{SITE.paymentNote}</p>
         </div>
       </div>
 

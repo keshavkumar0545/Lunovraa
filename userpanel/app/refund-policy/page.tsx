@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import InfoPage, { ContactNote, Section } from "@/components/InfoPage";
-import { SITE } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
 
-export default function RefundPolicyPage() {
+export default async function RefundPolicyPage() {
+  const SITE = await getSite();
   return (
     <InfoPage eyebrow="Help" title="Cancellation & Refunds" updated="December 2026" current="/refund-policy" intro="Clear, simple rules — and refunds that go straight back to your UPI account.">
       <Section title="Cancelling an order">

@@ -7,6 +7,11 @@ export const SITE = {
   description:
     "Premium metal display stands, designer candle holders, pendant lights and kitchen organizers — crafted in Moradabad and delivered free across India.",
   website: "www.lunovra.in",
+  footerAbout: "Handcrafted in Moradabad and delivered free across India.",
+  newsletterTitle: "Subscribe to our emails",
+  newsletterText: "New arrivals and festive offers, straight to your inbox.",
+  paymentMethods: ["UPI", "Google Pay", "PhonePe", "Paytm", "BHIM"],
+  paymentNote: "Payments are secured by Razorpay.",
 
   // Contact (from the catalog)
   email: "support@lunovra.in",
@@ -36,8 +41,48 @@ export const SITE = {
   refundDays: "5–7 business days",
 };
 
-export const fullAddress = () => {
-  const a = SITE.address;
+// The same details, as the admin saved them on the "Store Settings" page (see lib/getSite.ts)
+export type Site = Omit<typeof SITE, "returnDays" | "paymentMethods"> & { returnDays: number; paymentMethods: string[] };
+
+type SavedSettings = Partial<Record<string, unknown>>;
+
+// Saved settings on top of the defaults above. Empty values keep the default.
+export function mergeSite(saved: SavedSettings): Site {
+  const text = (key: string, fallback: string) => (typeof saved[key] === "string" && (saved[key] as string).trim() ? (saved[key] as string).trim() : fallback);
+  const methods = Array.isArray(saved.paymentMethods) ? saved.paymentMethods.filter((m): m is string => typeof m === "string" && !!m.trim()) : null;
+  const days = Number(saved.returnDays);
+  return {
+    ...SITE,
+    tagline: text("tagline", SITE.tagline),
+    footerAbout: text("footerAbout", SITE.footerAbout),
+    email: text("email", SITE.email),
+    phone: text("phone", SITE.phone),
+    tradePhone: text("tradePhone", SITE.tradePhone),
+    instagram: text("instagram", SITE.instagram),
+    hours: text("hours", SITE.hours),
+    legalName: text("legalName", SITE.legalName),
+    gstin: text("gstin", SITE.gstin),
+    address: {
+      line1: text("addressLine1", SITE.address.line1),
+      line2: text("addressLine2", SITE.address.line2),
+      city: text("city", SITE.address.city),
+      state: text("state", SITE.address.state),
+      pincode: text("pincode", SITE.address.pincode),
+    },
+    studio: text("studio", SITE.studio),
+    newsletterTitle: text("newsletterTitle", SITE.newsletterTitle),
+    newsletterText: text("newsletterText", SITE.newsletterText),
+    paymentMethods: methods ?? SITE.paymentMethods,
+    paymentNote: text("paymentNote", SITE.paymentNote),
+    dispatchDays: text("dispatchDays", SITE.dispatchDays),
+    deliveryDays: text("deliveryDays", SITE.deliveryDays),
+    returnDays: Number.isInteger(days) && days >= 0 ? days : SITE.returnDays,
+    refundDays: text("refundDays", SITE.refundDays),
+  };
+}
+
+export const fullAddress = (site: Site = SITE) => {
+  const a = site.address;
   return `${a.line1}, ${a.line2}, ${a.city}, ${a.state} - ${a.pincode}`;
 };
 

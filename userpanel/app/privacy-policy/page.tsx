@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import InfoPage, { ContactNote, Section } from "@/components/InfoPage";
-import { SITE } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage() {
+  const SITE = await getSite();
   return (
     <InfoPage eyebrow="Legal" title="Privacy Policy" updated="December 2026" current="/privacy-policy" intro={`How ${SITE.name} collects, uses and protects your information.`}>
       <Section title="Who we are">

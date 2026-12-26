@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { POLICY_LINKS, SITE } from "@/lib/site";
+import { getSite } from "@/lib/getSite";
+import { POLICY_LINKS } from "@/lib/site";
 
 // Shared layout for About, Contact and policy pages
 export default function InfoPage({ eyebrow, title, intro, updated, children, current }: {
@@ -43,7 +44,8 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 // "Questions? Contact us" box at the end of policy pages
-export function ContactNote() {
+export async function ContactNote() {
+  const SITE = await getSite();
   return (
     <div className="lv-checkout-card mt-12">
       <p className="font-medium">Questions about this policy?</p>

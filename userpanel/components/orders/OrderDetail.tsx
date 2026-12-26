@@ -8,9 +8,10 @@ import OrderTracker from "./OrderTracker";
 import { OrderStatusBadge, PaymentStatusBadge } from "./StatusBadge";
 import { useAuth } from "@/context/AuthContext";
 import { api, formatDate, formatPrice, Order, OrderRequest, PLACEHOLDER_IMG, shortId } from "@/lib/api";
-import { SITE } from "@/lib/site";
+import { useSite } from "@/components/SiteProvider";
 
 export default function OrderDetail({ id }: { id: string }) {
+  const SITE = useSite();
   const params = useSearchParams();
   const { user, ready } = useAuth();
   const [order, setOrder] = useState<Order | null>(null);
@@ -41,7 +42,7 @@ export default function OrderDetail({ id }: { id: string }) {
 
   // What the customer may ask for now (the store approves it before any refund)
   const canCancel = ["Pending", "Confirmed"].includes(order.status) && !reqOpen && req?.status !== "Approved";
-  const returnUntil = returnDeadline(order);
+  const returnUntil = returnDeadline(order, SITE.returnDays);
   const canReturn = order.status === "Delivered" && !!returnUntil && returnUntil.getTime() > now && !reqOpen && req?.status !== "Approved";
   const kind: RequestKind | null = canCancel ? "Cancel" : canReturn ? "Return" : null;
 
@@ -173,13 +174,14 @@ const REASONS: Record<RequestKind, string[]> = {
   Return: ["Item arrived damaged", "Item is defective or not working", "Different from what I ordered", "Doesn't look like the photos", "Other"],
 };
 
-// Returns are accepted for SITE.returnDays days after delivery
-function returnDeadline(order: Order) {
+// Returns are accepted for returnDays days after delivery
+function returnDeadline(order: Order, returnDays: number) {
   const delivered = [...order.statusHistory].reverse().find((h) => h.status === "Delivered");
-  return delivered ? new Date(new Date(delivered.date).getTime() + SITE.returnDays * 24 * 60 * 60 * 1000) : null;
+  return delivered ? new Date(new Date(delivered.date).getTime() + returnDays * 24 * 60 * 60 * 1000) : null;
 }
 
 function RequestForm({ order, kind, onCancel, onSent }: { order: Order; kind: RequestKind; onCancel: () => void; onSent: (o: Order) => void }) {
+  const SITE = useSite();
   const [reason, setReason] = useState("");
   const [details, setDetails] = useState("");
   const [busy, setBusy] = useState(false);
@@ -262,6 +264,7 @@ function RequestForm({ order, kind, onCancel, onSent }: { order: Order; kind: Re
 }
 
 function RequestBanner({ order }: { order: Order }) {
+  const SITE = useSite();
   const r = order.request!;
   const what = r.kind === "Return" ? "return" : "cancellation";
   if (r.status === "Pending" || r.status === "Processing")

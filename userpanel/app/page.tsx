@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import ProductCard from "@/components/ProductCard";
 import Carousel from "@/components/store/Carousel";
 import HeroSlider, { Slide } from "@/components/store/HeroSlider";
+import { COLLECTIONS } from "@/lib/site";
 import { Category, discountPercent, formatPrice, getData, PLACEHOLDER_IMG, Product, ProductList, withProducts } from "@/lib/api";
 import { categoryHref, productHref } from "@/lib/nav";
 
@@ -85,9 +86,12 @@ async function HomeSections() {
   const pickIds = new Set(picks.map((p) => p._id));
   const arrivals = latest.products.filter((p) => !pickIds.has(p._id)).slice(0, 10);
   // Only categories that have products. Photo: the one uploaded in the admin panel,
-  // otherwise the first photo of a product in that category.
+  // else the collection photo from the catalog (same name), else the first product's photo.
   const categories = withProducts(allCategories);
-  const tiles = await Promise.all(categories.map(async (c) => ({ ...c, photo: c.image?.url || (await firstProductPhoto(c.slug)) })));
+  const catalogPhoto = (slug: string) => COLLECTIONS.find((x) => x.slug === slug)?.image;
+  const tiles = await Promise.all(
+    categories.map(async (c) => ({ ...c, photo: c.image?.url || catalogPhoto(c.slug) || (await firstProductPhoto(c.slug)) }))
+  );
 
   if (!categories.length && !latest.products.length) {
     return (
