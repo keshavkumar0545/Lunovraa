@@ -59,12 +59,18 @@ export default function CategoriesManager({ onChanged }: { onChanged?: () => voi
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {categories?.map((c) => (
           <Card key={c._id} className="overflow-hidden group">
-            <div className="h-28 bg-gradient-to-br from-amber-50 to-stone-100 flex items-center justify-center text-5xl relative">
-              {c.image?.url ? <img src={c.image.url} alt="" className="absolute inset-0 w-full h-full object-cover" /> : c.icon || "🏠"}
+            <div className="h-28 bg-gradient-to-br from-indigo-50 via-stone-50 to-indigo-100 flex items-center justify-center relative">
+              {c.image?.url ? (
+                <img src={c.image.url} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              ) : (
+                <span className="w-14 h-14 rounded-full bg-white/80 ring-1 ring-indigo-200 text-indigo-700 font-display text-2xl flex items-center justify-center shadow-sm">
+                  {c.name.charAt(0).toUpperCase()}
+                </span>
+              )}
             </div>
             <div className="p-4 flex items-center gap-3">
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-stone-900 truncate">{c.icon} {c.name}</p>
+                <p className="font-semibold text-stone-900 truncate">{c.name}</p>
                 <p className="text-xs text-stone-500">{c.productCount ?? 0} product{c.productCount === 1 ? "" : "s"} · /{c.slug}</p>
               </div>
               <button onClick={() => remove(c)} title="Delete category" className="p-2 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50">

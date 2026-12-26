@@ -1,5 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
+import DeleteAllProducts from "./DeleteAllProducts";
+import Icon from "./Icon";
 import ProductForm from "./ProductForm";
 import { adminApi } from "@/lib/adminApi";
 import { Category, formatPrice, PLACEHOLDER_IMG, Product, ProductList } from "@/lib/api";
@@ -18,6 +20,7 @@ export default function ProductsManager({ onChanged, initialStock = "" }: { onCh
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [allCount, setAllCount] = useState(0); // every product, ignoring filters
 
   useEffect(() => {
     adminApi<Category[]>("/api/categories").then(setCategories).catch(() => {});
@@ -40,6 +43,12 @@ export default function ProductsManager({ onChanged, initialStock = "" }: { onCh
       cancelled = true;
     };
   }, [query, category, stock, page, reloadKey]);
+
+  useEffect(() => {
+    adminApi<ProductList>("/api/products/admin/list?page=1&limit=1")
+      .then((d) => setAllCount(d.total))
+      .catch(() => {});
+  }, [reloadKey]);
 
   const reload = () => setReloadKey((k) => k + 1);
 
@@ -84,7 +93,7 @@ export default function ProductsManager({ onChanged, initialStock = "" }: { onCh
   if (editing) {
     return (
       <div>
-        <button onClick={() => setEditing(null)} className="text-sm text-amber-700 hover:underline mb-4">← Back to products</button>
+        <button onClick={() => setEditing(null)} className="text-sm text-indigo-700 hover:underline mb-4">← Back to products</button>
         <h3 className="text-lg font-semibold text-stone-900 mb-4">Edit: {editing.name}</h3>
         <ProductForm
           product={editing}
@@ -105,7 +114,7 @@ export default function ProductsManager({ onChanged, initialStock = "" }: { onCh
       <div className="flex flex-wrap gap-3 mb-5">
         <form onSubmit={submitSearch} className="flex gap-2 flex-1 min-w-60">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products by name..." className="flex-1 border border-stone-300 rounded-lg px-3 py-2" />
-          <button className="bg-amber-700 text-white px-4 rounded-lg hover:bg-amber-800">Search</button>
+          <button className="bg-[#262321] text-white px-4 rounded-lg hover:bg-indigo-700 transition">Search</button>
         </form>
         <select value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} className="border border-stone-300 rounded-lg px-3 py-2 bg-white">
           <option value="">All categories</option>
@@ -116,9 +125,20 @@ export default function ProductsManager({ onChanged, initialStock = "" }: { onCh
           <option value="low">Low stock (1–5)</option>
           <option value="out">Out of stock</option>
         </select>
+        <div className="ml-auto">
+          <DeleteAllProducts
+            total={allCount}
+            onDone={(deleted, failed) => {
+              flash(failed ? `${deleted} products deleted, ${failed} could not be deleted` : `All ${deleted} products deleted`);
+              setPage(1);
+              reload();
+              onChanged?.();
+            }}
+          />
+        </div>
       </div>
 
-      {notice && <p className="bg-emerald-50 text-emerald-800 rounded-lg px-4 py-2 mb-4">✅ {notice}</p>}
+      {notice && <p className="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg px-4 py-2.5 mb-4 text-sm">{notice}</p>}
       {error && <p className="bg-rose-50 text-rose-700 rounded-lg px-4 py-3 mb-4">{error}</p>}
 
       {data === null ? (
@@ -212,11 +232,11 @@ function ProductRow({ product: p, onStock, onToggle, onEdit, onDelete }: RowProp
             min="0"
             value={stock}
             onChange={(e) => setStock(e.target.value)}
-            className={`w-16 text-center border rounded px-1 py-1 ${p.stock === 0 ? "border-rose-300 bg-rose-50" : p.stock <= 5 ? "border-amber-300 bg-amber-50" : "border-stone-300"}`}
+            className={`w-16 text-center border rounded px-1 py-1 ${p.stock === 0 ? "border-rose-300 bg-rose-50" : p.stock <= 5 ? "border-indigo-300 bg-indigo-50" : "border-stone-300"}`}
           />
           <button onClick={() => setStock(String(Number(stock) + 1))} className="w-7 h-7 border border-stone-300 rounded">+</button>
           {stockChanged && (
-            <button onClick={saveStock} disabled={saving} className="ml-1 text-xs bg-amber-700 text-white px-2 py-1.5 rounded disabled:opacity-60">
+            <button onClick={saveStock} disabled={saving} className="ml-1 text-xs bg-indigo-700 text-white px-2 py-1.5 rounded disabled:opacity-60">
               {saving ? "..." : "Save"}
             </button>
           )}
@@ -230,8 +250,8 @@ function ProductRow({ product: p, onStock, onToggle, onEdit, onDelete }: RowProp
         <Toggle on={visible} onClick={() => onToggle("isActive")} />
       </td>
       <td className="py-3 text-right whitespace-nowrap">
-        <button onClick={onEdit} className="text-amber-700 hover:bg-amber-50 px-3 py-1.5 rounded-lg">✏️ Edit</button>
-        <button onClick={onDelete} className="text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg">🗑️ Delete</button>
+        <button onClick={onEdit} className="inline-flex items-center gap-1.5 text-indigo-700 hover:bg-indigo-50 px-3 py-1.5 rounded-lg"><Icon name="edit" className="w-4 h-4" /> Edit</button>
+        <button onClick={onDelete} className="inline-flex items-center gap-1.5 text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg"><Icon name="trash" className="w-4 h-4" /> Delete</button>
       </td>
     </tr>
   );

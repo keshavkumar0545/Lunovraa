@@ -27,11 +27,11 @@ const BUSINESS = { name: "LUNOVRA", tagline: "Elegant Display. Timeless Spaces."
 // Colours checked for colour-blind readers (neighbouring slices stay distinct)
 const STATUS_COLORS: Record<OrderStatus, string> = {
   Pending: "#F2A600",
-  Confirmed: "#6366F1",
+  Confirmed: "#9a7249",
   Shipped: "#EE7FAC",
   "Out for Delivery": "#1757AC",
   Delivered: "#008A17",
-  Cancelled: "#94A3B8",
+  Cancelled: "#a9a197",
 };
 
 const SESSION_RE = /please login|session expired|admin access only|user not found|not authorized/i;
@@ -193,7 +193,7 @@ function Header({
         <p className="text-sm text-slate-500">
           {new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric" })}
         </p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+        <h2 className="mt-1 font-display text-3xl text-slate-900">
           {greeting()}, {firstName}
         </h2>
         <p className="mt-1 text-sm text-slate-500">

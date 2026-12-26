@@ -3,10 +3,10 @@ import { PointerEvent, useEffect, useRef, useState } from "react";
 
 // Small SVG charts for the dashboard (no chart library needed)
 
-const INDIGO = "#6366F1";
-const PREV = "#94A3B8";
-const GRID = "#E2E8F0";
-const AXIS_TEXT = "#64748B";
+const INDIGO = "#9a7249";
+const PREV = "#a9a197";
+const GRID = "#e8e4dd";
+const AXIS_TEXT = "#807870";
 
 // Width of an element, kept up to date when the screen size changes
 function useWidth<T extends HTMLElement>() {
@@ -145,7 +145,7 @@ export function RevenueChart({
 
           {hover !== null && (
             <g>
-              <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + plotH} stroke="#CBD5E1" strokeWidth={1} />
+              <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + plotH} stroke="#d6d0c6" strokeWidth={1} />
               <circle cx={prev[hover][0]} cy={prev[hover][1]} r={4} fill="#fff" stroke={PREV} strokeWidth={2} />
               <circle cx={cur[hover][0]} cy={cur[hover][1]} r={5} fill={INDIGO} stroke="#fff" strokeWidth={2} />
             </g>
@@ -209,7 +209,7 @@ export function Doughnut({ slices, total, centerLabel }: { slices: Slice[]; tota
     <div className="flex flex-col items-center gap-5">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" role="img" aria-label={`${centerLabel}: ${total}`}>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#F1F5F9" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f4f2ee" strokeWidth={stroke} />
           {total > 0 &&
             slices.map((s, i) => {
               if (!s.value) return null;

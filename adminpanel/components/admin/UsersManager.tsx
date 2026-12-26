@@ -50,14 +50,14 @@ export default function UsersManager({ currentAdminId, onChanged }: { currentAdm
       <div className="flex flex-wrap gap-3 mb-5">
         <form onSubmit={submitSearch} className="flex gap-2 flex-1 min-w-60">
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, email or mobile..." className="flex-1 border border-stone-300 rounded-lg px-3 py-2" />
-          <button className="bg-amber-700 text-white px-4 rounded-lg hover:bg-amber-800">Search</button>
+          <button className="bg-indigo-700 text-white px-4 rounded-lg hover:bg-indigo-800">Search</button>
         </form>
         <div className="flex gap-2">
           {(["", "user", "admin"] as const).map((r) => (
             <button
               key={r || "all"}
               onClick={() => setRole(r)}
-              className={`text-sm px-3 py-1.5 rounded-full border ${role === r ? "bg-amber-700 text-white border-amber-700" : "border-stone-300 hover:border-amber-700"}`}
+              className={`text-sm px-3 py-1.5 rounded-full border ${role === r ? "bg-indigo-700 text-white border-indigo-700" : "border-stone-300 hover:border-indigo-700"}`}
             >
               {r === "" ? "All" : r === "user" ? "Customers" : "Admins"}
             </button>
@@ -117,7 +117,7 @@ function UserRow({ user: u, isMe, open, onToggle, onUpdated, onDeleted }: RowPro
   return (
     <div className="border border-stone-200 rounded-xl overflow-hidden">
       <button onClick={onToggle} className="w-full text-left px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-1 hover:bg-stone-50">
-        <span className="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center">
+        <span className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-800 font-bold flex items-center justify-center">
           {u.name.charAt(0).toUpperCase()}
         </span>
         <span className="flex-1 min-w-48">
@@ -201,7 +201,7 @@ function UserDetails({ user, isMe, onUpdated, onDeleted }: { user: Customer; isM
               </select>
             </label>
             <div className="flex gap-2 pt-1">
-              <button disabled={saving} className="bg-amber-700 text-white px-4 py-2 rounded-lg disabled:opacity-60">{saving ? "Saving..." : "Save"}</button>
+              <button disabled={saving} className="bg-indigo-700 text-white px-4 py-2 rounded-lg disabled:opacity-60">{saving ? "Saving..." : "Save"}</button>
               <button type="button" onClick={() => setEditing(false)} className="border border-stone-300 px-4 py-2 rounded-lg">Cancel</button>
             </div>
           </form>
@@ -217,9 +217,9 @@ function UserDetails({ user, isMe, onUpdated, onDeleted }: { user: Customer; isM
               <div><dt className="inline text-stone-500">Total paid: </dt><dd className="inline font-semibold">{formatPrice(user.totalSpent)}</dd></div>
             </dl>
             <div className="flex gap-2 mt-3">
-              <button onClick={() => setEditing(true)} className="text-amber-700 border border-amber-300 hover:bg-amber-50 px-3 py-1.5 rounded-lg">✏️ Edit</button>
+              <button onClick={() => setEditing(true)} className="text-indigo-700 border border-indigo-300 hover:bg-indigo-50 px-3 py-1.5 rounded-lg">Edit</button>
               {!isMe && (
-                <button onClick={remove} className="text-rose-600 border border-rose-300 hover:bg-rose-50 px-3 py-1.5 rounded-lg">🗑️ Delete</button>
+                <button onClick={remove} className="text-rose-600 border border-rose-300 hover:bg-rose-50 px-3 py-1.5 rounded-lg">Delete</button>
               )}
             </div>
           </>

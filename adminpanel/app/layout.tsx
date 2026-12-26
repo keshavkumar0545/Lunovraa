@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "LUNOVRA Admin", robots: { index: fal
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-[#F8FAFC] antialiased">{children}</body>
+      <body className="bg-[#faf9f7] antialiased">{children}</body>
     </html>
   );
 }

@@ -101,7 +101,7 @@ export default function OrdersManager({ onChanged, initialStatus, initialOpenId 
             key={s || "all"}
             onClick={() => setFilter(s)}
             className={`whitespace-nowrap px-3 py-2.5 text-sm font-medium border-b-2 -mb-px transition ${
-              filter === s ? "border-amber-600 text-amber-700" : "border-transparent text-stone-500 hover:text-stone-800"
+              filter === s ? "border-indigo-600 text-indigo-700" : "border-transparent text-stone-500 hover:text-stone-800"
             }`}
           >
             {s || "All orders"}
@@ -120,7 +120,7 @@ export default function OrdersManager({ onChanged, initialStatus, initialOpenId 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search order no., customer, phone, city or payment ID..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
         <button onClick={() => setReloadKey((k) => k + 1)} className={btnSecondary}><Icon name="refresh" className="w-4 h-4" />Refresh</button>
@@ -155,7 +155,7 @@ export default function OrdersManager({ onChanged, initialStatus, initialOpenId 
                 const c = customerOf(o);
                 const qty = o.items.reduce((s, i) => s + i.qty, 0);
                 return (
-                  <tr key={o._id} onClick={() => setOpenId(o._id)} className="hover:bg-amber-50/40 cursor-pointer">
+                  <tr key={o._id} onClick={() => setOpenId(o._id)} className="hover:bg-indigo-50/40 cursor-pointer">
                     <td className="px-4 py-3 font-semibold text-stone-900">{shortId(o._id)}</td>
                     <td className="px-4 py-3 text-stone-600 whitespace-nowrap">
                       {shortDate(o.createdAt)}
@@ -284,14 +284,14 @@ function OrderDrawer({ order, onClose, onUpdated }: { order: Order; onClose: () 
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               placeholder="Note for the customer (optional) — e.g. courier name & tracking number"
-              className="w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
               <label className="flex items-center gap-2 text-sm text-stone-700 cursor-pointer select-none">
-                <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="w-4 h-4 accent-amber-600" />
+                <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="w-4 h-4 accent-indigo-600" />
                 Email the customer about this update
               </label>
-              <button disabled={saving || status === order.status} className="bg-amber-600 text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-amber-700 disabled:opacity-50">
+              <button disabled={saving || status === order.status} className="bg-indigo-600 text-white text-sm font-semibold px-5 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50">
                 {saving ? "Saving..." : status === order.status ? "No change" : `Mark as ${status}`}
               </button>
             </div>
@@ -350,7 +350,7 @@ function OrderDrawer({ order, onClose, onUpdated }: { order: Order; onClose: () 
         <ol className="relative border-l-2 border-stone-200 ml-1.5 space-y-4">
           {[...order.statusHistory].reverse().map((h, i) => (
             <li key={i} className="pl-5 relative">
-              <span className={`absolute -left-[7px] top-1 w-3 h-3 rounded-full ring-4 ring-white ${i === 0 ? "bg-amber-500" : "bg-stone-300"}`} />
+              <span className={`absolute -left-[7px] top-1 w-3 h-3 rounded-full ring-4 ring-white ${i === 0 ? "bg-indigo-500" : "bg-stone-300"}`} />
               <p className="text-sm font-medium text-stone-800">{h.status}</p>
               {h.note && <p className="text-sm text-stone-600">{h.note}</p>}
               <p className="text-xs text-stone-400">{formatDate(h.date)}</p>
@@ -399,7 +399,7 @@ function SendEmail({ orderId, email }: { orderId: string; email: string }) {
     }
   };
 
-  const input = "w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500";
+  const input = "w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500";
 
   return (
     <Section title="Email the customer">

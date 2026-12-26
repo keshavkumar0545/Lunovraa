@@ -1,9 +1,61 @@
 @import "tailwindcss";
 
+/* LUNOVRA brand palette. The admin panel's "indigo" accent is the brand gold,
+   and the grey scales (slate / stone / gray) are warm ivory neutrals. */
+@theme {
+  --color-indigo-50: #faf6f0;
+  --color-indigo-100: #f3eadc;
+  --color-indigo-200: #e6d3b8;
+  --color-indigo-300: #d4b68e;
+  --color-indigo-400: #c09869;
+  --color-indigo-500: #ae8657;
+  --color-indigo-600: #9a7249;
+  --color-indigo-700: #7f5d3a;
+  --color-indigo-800: #664a2f;
+  --color-indigo-900: #4f3a25;
+  --color-indigo-950: #2e2116;
+  --color-slate-50: #faf9f7;
+  --color-slate-100: #f4f2ee;
+  --color-slate-200: #e8e4dd;
+  --color-slate-300: #d6d0c6;
+  --color-slate-400: #a9a197;
+  --color-slate-500: #807870;
+  --color-slate-600: #645d56;
+  --color-slate-700: #4d4741;
+  --color-slate-800: #35302c;
+  --color-slate-900: #262321;
+  --color-slate-950: #191715;
+  --color-stone-50: #faf9f7;
+  --color-stone-100: #f4f2ee;
+  --color-stone-200: #e8e4dd;
+  --color-stone-300: #d6d0c6;
+  --color-stone-400: #a9a197;
+  --color-stone-500: #807870;
+  --color-stone-600: #645d56;
+  --color-stone-700: #4d4741;
+  --color-stone-800: #35302c;
+  --color-stone-900: #262321;
+  --color-stone-950: #191715;
+  --color-gray-50: #faf9f7;
+  --color-gray-100: #f4f2ee;
+  --color-gray-200: #e8e4dd;
+  --color-gray-300: #d6d0c6;
+  --color-gray-400: #a9a197;
+  --color-gray-500: #807870;
+  --color-gray-600: #645d56;
+  --color-gray-700: #4d4741;
+  --color-gray-800: #35302c;
+  --color-gray-900: #262321;
+  --color-gray-950: #191715;
+
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
 @layer base {
   body {
     font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #0f172a;
+    color: #262321;
     overflow-x: hidden;
   }
+  ::selection { background: #e6d3b8; }
 }

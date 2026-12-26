@@ -2,7 +2,7 @@
 import { FormEvent, useState } from "react";
 import { adminApi } from "@/lib/adminApi";
 
-const inputClass = "w-full border border-stone-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600";
+const inputClass = "w-full border border-stone-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-600";
 
 export default function CategoryForm({ onSuccess }: { onSuccess: (msg: string) => void }) {
   const [name, setName] = useState("");
@@ -46,11 +46,11 @@ export default function CategoryForm({ onSuccess }: { onSuccess: (msg: string) =
           type="file"
           accept="image/*"
           onChange={(e) => setImage(e.target.files?.[0] || null)}
-          className="block w-full text-sm text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-amber-50 file:text-amber-800"
+          className="block w-full text-sm text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-800"
         />
       </div>
       <div className="flex justify-end pt-2">
-        <button disabled={loading} className="bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-amber-800 disabled:opacity-60">
+        <button disabled={loading} className="bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg hover:bg-indigo-800 disabled:opacity-60">
           {loading ? "Saving..." : "Create Category"}
         </button>
       </div>
